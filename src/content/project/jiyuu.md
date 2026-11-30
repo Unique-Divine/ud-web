@@ -22,7 +22,7 @@ and Rust where they fit the job better.
 
 ## Agent Skills
 
-The `ai-skills` directory holds 22 public agent skills. Each one is a playbook
+The `ai-skills` directory holds public agent skills. Each one is a playbook
 an AI coding agent can follow for a task I do repeatedly: writing and reviewing
 pull requests, watching CI, routing work across my repositories, querying
 Nibiru chain and Sai data, and editing prose so it doesn't read like a model
@@ -30,6 +30,12 @@ wrote it. They work in Claude Code, Codex, Cursor, and other agents that read
 skills.
 
 ## Tools
+
+- [Mori](/code/projects/mori) indexes local repositories and connects
+  calls across them. It ships as its own binary, with an [MCP server
+  profile](/mcp/mori-mcp) and a [companion skill](/ai-skills/mori-graph).
+- [Evolve SQLite](/code/projects/evolve-sqlite) plans and applies
+  transactional SQLite migrations.
 
 - **gh-rev** is a Rust CLI that keeps a durable review ledger for a branch or
   pull request. It follows the PR as it changes and refuses to record new

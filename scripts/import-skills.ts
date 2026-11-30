@@ -82,6 +82,7 @@ function splitMarkdown(raw: string): { data: Frontmatter; body: string } {
 }
 
 export function skillRoute(source: string): string {
+  if (source === "mori-graph/workflows/setup.md") return "mori-graph/setup"
   const parts = source.split("/")
   if (parts[1] === "references") parts.splice(1, 1)
   if (parts.at(-1) === "SKILL.md") parts.pop()
@@ -205,35 +206,77 @@ async function markdownFiles(root: string, prefix = ""): Promise<SourceFile[]> {
   return result
 }
 
-export async function importSkills(source: string, siteRoot: string) {
+export async function importSkills(
+  source: string,
+  siteRoot: string,
+  folder?: string,
+) {
   const root = path.resolve(source)
-  const pages = prepareSkills(await markdownFiles(path.join(root, "ai-skills")))
-  if (!pages.length) throw new Error("No public skills found")
   const output = path.join(siteRoot, "src/content/skill")
   const rawOutput = path.join(siteRoot, "public/ai-skills-source")
   const manifestPath = path.join(siteRoot, "src/data/skills-provenance.json")
-  let previous: { pages?: Record<string, { publishDate: string }> } = {}
+  const originatesIn = (file: SourceFile) =>
+    file.source.split("/")[0] === folder
+  const incoming = await markdownFiles(path.join(root, "ai-skills"))
+  const files = folder
+    ? [
+        ...(await markdownFiles(rawOutput)).filter(
+          (file) => !originatesIn(file),
+        ),
+        ...incoming.filter(originatesIn),
+      ]
+    : incoming
+  const pages = prepareSkills(files)
+  if (
+    !pages.length ||
+    (folder && !pages.some((page) => page.folder === folder))
+  )
+    throw new Error("No matching public skills found")
+
+  let previous: {
+    revision?: string
+    dirty?: boolean
+    pages?: Record<
+      string,
+      { publishDate: string; revision?: string; dirty?: boolean }
+    >
+  } = {}
   try {
     previous = JSON.parse(await readFile(manifestPath, "utf8"))
   } catch {
     /* First import. */
   }
   const date = new Date().toISOString().slice(0, 10)
+  const revision = execFileSync("git", ["-C", root, "rev-parse", "HEAD"], {
+    encoding: "utf8",
+  }).trim()
+  const dirty = Boolean(
+    execFileSync(
+      "git",
+      [
+        "-C",
+        root,
+        "status",
+        "--porcelain",
+        "--",
+        folder ? `ai-skills/${folder}` : "ai-skills",
+      ],
+      { encoding: "utf8" },
+    ).trim(),
+  )
   const manifest = {
     repository,
-    revision: execFileSync("git", ["-C", root, "rev-parse", "HEAD"], {
-      encoding: "utf8",
-    }).trim(),
-    dirty: Boolean(
-      execFileSync(
-        "git",
-        ["-C", root, "status", "--porcelain", "--", "ai-skills"],
-        { encoding: "utf8" },
-      ).trim(),
-    ),
+    revision: (folder && previous.revision) || revision,
+    dirty: folder ? previous.dirty ?? dirty : dirty,
     pages: {} as Record<
       string,
-      { source: string; sha256: string; publishDate: string }
+      {
+        source: string
+        sha256: string
+        publishDate: string
+        revision?: string
+        dirty?: boolean
+      }
     >,
   }
   // Prepare the whole snapshot before replacing the generated directories.
@@ -267,6 +310,15 @@ export async function importSkills(source: string, siteRoot: string) {
       source: page.source,
       sha256: page.sha256,
       publishDate,
+      ...(folder && page.folder === folder ? { revision, dirty } : {}),
+      ...(folder &&
+      page.folder !== folder &&
+      previous.pages?.[page.route]?.revision
+        ? {
+            revision: previous.pages[page.route].revision,
+            dirty: previous.pages[page.route].dirty,
+          }
+        : {}),
     }
   }
   for (const dir of [output, rawOutput]) {
@@ -285,5 +337,6 @@ if (import.meta.main) {
   await importSkills(
     process.argv[2],
     fileURLToPath(new URL("../", import.meta.url)),
+    process.argv[3],
   )
 }

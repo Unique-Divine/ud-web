@@ -71,6 +71,14 @@ const references = (await getCollection("skill"))
             <a href="/category/agent-skills">Agent Skills archive →</a>
           )
         }
+        {
+          data.route === "mori-graph" && (
+            <>
+              <a href="/code/projects/mori">Mori project →</a>
+              <a href="/mcp/mori-mcp">Mori MCP server →</a>
+            </>
+          )
+        }
       </div>
       {
         data.kind === "skill" && (

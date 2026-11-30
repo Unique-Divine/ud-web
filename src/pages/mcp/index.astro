@@ -41,10 +41,8 @@ const tools = servers.reduce((sum, server) => sum + server.toolCount, 0)
           <h1>MCP servers.<br /><span>Reviewed, published, listed.</span></h1>
         </PageActions>
         <p class="mcp-lead">
-          Model Context Protocol servers I maintain and publish. Each
-          install command runs the latest release, so the snippets keep
-          working as I ship new versions. Every tool is listed with whether
-          it only reads or can change something.
+          Model Context Protocol servers I maintain and publish. Each page shows
+          how to install the server and which tools can change state.
         </p>
         <p class="mcp-totals">
           {servers.length} servers · {tools} tools
@@ -61,14 +59,15 @@ const tools = servers.reduce((sum, server) => sum + server.toolCount, 0)
       <h2 id="rules-heading">Before you connect one</h2>
       <ul>
         <li>
-          Each server signs in as you or as your bot. Its write tools post,
-          edit, and delete with that identity. Server pages flag the destructive
-          ones.
+          Servers that connect to an account act with that account’s
+          permissions. Mori works with local repository indexes. Server pages
+          flag destructive tools.
         </li>
         <li>
-          To check a server's version, where it runs from, or whether an update
-          exists, ask the agent to call the <code>mcp_info</code> tool. Agents should
-          never read MCP client config files to find out; those files hold secrets.
+          For servers with an information tool, to check the version or whether
+          an update exists, ask the agent to call the <code>mcp_info</code> tool.
+          Agents should never read MCP client config files to find out; those files
+          hold secrets.
         </li>
         <li>
           Pages list environment variable names only. Put the values in your
@@ -101,17 +100,12 @@ const tools = servers.reduce((sum, server) => sum + server.toolCount, 0)
     position: absolute;
     inset: -14rem -1.5rem -4rem -1.5rem;
     z-index: -1;
-    background:
-      radial-gradient(
+    background: radial-gradient(
         ellipse closest-side at 38% 42%,
         #6366f11f,
         transparent
       ),
-      radial-gradient(
-        ellipse closest-side at 62% 30%,
-        #22d3ee14,
-        transparent
-      );
+      radial-gradient(ellipse closest-side at 62% 30%, #22d3ee14, transparent);
     pointer-events: none;
   }
   h1 {

@@ -54,12 +54,15 @@ const hash = (value: string) => createHash("sha256").update(value).digest("hex")
  * Parses and checks every manifest. Throws one error naming every problem,
  * so a bad import never replaces the snapshot.
  */
+const manifestPath = (folder: string) =>
+  `${folder === "mori" ? "mori" : `mcp/${folder}`}/${MANIFEST_FILE}`
+
 export function prepareManifests(sources: ManifestSource[]): McpManifest[] {
   const problems: string[] = []
   const manifests: McpManifest[] = []
   const slugs = new Set<string>()
   for (const { folder, raw } of sources) {
-    const where = `mcp/${folder}/${MANIFEST_FILE}`
+    const where = manifestPath(folder)
     let json: unknown
     try {
       json = JSON.parse(raw)
@@ -87,15 +90,20 @@ export function prepareManifests(sources: ManifestSource[]): McpManifest[] {
 
 /**
  * Reads `<root>/mcp/<folder>/site-manifest.json` for each folder and nothing
- * else. A folder without the file is a server that opted out of the site.
- * Symlinks are refused, so the importer never reads outside `mcp/`.
+ * else except Mori’s release manifest at `mori/site-manifest.json`. A
+ * folder without the file is a server that opted out of the site.
  */
 export async function readManifests(root: string): Promise<ManifestSource[]> {
   const mcpDir = path.join(root, "mcp")
   const sources: ManifestSource[] = []
   const entries = await readdir(mcpDir, { withFileTypes: true })
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
-    if (!entry.isDirectory() || entry.name.startsWith(".")) continue
+    if (
+      !entry.isDirectory() ||
+      entry.name.startsWith(".") ||
+      entry.name === "mori"
+    )
+      continue
     const file = path.join(mcpDir, entry.name, MANIFEST_FILE)
     try {
       if (!(await lstat(file)).isFile())
@@ -107,6 +115,14 @@ export async function readManifests(root: string): Promise<ManifestSource[]> {
       throw error
     }
     sources.push({ folder: entry.name, raw: await readFile(file, "utf8") })
+  }
+  const moriFile = path.join(root, manifestPath("mori"))
+  try {
+    if (!(await lstat(moriFile)).isFile())
+      throw new Error(`Not a regular file: ${manifestPath("mori")}`)
+    sources.push({ folder: "mori", raw: await readFile(moriFile, "utf8") })
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
   }
   return sources
 }
@@ -219,7 +235,7 @@ export async function importMcp(
   const date = new Date().toISOString().slice(0, 10)
   const status = fixture
     ? null
-    : git(root, ["status", "--porcelain", "--", "mcp"])
+    : git(root, ["status", "--porcelain", "--", "mcp", manifestPath("mori")])
   const provenance: McpProvenance = {
     repository,
     checkout: fixture ? null : git(root, ["rev-parse", "HEAD"]),
@@ -240,7 +256,7 @@ export async function importMcp(
       JSON.stringify(manifest, null, 2) + "\n",
     )
     provenance.servers[manifest.slug] = {
-      source: `mcp/${manifest.folder}/${MANIFEST_FILE}`,
+      source: manifestPath(manifest.folder),
       version: manifest.version,
       revision: manifest.generatedFrom.revision,
       sha256,

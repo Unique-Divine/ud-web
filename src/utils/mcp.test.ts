@@ -58,6 +58,21 @@ const server = (
 })
 
 describe("client snippets", () => {
+  test("Mori snippets use the native binary and the published server name", () => {
+    const mori = server("mori", {
+      registry: "github",
+      installCommand: "/absolute/path/to/mori",
+    })
+    expect(claudeCommand(mori)).toBe(
+      "claude mcp add mori-graph -- /absolute/path/to/mori",
+    )
+    expect(codexToml(mori)).toContain("[mcp_servers.mori-graph]")
+    expect(JSON.parse(cursorJson(mori)).mcpServers["mori-graph"]).toEqual({
+      command: "/absolute/path/to/mori",
+      args: [],
+    })
+  })
+
   test("Claude Code adds the server under its folder name", () => {
     expect(claudeCommand(server("slack"))).toBe(
       "claude mcp add slack -- bunx @uniquedivine/mcp-slack@latest",
@@ -78,7 +93,10 @@ describe("client snippets", () => {
     )
     expect(JSON.parse(cursorJson(pypi))).toEqual({
       mcpServers: {
-        telegram: { command: "uvx", args: ["uniquedivine-telegram-mcp@latest"] },
+        telegram: {
+          command: "uvx",
+          args: ["uniquedivine-telegram-mcp@latest"],
+        },
       },
     })
   })

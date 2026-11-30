@@ -68,7 +68,7 @@ export const mcpManifest = z.strictObject({
   slug: z.string().regex(/^[a-z0-9][a-z0-9-]*-mcp$/),
   title: z.string().min(1),
   description: z.string().min(1),
-  registry: z.enum(["npm", "pypi"]),
+  registry: z.enum(["npm", "pypi", "github"]),
   package: z.string().min(1),
   version: z.string().regex(/^\d+\.\d+\.\d+(?:[-+.][0-9A-Za-z.-]+)?$/),
   installCommand: z.string().min(1),
@@ -94,13 +94,16 @@ export type McpTool = z.infer<typeof mcpTool>
  */
 const SERVICE_TEXT = [/\bhosted\b/i, /\bpricing\b/i, /\bfree tier\b/i, /\$\d/]
 
-const PACKAGE_NAME: Record<McpManifest["registry"], RegExp> = {
+const PACKAGE_NAME: Record<
+  Exclude<McpManifest["registry"], "github">,
+  RegExp
+> = {
   npm: /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/,
   pypi: /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/,
 }
 
 /** Runner for each registry's published packages. */
-const RUNNER: Record<McpManifest["registry"], string> = {
+const RUNNER: Record<Exclude<McpManifest["registry"], "github">, string> = {
   npm: "bunx",
   pypi: "uvx",
 }
@@ -112,8 +115,16 @@ const RUNNER: Record<McpManifest["registry"], string> = {
  * manifest's version, so a published release never invalidates it.
  */
 export function expectedUrls(
-  m: Pick<McpManifest, "registry" | "package" | "folder">,
+  m: Pick<McpManifest, "registry" | "package" | "folder"> & {
+    version?: string
+  },
 ) {
+  if (m.registry === "github")
+    return {
+      installCommand: "/absolute/path/to/mori",
+      sourceUrl: "https://github.com/Unique-Divine/jiyuu/tree/main/mori",
+      registryUrl: `https://github.com/Unique-Divine/jiyuu/releases/tag/mori/v${m.version}`,
+    }
   return {
     installCommand: `${RUNNER[m.registry]} ${m.package}@latest`,
     sourceUrl: `https://github.com/Unique-Divine/jiyuu/tree/main/mcp/${m.folder}`,
@@ -144,7 +155,12 @@ export function manifestProblems(m: McpManifest, folder: string): string[] {
     problems.push(`writeCount ${m.writeCount} != ${m.tools.length - readOnly}`)
   if (m.tools.some((tool) => tool.readOnly && tool.destructive))
     problems.push("a read-only tool is marked destructive")
-  if (!PACKAGE_NAME[m.registry].test(m.package))
+  if (m.registry === "github") {
+    if (folder !== "mori" || m.package !== "mori" || m.envVars.length)
+      problems.push(
+        "GitHub release manifests are reserved for the credential-free Mori binary",
+      )
+  } else if (!PACKAGE_NAME[m.registry].test(m.package))
     problems.push(`package "${m.package}" is not a valid ${m.registry} name`)
   const expected = expectedUrls(m)
   if (m.installCommand !== expected.installCommand)

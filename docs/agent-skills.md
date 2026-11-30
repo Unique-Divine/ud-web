@@ -22,6 +22,11 @@ source revision, dirty state, file hashes, and original publication dates in
 snapshot. Keep edits in jiyuu, then reimport; generated pages are not the source.
 Automatic upstream syncing and machine skill installation are separate work.
 
+To refresh one folder, run command
+`bun scripts/import-skills.ts ../boku/jiyuu mori-graph`. The provenance file
+records the selected skill's revision on its pages and keeps the source revision
+of the previously imported catalogue.
+
 Each folder's `SKILL.md` becomes `/ai-skills/<folder>`. The declared skill name
 appears on the card; folder names determine URLs even when those names differ.
 The literal `references` directory is removed from reference URLs, and reference

@@ -33,7 +33,10 @@ export type McpServer = Pick<
 export const serverPath = (slug: string) => `${MCP_CATALOG_PATH}/${slug}`
 
 export const registryLabel = (registry: McpManifest["registry"]) =>
-  registry === "npm" ? "npm" : "PyPI"
+  ({ npm: "npm", pypi: "PyPI", github: "GitHub Releases" })[registry]
+
+const serverName = (server: McpServer) =>
+  server.registry === "github" ? "mori-graph" : server.folder
 
 /** Splits `bunx pkg@latest --flag` into a command and its arguments. */
 export function splitCommand(line: string): {
@@ -62,7 +65,7 @@ export function claudeCommand(server: McpServer): string {
   const env = snippetEnv(server).map(
     (name) => `-e '${name}=${placeholder(name)}' `,
   )
-  return `claude mcp add ${server.folder} ${env.join("")}-- ${server.installCommand}`
+  return `claude mcp add ${serverName(server)} ${env.join("")}-- ${server.installCommand}`
 }
 
 const tomlString = (value: string) => JSON.stringify(value)
@@ -71,7 +74,7 @@ export function codexToml(server: McpServer): string {
   const { command, args } = splitCommand(server.installCommand)
   const env = snippetEnv(server)
   return [
-    `[mcp_servers.${server.folder}]`,
+    `[mcp_servers.${serverName(server)}]`,
     `command = ${tomlString(command)}`,
     `args = [${args.map(tomlString).join(", ")}]`,
     ...(env.length
@@ -90,7 +93,7 @@ export function cursorJson(server: McpServer): string {
   return JSON.stringify(
     {
       mcpServers: {
-        [server.folder]: {
+        [serverName(server)]: {
           command,
           args,
           ...(env.length
@@ -129,6 +132,10 @@ export const unsafeTools = <T extends { name: string }>(tools: T[]) =>
 /** Pages elsewhere on the site that belong to one server. */
 export const RELATED_PAGES: Record<string, { href: string; label: string }[]> =
   {
+    "mori-mcp": [
+      { href: "/code/projects/mori", label: "Mori project" },
+      { href: "/ai-skills/mori-graph", label: "Mori Graph skill" },
+    ],
     "discord-mcp": [
       { href: "/discord-mcp", label: "Discord bot policy and intent review" },
       { href: "/discord-mcp/privacy-policy", label: "Privacy policy" },
@@ -193,7 +200,8 @@ export function softwareApplication(server: McpServer, site: string): JsonLd {
     softwareVersion: server.version,
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "Model Context Protocol server",
-    operatingSystem: "Linux, macOS, Windows",
+    operatingSystem:
+      server.registry === "github" ? "Linux, macOS" : "Linux, macOS, Windows",
     softwareRequirements: server.runtime,
     license: `https://spdx.org/licenses/${server.license}`,
     downloadUrl: server.registryUrl,
