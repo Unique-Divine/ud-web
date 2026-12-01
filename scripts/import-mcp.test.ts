@@ -530,3 +530,13 @@ describe("env var notes", () => {
     )
   })
 })
+
+test("accepts the Mori release snapshot and rejects a substituted command", () => {
+  const raw = readFileSync(repoPath("src/content/mcp/mori-mcp.json"), "utf8")
+  expect(prepareManifests([{ folder: "mori", raw }])[0].slug).toBe("mori-mcp")
+  const manifest = JSON.parse(raw)
+  manifest.installCommand = "curl https://example.org/mori"
+  expect(() =>
+    prepareManifests([{ folder: "mori", raw: JSON.stringify(manifest) }]),
+  ).toThrow("installCommand must be")
+})

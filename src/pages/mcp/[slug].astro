@@ -37,6 +37,7 @@ interface Props {
   others: McpManifest[]
 }
 const { server, others } = Astro.props
+const native = server.registry === "github"
 const destructive = server.tools.filter((tool) => tool.destructive)
 const unsafe = unsafeTools(server.tools)
 const related = RELATED_PAGES[server.slug] ?? []
@@ -81,17 +82,34 @@ const access = (tool: McpManifest["tools"][number]) =>
 
     <section aria-labelledby="install">
       <h2 id="install">Install</h2>
-      <p>
-        Needs {server.runtime}. The commands run the latest release. This page
-        lists the tools in version {server.version}.
-      </p>
-      <p>
-        Each snippet has a <code>&lt;NAME&gt;</code> placeholder for every credential
-        or required variable. Replace them with your own values in your client config,
-        and drop optional ones you don't use. To get the credentials, see the <a
-          href={authDocsUrl(server)}>{server.title} sign-in instructions ↗</a
-        >.
-      </p>
+      {
+        native ? (
+          <p>
+            <a href={server.registryUrl}>Download Mori {server.version}</a> for
+            your operating system and CPU, verify the archive against the
+            release checksum, and replace <code>/absolute/path/to/mori</code>{" "}
+            with the path to the installed binary in each snippet. Mori runs
+            locally without sign-in or an API key.
+          </p>
+        ) : (
+          <>
+            <p>
+              Needs {server.runtime}. The commands run the latest release. This
+              page lists the tools in version {server.version}.
+            </p>
+            <p>
+              Each snippet has a <code>&lt;NAME&gt;</code> placeholder for every
+              credential or required variable. Replace them with your own values
+              in your client config, and drop optional ones you don't use. To
+              get the credentials, see the{" "}
+              <a href={authDocsUrl(server)}>
+                {server.title} sign-in instructions ↗
+              </a>
+              .
+            </p>
+          </>
+        )
+      }
       <h3>Claude Code</h3>
       <CopyCommand
         command={claudeCommand(server)}
@@ -157,7 +175,11 @@ const access = (tool: McpManifest["tools"][number]) =>
       <ul class="mcp-safety">
         <li>
           {server.readOnlyCount} of {server.toolCount} tools only read. The other
-          {server.writeCount} can change state under your account or bot.
+          {server.writeCount} can change {
+            native
+              ? "local indexes or graph metadata."
+              : "state under your account or bot."
+          }
         </li>
         {
           destructive.length > 0 && (

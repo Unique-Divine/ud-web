@@ -125,23 +125,38 @@
     },
     "mori-graph/graphql": {
       "source": "mori-graph/references/graphql.md",
-      "sha256": "9fea2597a6848f21cb01d865867be16542bba55f32067d9dc7eac077ba5dee44",
-      "publishDate": "2026-11-21"
-    },
-    "mori-graph/setup": {
-      "source": "mori-graph/references/setup.md",
-      "sha256": "cbc624b7c16dc0c0f3260f920746a80028f9528ed985ef2f35a3ad955bfde9da",
-      "publishDate": "2026-11-21"
+      "sha256": "f28445be0790c23d29d2811f8e4a2f00a342fa6e41b4810c2e181a46031f9027",
+      "publishDate": "2026-11-21",
+      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
+      "dirty": false
     },
     "mori-graph/tool-source": {
       "source": "mori-graph/references/tool-source.md",
-      "sha256": "90ab997d73f97e064bf427df9e83471f959b4f46da9ac4217aecc73efb23127f",
-      "publishDate": "2026-11-21"
+      "sha256": "1d645af2386094c68e80e696d952c5526dc457484f09459936093ca0a77c7b00",
+      "publishDate": "2026-11-21",
+      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
+      "dirty": false
     },
     "mori-graph": {
       "source": "mori-graph/SKILL.md",
-      "sha256": "0cee11829940d4492e3744c58e831f6c08db3866e716692082af188547d8c5a8",
-      "publishDate": "2026-11-21"
+      "sha256": "2ae8c219238984beafca387fbdb4e8f66eb6dcc0eb5ef10109ac6296ddd617c2",
+      "publishDate": "2026-11-21",
+      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
+      "dirty": false
+    },
+    "mori-graph/setup": {
+      "source": "mori-graph/workflows/setup.md",
+      "sha256": "fa54a03222373f8606eb81183d2fab061d9e209c287363d0ce4f776e9ebfce70",
+      "publishDate": "2026-11-21",
+      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
+      "dirty": false
+    },
+    "mori-graph/workflows/tool-source": {
+      "source": "mori-graph/workflows/tool-source.md",
+      "sha256": "8d2edd8a5925dfe4daf5622f65115a49ee03fe166f07eefd4cf0fe85ed0871b1",
+      "publishDate": "2026-11-30",
+      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
+      "dirty": false
     },
     "new-chat-prompt": {
       "source": "new-chat-prompt/SKILL.md",

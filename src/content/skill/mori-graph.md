@@ -22,11 +22,11 @@ Mori lives in `mori/` of <https://github.com/Unique-Divine/jiyuu> and ships as
 `mori/v*` releases. It carries GraphQL cross-repo linking (a GraphQL client
 operation links to the gqlgen resolver that answers it). The MCP server key
 is `mori-graph`, so the tools are `mcp__mori-graph__search_graph` and so on.
-The binary is still named `codebase-memory-mcp` until the Rust `mori` binary
-ships; commands below use that name. Read [setup.md](/ai-skills/mori-graph/setup) to
-install, register, and index; [graphql.md](/ai-skills/mori-graph/graphql) for API
-questions across repos; [tool-source.md](/ai-skills/mori-graph/tool-source) to work
-on Mori itself.
+Use the `mori` executable from the published archive. Mori 0.13.1 uses
+`codebase-memory-mcp` for rollback. Read
+[setup.md](/ai-skills/mori-graph/setup) to install, register, and index;
+[graphql.md](/ai-skills/mori-graph/graphql) for API questions across repos;
+[tool-source.md](/ai-skills/mori-graph/workflows/tool-source) to work on Mori itself.
 
 ## Start of a Task
 
@@ -38,16 +38,17 @@ on Mori itself.
 
 ## Which Tool
 
-| Question                        | Call                                                                  |
-| ------------------------------- | --------------------------------------------------------------------- |
-| Who calls X?                    | `trace_path(direction="inbound")`                                     |
-| What does X call?               | `trace_path(direction="outbound")`                                    |
-| Find a symbol                   | `search_graph(name_pattern=".*Name.*")`, then `get_code_snippet`      |
-| Exact text                      | `search_code`                                                         |
-| Calls between services or repos | `query_graph` with Cypher on `HTTP_CALLS`, `GRAPHQL_CALLS`, `CROSS_*` |
-| Effect of local changes         | `detect_changes()`                                                    |
-| Dead code                       | `search_graph(max_degree=0, exclude_entry_points=true)`               |
-| Repo overview                   | `get_architecture`                                                    |
+| Question                                      | Call                                                                                                                                                                            |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Who calls X?                                  | `trace_path(direction="inbound")`                                                                                                                                               |
+| What does X call?                             | `trace_path(direction="outbound")`                                                                                                                                              |
+| Find a symbol                                 | `search_graph(name_pattern=".*Name.*")`, then `get_code_snippet`                                                                                                                |
+| Find the lexicon term that documents a symbol | `query_graph` on `MENTIONS` from `Section` to the symbol. See [Graph Links](https://github.com/Unique-Divine/jiyuu/blob/main/ai-skills/lexicon-domain-lang/workflows/graph.md). |
+| Exact text                                    | `search_code`                                                                                                                                                                   |
+| Calls between services or repos               | `query_graph` with Cypher on `HTTP_CALLS`, `GRAPHQL_CALLS`, `CROSS_*`                                                                                                           |
+| Effect of local changes                       | `detect_changes()`                                                                                                                                                              |
+| Dead code                                     | `search_graph(max_degree=0, exclude_entry_points=true)`                                                                                                                         |
+| Repo overview                                 | `get_architecture`                                                                                                                                                              |
 
 `trace_path` needs exact names, so find them with `search_graph` first. Use
 `direction="both"` when callers may live in another repo.
@@ -90,7 +91,6 @@ must not claim graph results it didn't get.
 
 ## Upgrades
 
-Install and upgrade through mise and the `mori/v*` releases, as in
-[setup.md](/ai-skills/mori-graph/setup). Never run `codebase-memory-mcp install` or
-`update`: they rewrite this skill, register the server under the old key,
-and fetch a build without Mori's GraphQL linking.
+Install and upgrade through mise and the `mori/v*` releases. Follow the
+client and hook migration instructions in [setup.md](/ai-skills/mori-graph/setup)
+when the executable name changes.

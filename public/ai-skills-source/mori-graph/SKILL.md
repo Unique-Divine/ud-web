@@ -17,18 +17,18 @@ Mori lives in `mori/` of https://github.com/Unique-Divine/jiyuu and ships as
 `mori/v*` releases. It carries GraphQL cross-repo linking (a GraphQL client
 operation links to the gqlgen resolver that answers it). The MCP server key
 is `mori-graph`, so the tools are `mcp__mori-graph__search_graph` and so on.
-The binary is still named `codebase-memory-mcp` until the Rust `mori` binary
-ships; commands below use that name. Read [setup.md](references/setup.md) to
-install, register, and index; [graphql.md](references/graphql.md) for API
-questions across repos; [tool-source.md](references/tool-source.md) to work
-on Mori itself.
+Use the `mori` executable from the published archive. Mori 0.13.1 uses
+`codebase-memory-mcp` for rollback. Read
+[setup.md](workflows/setup.md) to install, register, and index;
+[graphql.md](references/graphql.md) for API questions across repos;
+[tool-source.md](workflows/tool-source.md) to work on Mori itself.
 
 ## Start of a Task
 
 1. `list_projects`: pick the project whose `root_path` contains the working
    directory and pass its `name` as `project`, never a folder name.
 2. `index_status` for that project. A stale or missing index answers wrong;
-   reindex first (see [setup.md](references/setup.md)).
+   reindex first (see [setup.md](workflows/setup.md)).
 3. Choose an evidence tier (below), then query.
 
 ## Which Tool
@@ -38,6 +38,7 @@ on Mori itself.
 | Who calls X? | `trace_path(direction="inbound")` |
 | What does X call? | `trace_path(direction="outbound")` |
 | Find a symbol | `search_graph(name_pattern=".*Name.*")`, then `get_code_snippet` |
+| Find the lexicon term that documents a symbol | `query_graph` on `MENTIONS` from `Section` to the symbol. See [Graph Links](https://github.com/Unique-Divine/jiyuu/blob/main/ai-skills/lexicon-domain-lang/workflows/graph.md). |
 | Exact text | `search_code` |
 | Calls between services or repos | `query_graph` with Cypher on `HTTP_CALLS`, `GRAPHQL_CALLS`, `CROSS_*` |
 | Effect of local changes | `detect_changes()` |
@@ -85,7 +86,6 @@ must not claim graph results it didn't get.
 
 ## Upgrades
 
-Install and upgrade through mise and the `mori/v*` releases, as in
-[setup.md](references/setup.md). Never run `codebase-memory-mcp install` or
-`update`: they rewrite this skill, register the server under the old key,
-and fetch a build without Mori's GraphQL linking.
+Install and upgrade through mise and the `mori/v*` releases. Follow the
+client and hook migration instructions in [setup.md](workflows/setup.md)
+when the executable name changes.

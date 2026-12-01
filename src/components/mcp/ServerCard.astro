@@ -23,10 +23,16 @@ const { server, as: Heading = "h3" } = Astro.props
       server.writeCount
     } write
   </p>
-  <CopyCommand
-    command={server.installCommand}
-    label={`Copy the ${server.title} install command`}
-  />
+  {
+    server.registry === "github" ? (
+      <a href={server.registryUrl}>Download the native binary</a>
+    ) : (
+      <CopyCommand
+        command={server.installCommand}
+        label={`Copy the ${server.title} install command`}
+      />
+    )
+  }
   <a class="mcp-card-more" href={serverPath(server.slug)}
     >Setup, safety, and tools <span aria-hidden="true">→</span></a
   >

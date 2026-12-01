@@ -65,14 +65,16 @@ export function mcpServerMarkdown(server: McpManifest): string {
       `[Source](${server.sourceUrl}).`,
     ].join(" "),
     "## Install",
-    [
-      `Needs ${server.runtime}. The commands run the latest release. This`,
-      `page lists the tools in version ${server.version}. Each snippet has a`,
-      "`<NAME>` placeholder for",
-      "every credential or required variable. Replace them with your own",
-      "values in your client config. To get the credentials, see the",
-      `[${server.title} sign-in instructions](${authDocsUrl(server)}).`,
-    ].join(" "),
+    server.registry === "github"
+      ? `[Download Mori ${server.version}](${server.registryUrl}), verify the release checksum, and replace \`/absolute/path/to/mori\` in the snippets with the installed binary path. Mori runs locally without sign-in or an API key.`
+      : [
+          `Needs ${server.runtime}. The commands run the latest release. This`,
+          `page lists the tools in version ${server.version}. Each snippet has a`,
+          "`<NAME>` placeholder for",
+          "every credential or required variable. Replace them with your own",
+          "values in your client config. To get the credentials, see the",
+          `[${server.title} sign-in instructions](${authDocsUrl(server)}).`,
+        ].join(" "),
     "### Claude Code",
     codeBlock(claudeCommand(server), "sh"),
     "### Codex",
@@ -101,7 +103,7 @@ export function mcpServerMarkdown(server: McpManifest): string {
   sections.push(
     "## Tools",
     `${server.toolCount} tools: ${server.readOnlyCount} only read, and ` +
-      `${server.writeCount} can change state under your account or bot. ` +
+      `${server.writeCount} can change ${server.registry === "github" ? "local indexes or graph metadata" : "state under your account or bot"}. ` +
       "Access `read` changes nothing; `destructive` tools need your " +
       "client's approval prompt.",
     markdownTable(
@@ -121,9 +123,8 @@ export function mcpServerMarkdown(server: McpManifest): string {
 
 /** Rules from the catalog page's "Before you connect one" list. */
 const CATALOG_RULES = [
-  "Each server signs in as you or as your bot. Its write tools post, edit, " +
-    "and delete with that identity. Server pages flag the destructive ones.",
-  "To check a server's version, where it runs from, or whether an update " +
+  "Servers that connect to an account act with that account’s permissions. Mori works with local repository indexes. Server pages flag destructive tools.",
+  "For servers with an information tool, to check the version or whether an update " +
     "exists, ask the agent to call the `mcp_info` tool. Agents should never " +
     "read MCP client config files to find out; those files hold secrets.",
   "Pages list environment variable names only. Put the values in your " +
@@ -133,20 +134,22 @@ const CATALOG_RULES = [
 /** The `/mcp` catalog as Markdown: every server, then the rules. */
 export function mcpCatalogMarkdown(servers: McpManifest[]): string {
   const tools = servers.reduce((sum, server) => sum + server.toolCount, 0)
-  return [
-    MCP_CATALOG_DESCRIPTION,
-    `Maintained by ${MAINTAINER}. ${servers.length} servers, ${tools} tools.`,
-    "## Servers",
-    servers
-      .map(
-        (server) =>
-          `- [${server.title}](${serverPath(server.slug)}): ` +
-          `${server.description} ${server.toolCount} tools, ` +
-          `${server.readOnlyCount} read-only ` +
-          `([Markdown](${serverPath(server.slug)}.md)).`,
-      )
-      .join("\n"),
-    "## Before You Connect One",
-    CATALOG_RULES.map((rule) => `- ${rule}`).join("\n"),
-  ].join("\n\n") + "\n"
+  return (
+    [
+      MCP_CATALOG_DESCRIPTION,
+      `Maintained by ${MAINTAINER}. ${servers.length} servers, ${tools} tools.`,
+      "## Servers",
+      servers
+        .map(
+          (server) =>
+            `- [${server.title}](${serverPath(server.slug)}): ` +
+            `${server.description} ${server.toolCount} tools, ` +
+            `${server.readOnlyCount} read-only ` +
+            `([Markdown](${serverPath(server.slug)}.md)).`,
+        )
+        .join("\n"),
+      "## Before You Connect One",
+      CATALOG_RULES.map((rule) => `- ${rule}`).join("\n"),
+    ].join("\n\n") + "\n"
+  )
 }

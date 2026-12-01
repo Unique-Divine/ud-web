@@ -16,7 +16,7 @@ just build
 ## Import
 
 Script `scripts/import-mcp.ts` reads `<jiyuu>/mcp/<folder>/site-manifest.json`
-for each folder and no other file. Jiyuu's `just mcp-manifest` generates those
+for each folder and the release manifest at `<jiyuu>/mori/site-manifest.json`. Jiyuu's `just mcp-manifest` generates those
 manifests; a server that opts out has none and gets no page. Module
 `src/utils/mcp-schema.ts` holds the schema that both the importer and the
 collection use. The importer also rejects:
@@ -36,6 +36,13 @@ collection use. The importer also rejects:
   copy `checkNote` in jiyuu's `mcp/scripts/site-manifest.ts`.
 - hosted-service or pricing text
 - fixture manifests mixed with real ones
+
+Mori's manifest points to the verified GitHub release and uses the installed
+`mori` binary. Generate it from that binary with command
+`bun mori/scripts/site-manifest.ts /absolute/path/to/mori RELEASE_COMMIT`
+in Jiyuu. The generator lists tools over MCP and records their access hints.
+The importer only accepts the fixed Mori source path and matching release URL
+for the GitHub source type.
 
 It reports every problem at once and stages the new snapshot in
 `src/content/mcp.next`, provenance included. Provenance lives in the snapshot
