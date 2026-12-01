@@ -116,7 +116,7 @@ export const collections = {
       summary: z.string(),
       /** One short line for compact listings; falls back to `summary`. */
       tagline: z.string().optional(),
-      role: z.string(),
+      role: z.string().optional(),
       icon: z
         .enum([
           "code",

@@ -1,21 +1,43 @@
 ---
-title: "Following a GraphQL Operation Across Repositories With Mori"
+title: "Who Uses This GraphQL Field?"
 publishDate: 2026-12-01
-excerpt: "Run a local Mori link pass and trace a TypeScript GraphQL query to its Go resolver."
+excerpt: "Before changing a GraphQL field, find the client code that requests it and the server code that supplies it."
 category: Coding
 tags: [mori, graphql, ai]
 stickyToc: true
 ---
 
-A GraphQL operation can be easy to find on the client and awkward to trace
-on the server. The operation has a name. The schema has a field path. The Go
-resolver has a method name. Mori can connect those three facts if it can read
-the operation and resolve the server’s binding.
+Say you're about to rename a GraphQL field called `trades`. Which client
+requests would break, and which server function should you read before
+changing it? A search for `trades` can turn up types, tests, and unrelated
+uses. The request itself might be called `OpenTrades`, and the function
+that supplies the field might live in a different repository.
 
-I ran this example with Mori 0.14.8. It uses two directories and enough
-source for static analysis. It does not need a running GraphQL server.
+I use [Mori](/code/projects/mori), a tool that indexes source code into a
+local graph, to narrow down which files to read. In this example it connects
+a TypeScript function that sends a request, the field path declared by the
+GraphQL schema, and the Go resolver, the method that supplies the field's
+value.
 
-## Make a Client and Server
+![A TypeScript function called openTrades requests Query.perp.trades, and the Go method Trades supplies that field](../../assets/images/projects/mori/graphql-field-path.png)
+
+## Three Places to Look Before Changing the Field
+
+| Where to Look | What to Check |
+| --- | --- |
+| Client file `trades.ts` | Function `openTrades` sends the query named `OpenTrades`. |
+| Schema file `schema.graphqls` | The query asks for `trades` under the root field `perp`, giving the path `Query.perp.trades`. |
+| Server file `schema.resolvers.go` | Go method `Trades` supplies the value for that field. |
+
+These are the places I'd review together before changing the field. The
+example below shows how to recover that trail from source, including the
+files to open.
+
+## Try It on Two Small Repositories
+
+I ran the example with Mori 0.14.8. You can reproduce it with two directories
+and a few source files. Mori reads the files directly, so you can leave the
+server stopped. [Mori setup guide](/ai-skills/mori-graph/setup)
 
 In directory `client`, put this in file `trades.ts`.
 
@@ -61,9 +83,10 @@ func (r *perpResolver) Trades(ctx context.Context, obj *Perp) ([]*Trade, error) 
 }
 ```
 
-## Index, Link, and Query
+## Find the Client and Resolver in Mori
 
-From the directory containing both examples, give the indexes explicit names.
+From the parent directory, index each side. Then tell Mori to link the
+client's requests to fields in the server's schema.
 
 ```sh
 mori cli --quiet index_repository --repo_path "$PWD/server" --name example-server
@@ -72,9 +95,9 @@ mori cli --quiet index_repository \
   '{"repo_path":"./client","name":"example-client","mode":"cross-repo-intelligence","target_projects":["example-server"]}'
 ```
 
-My link run returned two cross-repo GraphQL edges. The operation reaches
-both `Query.perp` and `Query.perp.trades`. I queried the provider graph
-for the resolver and the callers recorded against its route.
+Mori linked the request to both the outer field `Query.perp` and the nested
+field `Query.perp.trades`. The query below asks for the resolver of the
+nested field and the client code Mori recorded against it.
 
 ```sh
 mori cli --quiet query_graph '{
@@ -83,17 +106,17 @@ mori cli --quiet query_graph '{
 }'
 ```
 
-The result had one row. The route was `Query.perp.trades`, the handler
-was method `Trades` in file `schema.resolvers.go`, and the caller map
-listed function `openTrades` in file `trades.ts`.
+The result had one row. For `Query.perp.trades`, it pointed me to method
+`Trades` in file `schema.resolvers.go` and function `openTrades` in file
+`trades.ts`.
 
-## Check What the Graph Can See
+## Read the Files Before You Make the Change
 
-The edge gives me the two files I need to open. I still read the operation
-to check which fields it requests and the resolver to see what it does.
-Here, the resolver body calls `r.store.OpenTrades`. The GraphQL edge says
-nothing about what that store reads or how the server authorizes the
-request.
+I open the client query to see which fields it requests, then read the
+resolver to see what it does. Here, method `Trades` calls
+`r.store.OpenTrades`. I'd read that method and the relevant tests before
+changing what the field returns. The graph link comes from source, so it
+can't tell me which clients call it in production.
 
 If a link is missing, check that the client query exists as source text,
 that the provider indexed its schema and resolver files, and that the link

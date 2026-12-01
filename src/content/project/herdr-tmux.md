@@ -1,7 +1,6 @@
 ---
 title: "Herdr Tmux"
 summary: "A Herdr plugin for tmux-style pane layouts, numbered quick jumps, and tab reordering in Neovim."
-role: "Creator and maintainer"
 icon: neovim
 links:
   - label: Documentation
