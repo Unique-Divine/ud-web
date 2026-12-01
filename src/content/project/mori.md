@@ -1,7 +1,6 @@
 ---
 title: "Mori (森)"
 summary: "A local code graph for tracing callers, dependencies, and connections between repositories."
-role: "Maintainer"
 icon: code
 links:
   - label: Source
@@ -51,9 +50,9 @@ client and provider graphs and records where an operation reaches a route
 in another project. For gqlgen, Mori can also connect that route to the
 resolver method when it can resolve the binding.
 
-The [GraphQL walkthrough](/blog/26-12-01-mori-graphql-across-repos) builds two small examples
-and follows operation `OpenTrades` to method `Trades`. It shows the graph
-result and the source checks I use before relying on it.
+The [GraphQL walkthrough](/blog/26-12-01-mori-graphql-across-repos) shows how
+to find the client and resolver to check before changing a field. It follows
+operation `OpenTrades` from a TypeScript client to the Go method `Trades`.
 
 ## Read the Source Before Acting
 

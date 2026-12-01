@@ -1,24 +1,49 @@
 ---
 title: "Jiyuu (自由)"
-summary: "My public monorepo of tools I use every day as an engineer: agent skills, custom MCP servers, CLIs, and TypeScript libraries, plus my notes on core algorithms."
-tagline: "Monorepo of tools I use daily; custom MCPs and agent skills."
-role: "Creator and maintainer"
+summary: "My public repository for tools I use to read unfamiliar code, review pull requests, connect coding agents to other apps, and run database upgrades."
+tagline: "Mori, Evolve SQLite, and the tools I use with coding agents."
 featured: true
 icon: jiyuu
 order: -1
 links:
   - label: Source Code
     href: https://github.com/Unique-Divine/jiyuu
-  - label: Agent Skills
-    href: https://github.com/Unique-Divine/jiyuu/tree/main/ai-skills
 ---
 
-Jiyuu (自由) is Japanese for "freedom." It's where I keep the tools I use
-every day, in the open, so anyone can take them.
+Jiyuu (自由) means "freedom" in Japanese. I started the repository in 2023
+to keep my algorithm notes and practice solutions in one place. It now also
+holds tools I reach for when I need to answer questions such as "Who calls
+this function?" and "Which review findings apply to the code in this PR?"
 
-The repository started in 2023 as a place for algorithm practice and has grown
-into a monorepo of about 370 commits. It's Bun and TypeScript first, with Go
-and Rust where they fit the job better.
+## Mori
+
+When I'm about to change a function in an unfamiliar repository, I want to
+know who calls it and where to look for tests. Mori indexes source into a
+local graph, so I can follow callers and dependencies from the command line,
+from a coding agent, or in a browser. It can also connect repositories, such
+as a TypeScript app and the Go server that handles its GraphQL requests.
+
+![A graph centered on function cbm_max_file_bytes, with incoming and outgoing relationships visible](../../assets/images/projects/mori/lens-galaxy.jpg)
+
+The capture shows the upstream Lens graph UI that Mori embeds, browsing
+relationships in the public Codebase Memory MCP repository. The short
+recording follows a two-hop call path in the same interface.
+[Watch the recording](https://github.com/Unique-Divine/jiyuu/blob/main/mori/docs/images/lens-galaxy.gif)
+
+[Mori project](/code/projects/mori) · [Mori MCP setup and tools](/mcp/mori-mcp) · [Mori Graph skill](/ai-skills/mori-graph)
+
+## MCP Servers
+
+The Model Context Protocol (MCP) lets a coding agent call tools outside its
+editor. Jiyuu's server pages show how to connect each server and which tools
+can change data.
+
+- [Mori](/mcp/mori-mcp) looks up symbols, callers, and dependencies in a
+  local repository index.
+- [Slack](/mcp/slack-mcp) searches workspace conversations and looks up
+  message threads.
+- [Discord](/mcp/discord-mcp) works with server channels and messages.
+- [Telegram](/mcp/telegram-mcp) works with chats and messages.
 
 ## Agent Skills
 
@@ -27,22 +52,14 @@ an AI coding agent can follow for a task I do repeatedly: writing and reviewing
 pull requests, watching CI, routing work across my repositories, querying
 Nibiru chain and Sai data, and editing prose so it doesn't read like a model
 wrote it. They work in Claude Code, Codex, Cursor, and other agents that read
-skills.
+skills. [Browse the skills](/ai-skills)
 
-## Tools
+## Command-Line Tools and Libraries
 
-- [Mori](/code/projects/mori) indexes local repositories and connects
-  calls across them. It ships as its own binary, with an [MCP server
-  profile](/mcp/mori-mcp) and a [companion skill](/ai-skills/mori-graph).
-- [Evolve SQLite](/code/projects/evolve-sqlite) plans and applies
-  transactional SQLite migrations.
-
-- **gh-rev** is a Rust CLI that keeps a durable review ledger for a branch or
-  pull request. It follows the PR as it changes and refuses to record new
-  findings against a commit that has moved.
-- **MCP servers for Slack and Telegram**, adapted from open-source servers,
-  let agents work through my own accounts. Sending anything needs my explicit
-  approval.
+- [Evolve SQLite](/code/projects/evolve-sqlite) rehearses database upgrades
+  on a copy and checks that application data survives before committing.
+- [gh-rev](/ai-skills/gh-rev) keeps a review ledger for a branch or pull
+  request. It ties findings to the commit under review.
 - **`@uniquedivine/bash`** runs shell scripts written in TypeScript with the
   Bun Shell.
 - **tg-sai** handles Sai's Telegram administration and chat custody.

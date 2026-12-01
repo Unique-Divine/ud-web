@@ -33,7 +33,7 @@ const metadata = {
       href="/code/projects">← All Projects</a
     >
     <header class="mt-8 mb-10">
-      <p class="text-muted mb-3">{data.role}</p>
+      {data.role && <p class="text-muted mb-3">{data.role}</p>}
       <PageActions>
         <h1 class="text-4xl sm:text-5xl font-heading font-bold tracking-tight">
           {data.title}

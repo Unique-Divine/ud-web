@@ -14,7 +14,7 @@ const { projects } = Astro.props
   {
     projects.map(({ id, data }) => (
       <li class="py-6 sm:py-8">
-        <p class="text-sm text-muted mb-2">{data.role}</p>
+        {data.role && <p class="text-sm text-muted mb-2">{data.role}</p>}
         <h3 class="text-2xl sm:text-3xl font-heading font-bold tracking-tight">
           <a
             class="inline-flex items-center gap-3 hover:text-blue-600 dark:hover:text-cyan-300 focus-visible:underline"
