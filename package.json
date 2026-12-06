@@ -58,7 +58,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "globals": "^17.14.0",
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^5.5.0",
     "mdast-util-to-string": "^4.0.0",
     "playwright": "1.65.1",
     "postcss": "^8",
