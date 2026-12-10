@@ -89,6 +89,11 @@
     "input": "d7a22ac51184e6a309e082e1fc39546e811cb4eaacdd936e411fdc9587e358a7",
     "sha256": "c0e249d4ca9549329caf167501da43726a6cccb843a8542c1b093739736fc174"
   },
+  "photocraft": {
+    "title": "PhotoCraft",
+    "input": "cf282a385a24a500cf11f45b8967a28910a37b8c5eb14fdfe886590503cbc81b",
+    "sha256": "1be1af3c8ef5cd86b2f48aff4e86826f6c58c46e5e4502b2eac548fc72e5cbab"
+  },
   "postgresql-psql": {
     "title": "PostgreSQL psql Skill",
     "input": "a8399c72a86560dc58717f1705a84c5742adb848abbaf648a9d2ebcc9befbcba",
