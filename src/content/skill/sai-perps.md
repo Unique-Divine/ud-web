@@ -16,15 +16,15 @@ If agent skill `sai` is not installed, read it from its repository at
 <https://github.com/Unique-Divine/jiyuu/tree/main/ai-skills/sai>. The `sai`
 CLI also prints its packaged copy with `sai --skill`.
 
-| Old page in `sai-perps`            | Page in `sai`                                                   |
-| ---------------------------------- | --------------------------------------------------------------- |
-| `references/sai-contracts.md`      | [`references/contracts.md`](/ai-skills/sai/contracts)           |
-| `references/sai-vaults.md`         | [`references/vaults.md`](/ai-skills/sai/vaults)                 |
-| `references/sai-graphql.md`        | [`references/graphql.md`](/ai-skills/sai/graphql)               |
-| `references/sai-rest.md`           | [`references/rest.md`](/ai-skills/sai/rest)                     |
-| `references/sai-referrals.md`      | [`references/referrals.md`](/ai-skills/sai/referrals)           |
-| `references/sai-reconciliation.md` | [`references/reconciliation.md`](/ai-skills/sai/reconciliation) |
-| `examples/sai-perps-prompts.md`    | [`examples/prompts.md`](/ai-skills/sai/examples/prompts)        |
+| Old page in `sai-perps`            | Page in `sai`                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `references/sai-contracts.md`      | [`references/contracts.md`](/ai-skills/sai/contracts)                    |
+| `references/sai-vaults.md`         | [`references/vaults.md`](/ai-skills/sai/vaults)                          |
+| `references/sai-graphql.md`        | [`references/graphql.md`](/ai-skills/sai/graphql)                        |
+| `references/sai-rest.md`           | [`references/rest.md`](/ai-skills/sai/rest)                              |
+| `references/sai-referrals.md`      | [`references/referrals.md`](/ai-skills/sai/referrals)                    |
+| `references/sai-reconciliation.md` | [`workflows/reconciliation.md`](/ai-skills/sai/workflows/reconciliation) |
+| `examples/sai-perps-prompts.md`    | [`examples/prompts.md`](/ai-skills/sai/examples/prompts)                 |
 
 The links above work when both skills sit in the same directory. Otherwise
 use the same paths under the repository URL.

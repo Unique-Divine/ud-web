@@ -17,6 +17,9 @@ call them. This is the "ubiquitous language" of domain-driven design.
 
 Read [format.md](/ai-skills/lexicon-domain-lang/format) before creating or editing a
 `LEXICON.md`.
+Use one heading per canonical term. When a source symbol implements or stores
+the concept, add a qualified reference under *See*. For graph navigation and
+verification, read [Graph Links](/ai-skills/lexicon-domain-lang/workflows/graph).
 
 ## Which Lexicons Apply
 
