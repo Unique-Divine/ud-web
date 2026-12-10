@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/Unique-Divine/jiyuu",
-  "revision": "72339d43ab816c7b8af6c9350ae0faad1d77d2b1",
+  "revision": "ffdd08baf1098e59961e402deeccae8adf7d3448",
   "dirty": false,
   "pages": {
     "drill-spec": {
@@ -30,7 +30,7 @@
     },
     "gh-ci-watch": {
       "source": "gh-ci-watch/SKILL.md",
-      "sha256": "88b1afd65b910fad9c58d24bbda2d1a4b83eea7de55ea060e4abe362748cb842",
+      "sha256": "2bb08960e343fff7fa7ebe8907626c7d5687e204484c23a05d0026a5761770ae",
       "publishDate": "2026-10-19"
     },
     "gh-labels": {
@@ -40,52 +40,57 @@
     },
     "gh-pr-review": {
       "source": "gh-pr-review/SKILL.md",
-      "sha256": "a2adcb4a2d6828744a4e194b4c14ca10ff24596a203c1b5d0d137c5de7384105",
+      "sha256": "7d2517e712fdc1dbf342435bede9f77f1e9edbfa4b0bf422c929482aa71b7b6d",
       "publishDate": "2026-10-19"
     },
     "gh-pr": {
       "source": "gh-pr/SKILL.md",
-      "sha256": "ecdead4955ed0cff374bf3dd1f2edb159eee04349044341201ea5c8f92c5f792",
+      "sha256": "37026eaa07f3a9c90e95967e9337697edca88f4df7872e585906e7f7bf7e076c",
       "publishDate": "2026-10-19"
     },
     "gh-rev/cli": {
       "source": "gh-rev/references/cli.md",
-      "sha256": "6a2d179ba0798215de41104e7a4ad2876fab636e6e114d3e26e9a52a77145028",
-      "publishDate": "2026-10-19"
-    },
-    "gh-rev/implement-review-feedback": {
-      "source": "gh-rev/references/implement-review-feedback.md",
-      "sha256": "2f710b4be5a73620de1bd7fc1f677d772344afd651624821430affdc4d4e0fc8",
-      "publishDate": "2026-10-19"
-    },
-    "gh-rev/review-local-branch": {
-      "source": "gh-rev/references/review-local-branch.md",
-      "sha256": "814101b16a2714503af8a74ea7edc194be0a78e6b972a3c0eb853f2e98435e55",
-      "publishDate": "2026-10-19"
-    },
-    "gh-rev/review-pull-request": {
-      "source": "gh-rev/references/review-pull-request.md",
-      "sha256": "75d72081c99b0156115fc0c8124081e5f977cc5bb81311fb7dca3973489b7aaf",
-      "publishDate": "2026-10-19"
-    },
-    "gh-rev/work-revisions": {
-      "source": "gh-rev/references/work-revisions.md",
-      "sha256": "a58d71e0876a07697656017b610fd297c0434915030f5908c638586e06a048bf",
+      "sha256": "f7796177dda2bf03405181c7b4093d5816336561ae4363507de2e315f2941834",
       "publishDate": "2026-10-19"
     },
     "gh-rev": {
       "source": "gh-rev/SKILL.md",
-      "sha256": "b281fcda4977c891610ee0ebec2a91999f1f0d487171f8382c017a6736d591b3",
+      "sha256": "22cb021ea8bbd023ccd7771b7c13e2763127acc4eb5ac4823cd500acdbf57b60",
       "publishDate": "2026-10-19"
+    },
+    "gh-rev/workflows/implement-review-feedback": {
+      "source": "gh-rev/workflows/implement-review-feedback.md",
+      "sha256": "138f6414cdb7f19037f6905ea118bb9dee143b305ba7ccfc04b82985ee084e4a",
+      "publishDate": "2026-12-10"
+    },
+    "gh-rev/workflows/review-local-branch": {
+      "source": "gh-rev/workflows/review-local-branch.md",
+      "sha256": "bbc9309e7c582731a519ffef113205090a66d8a84997070dee12e7a5d8c0890d",
+      "publishDate": "2026-12-10"
+    },
+    "gh-rev/workflows/review-pull-request": {
+      "source": "gh-rev/workflows/review-pull-request.md",
+      "sha256": "e06629cbe8ac3ed5908f426afa3b3794390a5f31e2491062b27e396186568a8e",
+      "publishDate": "2026-12-10"
+    },
+    "gh-rev/workflows/work-revisions": {
+      "source": "gh-rev/workflows/work-revisions.md",
+      "sha256": "a58d71e0876a07697656017b610fd297c0434915030f5908c638586e06a048bf",
+      "publishDate": "2026-12-10"
     },
     "herdr/local-machine": {
       "source": "herdr/local-machine.md",
-      "sha256": "499a6d5b1913be860aa3ea158921fc2cf1cdb538002fa9f746834cc23b9e5ec9",
+      "sha256": "76da3f8832b61f56c286d1ca8ea3112d591c122436c78b6b3cf99a7beed3a26c",
       "publishDate": "2026-10-19"
+    },
+    "herdr/mobile-layout": {
+      "source": "herdr/mobile-layout.md",
+      "sha256": "7e3448392753a0c196a03f0851ef4ba6fab047002326601ee3953467809c4b08",
+      "publishDate": "2026-12-10"
     },
     "herdr": {
       "source": "herdr/SKILL.md",
-      "sha256": "7d46c8d452ce75e433ea28f29d8052b89af7adb2e5de6a00f155899483913966",
+      "sha256": "010c229006034649b8df84f92be11f75b18516379ceada944c8b8710869bdb9e",
       "publishDate": "2026-10-19"
     },
     "justfile/justfile-patterns": {
@@ -93,30 +98,40 @@
       "sha256": "c9c00a49b58e1354e1d91cf55a59547911414432ef0c400b76a3fb726b0aa369",
       "publishDate": "2026-10-19"
     },
-    "justfile/make-migration": {
-      "source": "justfile/references/make-migration.md",
-      "sha256": "c82f589f04e8ce25e033459e238cc5f9bc7bd14d9f4fcff3d6b8d3146159a898",
-      "publishDate": "2026-10-19"
-    },
     "justfile": {
       "source": "justfile/SKILL.md",
-      "sha256": "1e480806f014e1e4cad475f7f5bda81158f2a50eb446150e4da7b0f7231857e0",
+      "sha256": "64179ee73c905969e785bd8226fc02401335b89816fc98c650935e30f6d49d21",
       "publishDate": "2026-10-19"
+    },
+    "justfile/workflows/make-migration": {
+      "source": "justfile/workflows/make-migration.md",
+      "sha256": "c82f589f04e8ce25e033459e238cc5f9bc7bd14d9f4fcff3d6b8d3146159a898",
+      "publishDate": "2026-12-10"
     },
     "lexicon-domain-lang/format": {
       "source": "lexicon-domain-lang/references/format.md",
-      "sha256": "faabcd17796cf679723a17d4125e43e8a380b5bbdd7366396e9892b6bfc58cd3",
+      "sha256": "f2593c07125f9f4142f630af44876067c53347f6c1d6c79296adae3108239df9",
       "publishDate": "2026-11-21"
+    },
+    "lexicon-domain-lang/graph": {
+      "source": "lexicon-domain-lang/references/graph.md",
+      "sha256": "8ec71d975a711cd84e60a22b6f48ed2bcd38a3ee6df75a6bde2430286d8dce9a",
+      "publishDate": "2026-12-10"
     },
     "lexicon-domain-lang": {
       "source": "lexicon-domain-lang/SKILL.md",
-      "sha256": "118ac85a08bcc54548b0233abdf6a00a75a182f103ff63204a8fc677385349bd",
+      "sha256": "aee601521322ee9ac3e60d4434aaa097907d20b858356a079042a6c560130bc1",
       "publishDate": "2026-11-21"
     },
     "lexicon-domain-lang/third_party": {
       "source": "lexicon-domain-lang/THIRD_PARTY.md",
       "sha256": "c8c0d400bfb61c3eef60107f18ab7f56c9fc1c61ff0eae99395e7fe401ae7854",
       "publishDate": "2026-11-21"
+    },
+    "lexicon-domain-lang/workflows/graph": {
+      "source": "lexicon-domain-lang/workflows/graph.md",
+      "sha256": "c5157590d2a2e722fc1cf135f899f656d6f354858deafb41c63117cd609d7431",
+      "publishDate": "2026-12-10"
     },
     "md-tasks": {
       "source": "md-tasks/SKILL.md",
@@ -126,37 +141,27 @@
     "mori-graph/graphql": {
       "source": "mori-graph/references/graphql.md",
       "sha256": "f28445be0790c23d29d2811f8e4a2f00a342fa6e41b4810c2e181a46031f9027",
-      "publishDate": "2026-11-21",
-      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
-      "dirty": false
+      "publishDate": "2026-11-21"
     },
     "mori-graph/tool-source": {
       "source": "mori-graph/references/tool-source.md",
       "sha256": "1d645af2386094c68e80e696d952c5526dc457484f09459936093ca0a77c7b00",
-      "publishDate": "2026-11-21",
-      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
-      "dirty": false
+      "publishDate": "2026-11-21"
     },
     "mori-graph": {
       "source": "mori-graph/SKILL.md",
       "sha256": "2ae8c219238984beafca387fbdb4e8f66eb6dcc0eb5ef10109ac6296ddd617c2",
-      "publishDate": "2026-11-21",
-      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
-      "dirty": false
+      "publishDate": "2026-11-21"
     },
     "mori-graph/setup": {
       "source": "mori-graph/workflows/setup.md",
       "sha256": "fa54a03222373f8606eb81183d2fab061d9e209c287363d0ce4f776e9ebfce70",
-      "publishDate": "2026-11-21",
-      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
-      "dirty": false
+      "publishDate": "2026-11-21"
     },
     "mori-graph/workflows/tool-source": {
       "source": "mori-graph/workflows/tool-source.md",
-      "sha256": "8d2edd8a5925dfe4daf5622f65115a49ee03fe166f07eefd4cf0fe85ed0871b1",
-      "publishDate": "2026-11-30",
-      "revision": "9e03c1cff44264c3c83bcc6ca83f72a8bf896cc7",
-      "dirty": false
+      "sha256": "f6adbea8c3b3cc97e80f69a9ecf3a6eba98e045f36adb37b08de53121dc48a0e",
+      "publishDate": "2026-11-30"
     },
     "new-chat-prompt": {
       "source": "new-chat-prompt/SKILL.md",
@@ -203,6 +208,26 @@
       "sha256": "2a9e3fd91d5feb4168320533d8c159899945fd292202ce1379d234ace8aae6df",
       "publishDate": "2026-10-19"
     },
+    "photocraft/automation": {
+      "source": "photocraft/automation.md",
+      "sha256": "aad46a33018159af4b4a8b89c9b01a99cb37bcb117fed02e62dcfbd952db75fc",
+      "publishDate": "2026-12-10"
+    },
+    "photocraft/cli": {
+      "source": "photocraft/cli.md",
+      "sha256": "ff37ce6608f2c3133db0472296aef6a857f029d0e797ecfa6a6c0869880eb495",
+      "publishDate": "2026-12-10"
+    },
+    "photocraft/installation": {
+      "source": "photocraft/installation.md",
+      "sha256": "24493d2b938aa1b676e13e2a728b8943124590edbb8b76aebb42a33a4392f3b6",
+      "publishDate": "2026-12-10"
+    },
+    "photocraft": {
+      "source": "photocraft/SKILL.md",
+      "sha256": "6de30c331add903d7c789cfdbec5fdd4388c46869a8d20dc64d342b5e279d0e5",
+      "publishDate": "2026-12-10"
+    },
     "postgresql-psql/reference": {
       "source": "postgresql-psql/reference.md",
       "sha256": "706a5366515bc7113d0cc0bbe7053e86e3c9ec8064634f50c313694d0d1fa51b",
@@ -215,12 +240,12 @@
     },
     "python": {
       "source": "python/SKILL.md",
-      "sha256": "bbfd93b8da7687e15f8d2721c1c22fdd35b06e8c3f7a38db06abb05b6b1b3c48",
+      "sha256": "b2c549414c72032843250451d9e515768b4cb21ccd83ee9268361e43acac91b2",
       "publishDate": "2026-11-18"
     },
     "repo-map/cloning": {
       "source": "repo-map/cloning.md",
-      "sha256": "9bf7cb8953641520948b6dfb9142c816a1169fc5d5b6381224f48483d4451d51",
+      "sha256": "3ffb3f3a2783c1a58bd51bf73e97fe38ad9d4c34a3bee8b4a62e2e28870acd79",
       "publishDate": "2026-10-19"
     },
     "repo-map/reference": {
@@ -230,33 +255,58 @@
     },
     "repo-map": {
       "source": "repo-map/SKILL.md",
-      "sha256": "1bb112389c4cafcdb8de9e4edc1afb56519ee090347027e1771c460b20832047",
+      "sha256": "17e77a41ddaccebcfea6bda1ae36a23efefbc1c9b3d8b456bb87da7e2976e4c4",
       "publishDate": "2026-10-19"
+    },
+    "sai-deals/examples/atlas": {
+      "source": "sai-deals/examples/atlas.md",
+      "sha256": "b81c368e1bad144cdd92976272e9a52436908fa916e5c1e14af9dcca711eec0e",
+      "publishDate": "2026-12-10"
     },
     "sai-deals/examples/prompts": {
       "source": "sai-deals/examples/prompts.md",
-      "sha256": "367b9c75d5a4bb2f7d88a4688beeaef10a73ede09c4a64101aa9f76897d519a3",
+      "sha256": "f6d97ef5a8daa11e9e399ed55d8472f24e522c2befd2748563fc00732ddfa067",
       "publishDate": "2026-11-21"
+    },
+    "sai-deals/evidence": {
+      "source": "sai-deals/references/evidence.md",
+      "sha256": "cb97cbf788d376c60cea63027e8b7e4b4fa0a6924b28ad8cb7d8008cd692870d",
+      "publishDate": "2026-12-10"
     },
     "sai-deals/graphql": {
       "source": "sai-deals/references/graphql.md",
-      "sha256": "3de3e92561d7098c74879528460756aec18618d28bfaeb84d0682d985542aabd",
+      "sha256": "2220c9d9fe4eb39578e1c4be032e9c4e83cb927f8b4e0b896cb26b6ed328c20c",
       "publishDate": "2026-11-21"
+    },
+    "sai-deals/install": {
+      "source": "sai-deals/references/install.md",
+      "sha256": "fefa4c4da973f7ef12e74634721abdd82bc3e554e2b839b68e7364b3b69f670a",
+      "publishDate": "2026-12-10"
     },
     "sai-deals": {
       "source": "sai-deals/SKILL.md",
-      "sha256": "e916f962dc5ef838debf7c4371396e73a98579655c8cb441cf5eeb2b571a9e62",
+      "sha256": "12b6a203965bd7e482687766efd398c8d1668f43f6779b604c952fd38cabc577",
       "publishDate": "2026-11-21"
     },
     "sai-deals/workflows/daily-follow-ups": {
       "source": "sai-deals/workflows/daily-follow-ups.md",
-      "sha256": "e7170ccb9cea91d8a6dd0c66ca5d83ed6a80182b30b8ec4d6934465060802f12",
+      "sha256": "67d7fc2f97725a3c268fecc448447dcf05cc29e7015b0dd9cc97f81ec15d4218",
       "publishDate": "2026-11-21"
     },
     "sai-deals/workflows/deal-review": {
       "source": "sai-deals/workflows/deal-review.md",
-      "sha256": "aa421f75bc9156404f266e970939e3ce26f318b3a031fa819a11e78e6f81ae15",
+      "sha256": "9536a643aa04496692d130f95eb22d02e927c1599194e5a439c0dea16254c518",
       "publishDate": "2026-11-21"
+    },
+    "sai-deals/workflows/install": {
+      "source": "sai-deals/workflows/install.md",
+      "sha256": "dfb1b70ab998e661cac5ff5e40744d3bcdd3bc83d403a6d2aa0206b365d94050",
+      "publishDate": "2026-12-10"
+    },
+    "sai-deals/workflows/request-deal-chat": {
+      "source": "sai-deals/workflows/request-deal-chat.md",
+      "sha256": "fc9444fca7d2361700886ed1849f0036863df744343b8c4716f751a53bfd0577",
+      "publishDate": "2026-12-10"
     },
     "sai-perps/sai-db": {
       "source": "sai-perps/references/sai-db.md",
@@ -265,27 +315,27 @@
     },
     "sai-perps": {
       "source": "sai-perps/SKILL.md",
-      "sha256": "a6e3f8f1dd7b8f37adb1b8c7c3f2a3b594edd7adc5a78d1733e0535ac632ce69",
+      "sha256": "05c7e88d7bf3c46bc7ba28760771731d0b01d78faef8485d53fefc1fee83ff12",
       "publishDate": "2026-10-19"
     },
     "sai/cli": {
       "source": "sai/cli.md",
-      "sha256": "db4998bfe37e0a9f9450758a56d3ffac2e6a329cd5d4d18bca34385e68d9702d",
+      "sha256": "02a332908f49c4ad58ed93f420a796e6b1164e07bbf3440bc28cf560d4e37d8a",
       "publishDate": "2026-11-21"
     },
     "sai/examples/prompts": {
       "source": "sai/examples/prompts.md",
-      "sha256": "f32f1c5a39363bae8a140ff8d6785aa0f612bd0e1b8029405f8e906f7b18e32d",
+      "sha256": "33afd75ac835711b7b314fd672cede1df47f4dd522d4eb882ae548563f06cc29",
       "publishDate": "2026-11-21"
     },
     "sai/mcp": {
       "source": "sai/mcp.md",
-      "sha256": "30d0b0e155630b44b4597dcc44eae9a98b2895e0445b95558f51e0ec0062f8ae",
+      "sha256": "e37c83fb5d5474612dc1251e85d7fea00bc4e89e99000660b7f810379f4bc3c5",
       "publishDate": "2026-11-21"
     },
     "sai/contracts": {
       "source": "sai/references/contracts.md",
-      "sha256": "0951358854adf24bcecd32138e27e1bee360978ede2a78031a715ec572fc8091",
+      "sha256": "58b3b0176b7e3399af36d1af2cc47b4fb0872e8f7d3f1fdd82c5dcf425361aec",
       "publishDate": "2026-11-21"
     },
     "sai/graphql": {
@@ -295,7 +345,7 @@
     },
     "sai/reconciliation": {
       "source": "sai/references/reconciliation.md",
-      "sha256": "78d79ea60aeef951beb12ab57b15f77d5c79206953b40f68a5b5b0e43389d6d7",
+      "sha256": "39824a7bb4ee720172e64b7794211a39cb7d07c3b3350ddc0838fae0efd26c20",
       "publishDate": "2026-11-21"
     },
     "sai/referrals": {
@@ -315,13 +365,23 @@
     },
     "sai": {
       "source": "sai/SKILL.md",
-      "sha256": "745be741aec32a5518a058703856f6bf71b9556556e8d976eb5de29740e40fe5",
+      "sha256": "5cf0b242a81de46120d8302fa6cc57d1fab83f71b89f5f51b78d3f9c791cea30",
       "publishDate": "2026-11-18"
     },
     "sai/trading-safety": {
       "source": "sai/trading-safety.md",
-      "sha256": "8d394d89ea6ff1c3a260bcfa0097b16c36529c498da9a50ef983447273e8e841",
+      "sha256": "a199b7593e8247891c74ba45774485285102ecce7b337be04ff744d4d08876d1",
       "publishDate": "2026-11-21"
+    },
+    "sai/workflows/paper-trading": {
+      "source": "sai/workflows/paper-trading.md",
+      "sha256": "50963a9ba0d16818317907e8ba3c528bb149fffd9c902aaa29f18d129b278a78",
+      "publishDate": "2026-12-10"
+    },
+    "sai/workflows/reconciliation": {
+      "source": "sai/workflows/reconciliation.md",
+      "sha256": "8a83d256cb31f295c452804eddb8c6d7e772ce38bdc4f2f06bf839fd4419917a",
+      "publishDate": "2026-12-10"
     },
     "tailscale-serve": {
       "source": "tailscale-serve/SKILL.md",
@@ -340,7 +400,7 @@
     },
     "ud-scripts": {
       "source": "ud-scripts/SKILL.md",
-      "sha256": "e07706f3fdaf0a5cd44b97eab25cc33fcef7c20dd9dda6f3bee14a1eb305ae6e",
+      "sha256": "b3a5f5029333c26cab8a9a12270e3c88377b49d587d66c6e8390a46c7bc4bccd",
       "publishDate": "2026-11-18"
     },
     "ud-scripts/testable-scripts": {

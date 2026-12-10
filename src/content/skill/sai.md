@@ -1,6 +1,6 @@
 ---
 title: Sai
-description: Trade and inspect Sai perpetuals on Nibiru with the open-source `sai` CLI and its MCP server, and query or reconcile Sai Perps data from live contracts, Sai Keeper GraphQL, and DexPal REST. Use for Sai markets, prices, positions, balances, trade history, live watches, connecting a Sai account, previewing or submitting trades, checking intents, installing or configuring the Sai MCP server, `sai config`, `sai doctor`, `sai update`, `sai logs`, fees, open interest, SLP vaults, referrals, or disagreements between on-chain and indexed data. Use agent skill `sai-ops` for contract and operator mutations.
+description: Trade and inspect Sai perpetuals on Nibiru with the open-source `sai` CLI and its MCP server, and query or reconcile Sai Perps data from live contracts, Sai Keeper GraphQL, and DexPal REST. Use for Sai markets, prices, positions, balances, trade history, live watches, connecting a Sai account, previewing or submitting trades, paper trading with `sai paper`, checking intents, installing or configuring the Sai MCP server, `sai config`, `sai doctor`, `sai update`, `sai logs`, fees, open interest, SLP vaults, referrals, or disagreements between on-chain and indexed data. Use agent skill `sai-ops` for contract and operator mutations.
 name: sai
 folder: sai
 source: sai/SKILL.md
@@ -41,7 +41,7 @@ uv tool install git+https://github.com/SaiDotFun/open-sai
 To try it without installing:
 
 ```bash
-uvx --from git+https://github.com/SaiDotFun/open-sai sai --json market prices
+uvx --from https://github.com/SaiDotFun/open-sai/releases/download/sai-cli/v0.1.2/sai_cli-0.1.2-py3-none-any.whl sai --json market prices
 ```
 
 The package is `sai-cli`. `uv tool install sai` installs an unrelated PyPI
@@ -49,18 +49,19 @@ package.
 
 ## Which Page to Read
 
-| Task                                                                                                        | Page                                                          |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Run `sai` commands: markets, accounts, watches, connecting an account, settings, `sai doctor`, `sai update` | [cli.md](/ai-skills/sai/cli)                                  |
-| Find out what a command, MCP tool call, or trade did, from `sai logs`                                       | [cli.md](/ai-skills/sai/cli#logs)                             |
-| Register the MCP server with an agent client, or use Sai MCP tools                                          | [mcp.md](/ai-skills/sai/mcp)                                  |
-| Anything that previews, submits, or follows a trade, through the CLI or MCP                                 | [trading-safety.md](/ai-skills/sai/trading-safety)            |
-| Live Perp and Oracle contract state: markets, collaterals, OI limits, fees, deposits, credits               | [references/contracts.md](/ai-skills/sai/contracts)           |
-| SLP Vault health, share price, deposit caps, epochs, raw vault state                                        | [references/vaults.md](/ai-skills/sai/vaults)                 |
-| Sai Keeper GraphQL: indexed trades, LP history, prices, referrals, subscriptions                            | [references/graphql.md](/ai-skills/sai/graphql)               |
-| DexPal REST: public stats, markets, yield, health checks                                                    | [references/rest.md](/ai-skills/sai/rest)                     |
-| Referral code ownership, redemptions, testnet balance and credit checks                                     | [references/referrals.md](/ai-skills/sai/referrals)           |
-| Why contract state, GraphQL, and REST disagree                                                              | [references/reconciliation.md](/ai-skills/sai/reconciliation) |
+| Task                                                                                                        | Page                                                                   |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Run `sai` commands: markets, accounts, watches, connecting an account, settings, `sai doctor`, `sai update` | [cli.md](/ai-skills/sai/cli)                                           |
+| Find out what a command, MCP tool call, or trade did, from `sai logs`                                       | [cli.md](/ai-skills/sai/cli#logs)                                      |
+| Register the MCP server with an agent client, or use Sai MCP tools                                          | [mcp.md](/ai-skills/sai/mcp)                                           |
+| Anything that previews, submits, or follows a trade, through the CLI or MCP                                 | [trading-safety.md](/ai-skills/sai/trading-safety)                     |
+| Paper trading on mainnet prices with `sai paper`: runs, simulated fills, PnL, stats, and the journal        | [workflows/paper-trading.md](/ai-skills/sai/workflows/paper-trading)   |
+| Live Perp and Oracle contract state: markets, collaterals, OI limits, fees, deposits, credits               | [references/contracts.md](/ai-skills/sai/contracts)                    |
+| SLP Vault health, share price, deposit caps, epochs, raw vault state                                        | [references/vaults.md](/ai-skills/sai/vaults)                          |
+| Sai Keeper GraphQL: indexed trades, LP history, prices, referrals, subscriptions                            | [references/graphql.md](/ai-skills/sai/graphql)                        |
+| DexPal REST: public stats, markets, yield, health checks                                                    | [references/rest.md](/ai-skills/sai/rest)                              |
+| Referral code ownership, redemptions, testnet balance and credit checks                                     | [references/referrals.md](/ai-skills/sai/referrals)                    |
+| Why contract state, GraphQL, and REST disagree                                                              | [workflows/reconciliation.md](/ai-skills/sai/workflows/reconciliation) |
 
 Read [trading-safety.md](/ai-skills/sai/trading-safety) before the first trade of a
 session, even when the person asks for one quick order.

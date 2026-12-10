@@ -3,11 +3,11 @@ title: Read and work existing revisions
 description: Supporting reference for gh-rev.
 name: gh-rev
 folder: gh-rev
-source: gh-rev/references/work-revisions.md
-route: gh-rev/work-revisions
+source: gh-rev/workflows/work-revisions.md
+route: gh-rev/workflows/work-revisions
 kind: reference
 stickyToc: true
-publishDate: '2026-10-19'
+publishDate: '2026-12-10'
 ---
 
 Use this workflow when the goal is to understand review status, implement

@@ -3,11 +3,11 @@ title: Makefile To Justfile Migration
 description: Supporting reference for just.
 name: just
 folder: justfile
-source: justfile/references/make-migration.md
-route: justfile/make-migration
+source: justfile/workflows/make-migration.md
+route: justfile/workflows/make-migration
 kind: reference
 stickyToc: true
-publishDate: '2026-10-19'
+publishDate: '2026-12-10'
 ---
 
 Use this when a repo has both `Makefile` and `justfile`, or when the user wants

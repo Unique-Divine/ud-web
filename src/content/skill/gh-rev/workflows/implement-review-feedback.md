@@ -3,11 +3,11 @@ title: Implement changes based on review submissions
 description: Supporting reference for gh-rev.
 name: gh-rev
 folder: gh-rev
-source: gh-rev/references/implement-review-feedback.md
-route: gh-rev/implement-review-feedback
+source: gh-rev/workflows/implement-review-feedback.md
+route: gh-rev/workflows/implement-review-feedback
 kind: reference
 stickyToc: true
-publishDate: '2026-10-19'
+publishDate: '2026-12-10'
 ---
 
 Use this workflow when the user asks to implement, address, or automatically
@@ -120,7 +120,8 @@ Give that reviewer:
 * the original findings and which concerns were accepted or declined;
 * the verification already performed.
 
-Ask for actionable P0-P2 correctness findings with concrete evidence. Require
+Ask for actionable correctness findings with concrete evidence, each rated P0
+to P3 under the Severity section of the `gh-pr-review` skill. Require
 the reviewer to distinguish the observed problem from any suggested
 remediation. The reviewer must not edit files.
 
