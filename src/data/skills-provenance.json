@@ -171,22 +171,37 @@
     "nibiru-cli/examples": {
       "source": "nibiru-cli/examples.md",
       "sha256": "a5612ed1c134b99cd3848faef169fedf16c9bb1198e82973a294c5b52a750595",
-      "publishDate": "2026-10-19"
+      "publishDate": "2026-10-19",
+      "revision": "6d56fd3e15813b6730e70338ebf453ab027152bb",
+      "dirty": false
     },
     "nibiru-cli/governance": {
       "source": "nibiru-cli/governance.md",
       "sha256": "bdeeb559eac4fa4eb086eff1ca68ceb362a977794ce2b012cc83b0290c4ea9fa",
-      "publishDate": "2026-11-18"
+      "publishDate": "2026-11-18",
+      "revision": "6d56fd3e15813b6730e70338ebf453ab027152bb",
+      "dirty": false
     },
     "nibiru-cli/reference": {
       "source": "nibiru-cli/reference.md",
       "sha256": "eb4021a3d8a23818cd5a356da83181ef537700f284c83bcee22af4844ea182fb",
-      "publishDate": "2026-10-19"
+      "publishDate": "2026-10-19",
+      "revision": "6d56fd3e15813b6730e70338ebf453ab027152bb",
+      "dirty": false
+    },
+    "nibiru-cli/search": {
+      "source": "nibiru-cli/search.md",
+      "sha256": "2de749d3da181bf483300cefd2600660738c6dcbe7cded1ad4ad111a0dfb3605",
+      "publishDate": "2026-12-11",
+      "revision": "6d56fd3e15813b6730e70338ebf453ab027152bb",
+      "dirty": false
     },
     "nibiru-cli": {
       "source": "nibiru-cli/SKILL.md",
-      "sha256": "77d06bc7f1f7db708b65dd4fc5b95ec1d5f412f8c4f020238648c6b84e46569e",
-      "publishDate": "2026-10-19"
+      "sha256": "119b106135a41d8523dcd514e4ee05d66e94ff8c398426ca5f8a7a99bd8da450",
+      "publishDate": "2026-10-19",
+      "revision": "6d56fd3e15813b6730e70338ebf453ab027152bb",
+      "dirty": false
     },
     "nibiru-gql/db-events": {
       "source": "nibiru-gql/db-events.md",
