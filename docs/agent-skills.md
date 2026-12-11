@@ -40,8 +40,9 @@ Markdown downloads remain unchanged. Missing local
 Markdown references and route collisions stop the import before replacement.
 The original Markdown remains available under `/ai-skills-source/<source-path>`.
 The importer also copies files linked by example pages when those files live in
-the same skill and have no Markdown extension. Those links resolve in the
-original downloads and the site's Markdown copies.
+the same skill and have no Markdown extension. Rendered pages and Markdown
+copies link to these files under `/ai-skills-source/`. Original downloads keep
+their relative links.
 The rendered page uses its first H1 as the title and enables `stickyToc: true`
 for the remaining Markdown headings. See [automatic contents](./sticky-contents.md).
 

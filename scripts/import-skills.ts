@@ -73,13 +73,14 @@ function splitMarkdown(raw: string): { data: Frontmatter; body: string } {
     : { data: {}, body: raw }
 }
 
+const isSkillRouter = (source: string) => /^[^/]+\/SKILL\.md$/.test(source)
+
 export function skillRoute(source: string): string {
   if (source === "mori-graph/workflows/setup.md") return "mori-graph/setup"
   const parts = source.split("/")
+  if (isSkillRouter(source)) return parts[0]
   if (parts[1] === "references") parts.splice(1, 1)
-  if (parts.at(-1) === "SKILL.md") parts.pop()
-  else
-    parts[parts.length - 1] = parts.at(-1)!.replace(/\.md$/i, "").toLowerCase()
+  parts[parts.length - 1] = parts.at(-1)!.replace(/\.md$/i, "").toLowerCase()
   return parts.join("/")
 }
 
@@ -88,9 +89,10 @@ function walk(node: Nodes, action: (node: Nodes) => void) {
   if ("children" in node) for (const child of node.children) walk(child, action)
 }
 
-const isSkillRouter = (source: string) => /^[^/]+\/SKILL\.md$/.test(source)
-
-export function prepareSkills(files: SourceFile[]): SkillPage[] {
+export function prepareSkills(
+  files: SourceFile[],
+  availableFiles?: ReadonlySet<string>,
+): SkillPage[] {
   const entries = new Map(
     files
       .filter((f) => isSkillRouter(f.source))
@@ -163,13 +165,16 @@ export function prepareSkills(files: SourceFile[]): SkillPage[] {
           throw new Error(
             `Missing or excluded Markdown target in ${source}: ${node.url}`,
           )
+        } else if (
+          isExample &&
+          target.startsWith(`${folder}/`) &&
+          !/\.md$/i.test(target) &&
+          availableFiles?.has(target)
+        ) {
+          downloads.push(target)
+          const urlPath = target.split("/").map(encodeURIComponent).join("/")
+          node.url = `/ai-skills-source/${urlPath}${suffix}`
         } else {
-          if (
-            isExample &&
-            target.startsWith(`${folder}/`) &&
-            !/\.md$/i.test(target)
-          )
-            downloads.push(target)
           node.url = `${repository}/blob/main/${path.posix.normalize(`ai-skills/${target}`)}${suffix}`
         }
       })
@@ -234,7 +239,7 @@ export async function importSkills(
         raw: await readFile(path.join(root, source), "utf8"),
       })),
   )
-  const pages = prepareSkills(files)
+  const pages = prepareSkills(files, new Set(sourceRoots.keys()))
   if (
     !pages.length ||
     (folder && !pages.some((page) => page.folder === folder))

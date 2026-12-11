@@ -10,7 +10,7 @@ stickyToc: true
 publishDate: '2026-12-10'
 ---
 
-Use the [synthetic responses](https://github.com/Unique-Divine/jiyuu/blob/main/ai-skills/sai-deals/examples/atlas-fixture.json) in place of the live API.
+Use the [synthetic responses](/ai-skills-source/sai-deals/examples/atlas-fixture.json) in place of the live API.
 The sample data uses placeholder deal, transaction, and message identifiers.
 The exercise needs no account or credentials.
 

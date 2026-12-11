@@ -114,11 +114,11 @@ describe("public skills import", () => {
   test("uses only the top-level SKILL.md as the router", () => {
     const pages = prepareSkills([
       entry("sample"),
-      entry("sample/examples/nested"),
+      entry("sample/references"),
       entry("orphan/examples/nested"),
     ])
     expect(pages).toMatchObject([
-      { route: "sample/examples/nested", kind: "reference", name: "sample" },
+      { route: "sample/skill", kind: "reference", name: "sample" },
       { route: "sample", kind: "skill", name: "sample" },
     ])
   })
@@ -145,7 +145,8 @@ describe("public skills import", () => {
       const site = path.join(root, "site")
       const example = "sample/examples/detail.md"
       const fixture = "sample/examples/fixture.json"
-      const raw = "# Example\n\n[Fixture][data]\n\n[data]: fixture.json\n"
+      const raw =
+        "# Example\n\n[Fixture][data]\n\n[data]: fixture.json?version=1\n\n[Missing](missing.json)\n"
       const json = '{"example": true}\n'
       const files = [
         entry("sample"),
@@ -164,6 +165,14 @@ describe("public skills import", () => {
       await importSkills(root, site)
       expect(await readFile(path.join(downloads, example), "utf8")).toBe(raw)
       expect(await readFile(path.join(downloads, fixture), "utf8")).toBe(json)
+      const compiler = await createMarkdownProcessor(markdownPlugins)
+      const { code } = await compiler.render(
+        await readFile(path.join(site, "src/content/skill", example), "utf8"),
+      )
+      expect(code).toContain(`href="/ai-skills-source/${fixture}?version=1"`)
+      expect(code).toContain(
+        'href="https://github.com/Unique-Divine/jiyuu/blob/main/ai-skills/sample/examples/missing.json"',
+      )
       expect(
         await Bun.file(
           path.join(downloads, "sample/examples/unlinked.json"),
