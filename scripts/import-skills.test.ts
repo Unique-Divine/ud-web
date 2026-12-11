@@ -111,16 +111,17 @@ describe("public skills import", () => {
     expect(pages.map((p) => p.folder)).toEqual(["public"])
   })
 
-  test("uses only the top-level SKILL.md as the router", () => {
-    const pages = prepareSkills([
-      entry("sample"),
-      entry("sample/references"),
-      entry("orphan/examples/nested"),
-    ])
-    expect(pages).toMatchObject([
-      { route: "sample/skill", kind: "reference", name: "sample" },
-      { route: "sample", kind: "skill", name: "sample" },
-    ])
+  test("rejects SKILL.md files below the top-level router", () => {
+    for (const folder of [
+      "sample/references",
+      "sample/examples/nested",
+      "orphan/references",
+    ]) {
+      const nested = entry(folder)
+      expect(() => prepareSkills([entry("sample"), nested])).toThrow(
+        `${nested.source}: only the top-level router may be named SKILL.md`,
+      )
+    }
   })
 
   test("copies linked example fixtures and preserves them on a partial import", async () => {

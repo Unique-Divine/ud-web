@@ -27,6 +27,7 @@ To refresh one folder, run command
 records the selected skill's revision on its pages and keeps the source revision
 of the previously imported catalogue.
 
+Only the top-level router in each skill folder may be named `SKILL.md`.
 Each folder's `SKILL.md` becomes `/ai-skills/<folder>`. The declared skill name
 appears on the card; folder names determine URLs even when those names differ.
 The literal `references` directory is removed from reference URLs, and reference

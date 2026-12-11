@@ -73,12 +73,19 @@ function splitMarkdown(raw: string): { data: Frontmatter; body: string } {
     : { data: {}, body: raw }
 }
 
-const isSkillRouter = (source: string) => /^[^/]+\/SKILL\.md$/.test(source)
+const hasRouterFilename = (source: string) =>
+  path.posix.basename(source) === "SKILL.md"
 
 export function skillRoute(source: string): string {
   if (source === "mori-graph/workflows/setup.md") return "mori-graph/setup"
   const parts = source.split("/")
-  if (isSkillRouter(source)) return parts[0]
+  if (hasRouterFilename(source)) {
+    if (parts.length !== 2 || !parts[0])
+      throw new Error(
+        `${source}: only the top-level router may be named SKILL.md`,
+      )
+    return parts[0]
+  }
   if (parts[1] === "references") parts.splice(1, 1)
   parts[parts.length - 1] = parts.at(-1)!.replace(/\.md$/i, "").toLowerCase()
   return parts.join("/")
@@ -95,8 +102,8 @@ export function prepareSkills(
 ): SkillPage[] {
   const entries = new Map(
     files
-      .filter((f) => isSkillRouter(f.source))
-      .map((f) => [f.source.split("/")[0], splitMarkdown(f.raw).data]),
+      .filter((f) => hasRouterFilename(f.source))
+      .map((f) => [skillRoute(f.source), splitMarkdown(f.raw).data]),
   )
   const included = files.filter(
     (f) =>
@@ -122,7 +129,7 @@ export function prepareSkills(
       const heading = tree.children.find(
         (node) => node.type === "heading" && node.depth === 1,
       )
-      const kind: SkillPage["kind"] = isSkillRouter(source)
+      const kind: SkillPage["kind"] = hasRouterFilename(source)
         ? "skill"
         : "reference"
       const title = heading
@@ -223,6 +230,7 @@ export async function importSkills(
   const incoming = path.join(root, "ai-skills")
   const sourceRoots = new Map<string, string>()
   for (const file of await skillFiles(incoming)) {
+    if (hasRouterFilename(file)) skillRoute(file)
     if (!folder || file.startsWith(`${folder}/`))
       sourceRoots.set(file, incoming)
   }
