@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import {
+  copyFile,
   mkdir,
   readdir,
   readFile,
@@ -59,6 +60,7 @@ export interface SkillPage {
   content: string
   raw: string
   sha256: string
+  downloads: string[]
 }
 
 function splitMarkdown(raw: string): { data: Frontmatter; body: string } {
@@ -78,8 +80,6 @@ export function skillRoute(source: string): string {
   if (parts.at(-1) === "SKILL.md") parts.pop()
   else
     parts[parts.length - 1] = parts.at(-1)!.replace(/\.md$/i, "").toLowerCase()
-const isSkillRouter = (source: string) => /^[^/]+\/SKILL\.md$/.test(source)
-
   return parts.join("/")
 }
 
@@ -87,6 +87,8 @@ function walk(node: Nodes, action: (node: Nodes) => void) {
   action(node)
   if ("children" in node) for (const child of node.children) walk(child, action)
 }
+
+const isSkillRouter = (source: string) => /^[^/]+\/SKILL\.md$/.test(source)
 
 export function prepareSkills(files: SourceFile[]): SkillPage[] {
   const entries = new Map(
@@ -127,6 +129,8 @@ export function prepareSkills(files: SourceFile[]): SkillPage[] {
           ? entry.name
           : path.posix.basename(source, ".md")
       if (heading) tree.children.splice(tree.children.indexOf(heading), 1)
+      const downloads: string[] = []
+      const isExample = source.split("/").slice(1, -1).includes("examples")
       walk(tree, (node) => {
         if (
           !("url" in node) ||
@@ -159,8 +163,15 @@ export function prepareSkills(files: SourceFile[]): SkillPage[] {
           throw new Error(
             `Missing or excluded Markdown target in ${source}: ${node.url}`,
           )
-        } else
+        } else {
+          if (
+            isExample &&
+            target.startsWith(`${folder}/`) &&
+            !/\.md$/i.test(target)
+          )
+            downloads.push(target)
           node.url = `${repository}/blob/main/${path.posix.normalize(`ai-skills/${target}`)}${suffix}`
+        }
       })
       return {
         source,
@@ -176,24 +187,21 @@ export function prepareSkills(files: SourceFile[]): SkillPage[] {
         content: processor.stringify(tree),
         raw,
         sha256: hash(raw),
+        downloads,
       }
     })
     .sort((a, b) => a.source.localeCompare(b.source))
 }
 
-async function markdownFiles(root: string, prefix = ""): Promise<SourceFile[]> {
-  const result: SourceFile[] = []
+async function skillFiles(root: string, prefix = ""): Promise<string[]> {
+  const result: string[] = []
   for (const item of await readdir(path.join(root, prefix), {
     withFileTypes: true,
   })) {
     if (item.name.startsWith(".")) continue
     const source = path.posix.join(prefix, item.name)
-    if (item.isDirectory()) result.push(...(await markdownFiles(root, source)))
-    else if (item.isFile() && item.name.endsWith(".md"))
-      result.push({
-        source,
-        raw: await readFile(path.join(root, source), "utf8"),
-      })
+    if (item.isDirectory()) result.push(...(await skillFiles(root, source)))
+    else if (item.isFile()) result.push(source)
   }
   return result
 }
@@ -207,17 +215,25 @@ export async function importSkills(
   const output = path.join(siteRoot, "src/content/skill")
   const rawOutput = path.join(siteRoot, "public/ai-skills-source")
   const manifestPath = path.join(siteRoot, "src/data/skills-provenance.json")
-  const originatesIn = (file: SourceFile) =>
-    file.source.split("/")[0] === folder
-  const incoming = await markdownFiles(path.join(root, "ai-skills"))
-  const files = folder
-    ? [
-        ...(await markdownFiles(rawOutput)).filter(
-          (file) => !originatesIn(file),
-        ),
-        ...incoming.filter(originatesIn),
-      ]
-    : incoming
+  const incoming = path.join(root, "ai-skills")
+  const sourceRoots = new Map<string, string>()
+  for (const file of await skillFiles(incoming)) {
+    if (!folder || file.startsWith(`${folder}/`))
+      sourceRoots.set(file, incoming)
+  }
+  if (folder) {
+    for (const file of await skillFiles(rawOutput)) {
+      if (!file.startsWith(`${folder}/`)) sourceRoots.set(file, rawOutput)
+    }
+  }
+  const files = await Promise.all(
+    [...sourceRoots]
+      .filter(([file]) => file.endsWith(".md"))
+      .map(async ([source, root]) => ({
+        source,
+        raw: await readFile(path.join(root, source), "utf8"),
+      })),
+  )
   const pages = prepareSkills(files)
   if (
     !pages.length ||
@@ -312,6 +328,13 @@ export async function importSkills(
           }
         : {}),
     }
+  }
+  for (const file of new Set(pages.flatMap((page) => page.downloads))) {
+    const from = sourceRoots.get(file)
+    if (!from) continue
+    const dest = path.join(`${rawOutput}.next`, file)
+    await mkdir(path.dirname(dest), { recursive: true })
+    await copyFile(path.join(from, file), dest)
   }
   for (const dir of [output, rawOutput]) {
     await rm(dir, { recursive: true, force: true })
