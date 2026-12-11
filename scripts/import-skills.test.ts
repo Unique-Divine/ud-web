@@ -1,13 +1,17 @@
 import { describe, expect, test } from "bun:test"
+import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { readFile } from "node:fs/promises"
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import path from "node:path"
 import { createMarkdownProcessor } from "@astrojs/markdown-remark"
 import yaml from "js-yaml"
+
+import manifest from "~/data/skills-provenance.json"
 import { markdownPlugins } from "~/utils/frontmatter.mjs"
 import { repoPath } from "~/utils/repo-paths"
 
-import { prepareSkills } from "./import-skills"
-import manifest from "~/data/skills-provenance.json"
+import { importSkills, prepareSkills } from "./import-skills"
 
 const entry = (folder: string, body = "## Usage\n\nHello.", extra = "") => ({
   source: `${folder}/SKILL.md`,
@@ -107,6 +111,83 @@ describe("public skills import", () => {
     expect(pages.map((p) => p.folder)).toEqual(["public"])
   })
 
+  test("rejects SKILL.md files below the top-level router", () => {
+    for (const folder of [
+      "sample/references",
+      "sample/examples/nested",
+      "orphan/references",
+    ]) {
+      const nested = entry(folder)
+      expect(() => prepareSkills([entry("sample"), nested])).toThrow(
+        `${nested.source}: only the top-level router may be named SKILL.md`,
+      )
+    }
+  })
+
+  test("copies linked example fixtures and preserves them on a partial import", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "skill-import-test-"))
+    try {
+      execFileSync("git", ["-C", root, "init", "--quiet"])
+      execFileSync("git", [
+        "-C",
+        root,
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.com",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "--quiet",
+        "--allow-empty",
+        "-m",
+        "Fixture",
+      ])
+      const site = path.join(root, "site")
+      const example = "sample/examples/detail.md"
+      const fixture = "sample/examples/fixture.json"
+      const raw =
+        "# Example\n\n[Fixture][data]\n\n[data]: fixture.json?version=1\n\n[Missing](missing.json)\n"
+      const json = '{"example": true}\n'
+      const files = [
+        entry("sample"),
+        entry("other"),
+        { source: example, raw },
+        { source: fixture, raw: json },
+        { source: "sample/examples/unlinked.json", raw: "{}" },
+      ]
+      for (const file of files) {
+        const dest = path.join(root, "ai-skills", file.source)
+        await mkdir(path.dirname(dest), { recursive: true })
+        await writeFile(dest, file.raw)
+      }
+      await mkdir(path.join(site, "src/data"), { recursive: true })
+      const downloads = path.join(site, "public/ai-skills-source")
+      await importSkills(root, site)
+      expect(await readFile(path.join(downloads, example), "utf8")).toBe(raw)
+      expect(await readFile(path.join(downloads, fixture), "utf8")).toBe(json)
+      const compiler = await createMarkdownProcessor(markdownPlugins)
+      const { code } = await compiler.render(
+        await readFile(path.join(site, "src/content/skill", example), "utf8"),
+      )
+      expect(code).toContain(`href="/ai-skills-source/${fixture}?version=1"`)
+      expect(code).toContain(
+        'href="https://github.com/Unique-Divine/jiyuu/blob/main/ai-skills/sample/examples/missing.json"',
+      )
+      expect(
+        await Bun.file(
+          path.join(downloads, "sample/examples/unlinked.json"),
+        ).exists(),
+      ).toBe(false)
+
+      await writeFile(path.join(root, "ai-skills", fixture), "{}")
+      await importSkills(root, site, "other")
+      expect(await readFile(path.join(downloads, fixture), "utf8")).toBe(json)
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+
   test("preserves folder URLs when declared skill names differ", () => {
     const file = entry("justfile")
     file.raw = file.raw.replace("name: justfile", "name: just")
@@ -138,7 +219,7 @@ describe("public skills import", () => {
     }
     expect(skills).toBe(
       Object.values(manifest.pages).filter((page) =>
-        page.source.endsWith("/SKILL.md"),
+        /^[^/]+\/SKILL\.md$/.test(page.source),
       ).length,
     )
     expect(skills).toBeGreaterThan(0)

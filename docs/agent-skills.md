@@ -27,11 +27,12 @@ To refresh one folder, run command
 records the selected skill's revision on its pages and keeps the source revision
 of the previously imported catalogue.
 
+Only the top-level router in each skill folder may be named `SKILL.md`.
 Each folder's `SKILL.md` becomes `/ai-skills/<folder>`. The declared skill name
 appears on the card; folder names determine URLs even when those names differ.
 The literal `references` directory is removed from reference URLs, and reference
 filenames become lowercase without `.md`. Other directories remain, so examples
-can live at `/ai-skills/sai-perps/examples/sai-perps-prompts`.
+can live at `/ai-skills/sai/examples/prompts`.
 
 The importer rewrites Markdown links, including reference-style links, to those
 routes. It leaves code samples unchanged and preserves valid fragments. A small, explicit
@@ -39,6 +40,10 @@ correction map repairs stale source fragments in the rendered pages; original
 Markdown downloads remain unchanged. Missing local
 Markdown references and route collisions stop the import before replacement.
 The original Markdown remains available under `/ai-skills-source/<source-path>`.
+The importer also copies files linked by example pages when those files live in
+the same skill and have no Markdown extension. Rendered pages and Markdown
+copies link to these files under `/ai-skills-source/`. Original downloads keep
+their relative links.
 The rendered page uses its first H1 as the title and enables `stickyToc: true`
 for the remaining Markdown headings. See [automatic contents](./sticky-contents.md).
 
