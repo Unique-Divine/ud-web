@@ -111,6 +111,18 @@ describe("public skills import", () => {
     const file = entry("justfile")
     file.raw = file.raw.replace("name: justfile", "name: just")
     const page = prepareSkills([file])[0]
+  test("uses only the top-level SKILL.md as the router", () => {
+    const pages = prepareSkills([
+      entry("sample"),
+      entry("sample/examples/nested"),
+      entry("orphan/examples/nested"),
+    ])
+    expect(pages).toMatchObject([
+      { route: "sample/examples/nested", kind: "reference", name: "sample" },
+      { route: "sample", kind: "skill", name: "sample" },
+    ])
+  })
+
     expect(page.route).toBe("justfile")
     expect(page.name).toBe("just")
   })
@@ -138,7 +150,7 @@ describe("public skills import", () => {
     }
     expect(skills).toBe(
       Object.values(manifest.pages).filter((page) =>
-        page.source.endsWith("/SKILL.md"),
+        /^[^/]+\/SKILL\.md$/.test(page.source),
       ).length,
     )
     expect(skills).toBeGreaterThan(0)

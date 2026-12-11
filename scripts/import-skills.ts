@@ -88,6 +88,8 @@ export function skillRoute(source: string): string {
   if (parts.at(-1) === "SKILL.md") parts.pop()
   else
     parts[parts.length - 1] = parts.at(-1)!.replace(/\.md$/i, "").toLowerCase()
+const isSkillRouter = (source: string) => /^[^/]+\/SKILL\.md$/.test(source)
+
   return parts.join("/")
 }
 
@@ -99,7 +101,7 @@ function walk(node: Nodes, action: (node: Nodes) => void) {
 export function prepareSkills(files: SourceFile[]): SkillPage[] {
   const entries = new Map(
     files
-      .filter((f) => f.source.endsWith("/SKILL.md"))
+      .filter((f) => isSkillRouter(f.source))
       .map((f) => [f.source.split("/")[0], splitMarkdown(f.raw).data]),
   )
   const included = files.filter(
@@ -126,7 +128,7 @@ export function prepareSkills(files: SourceFile[]): SkillPage[] {
       const heading = tree.children.find(
         (node) => node.type === "heading" && node.depth === 1,
       )
-      const kind: SkillPage["kind"] = source.endsWith("/SKILL.md")
+      const kind: SkillPage["kind"] = isSkillRouter(source)
         ? "skill"
         : "reference"
       const title = heading
