@@ -31,7 +31,7 @@ Each folder's `SKILL.md` becomes `/ai-skills/<folder>`. The declared skill name
 appears on the card; folder names determine URLs even when those names differ.
 The literal `references` directory is removed from reference URLs, and reference
 filenames become lowercase without `.md`. Other directories remain, so examples
-can live at `/ai-skills/sai-perps/examples/sai-perps-prompts`.
+can live at `/ai-skills/sai/examples/prompts`.
 
 The importer rewrites Markdown links, including reference-style links, to those
 routes. It leaves code samples unchanged and preserves valid fragments. A small, explicit

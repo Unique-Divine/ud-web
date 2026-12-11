@@ -37,16 +37,6 @@ const fragmentCorrections: Record<string, Record<string, string>> = {
   "sai/references/rest.md": {
     "get-": "get",
   },
-  "sai-perps/references/sai-contracts.md": {
-    "fee-config-validation-1": "fee-configuration-validation",
-  },
-  "sai-perps/references/sai-vaults.md": {
-    "daily-risk-params": "daily-risk-parameters",
-  },
-  "sai-perps/references/sai-rest.md": {
-    "24h-time-window-semantics": "24-hour-time-window-semantics",
-    "get-": "get",
-  },
 }
 
 interface Frontmatter {
