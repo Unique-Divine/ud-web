@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 535" role="img" aria-labelledby="title desc">
+<title id="title">How long did each workload take to clear?</title><desc id="desc">64 of each took 110 ms. Twice the workload took 230 ms across two blocks.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="535" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">How long did each workload take to clear?</text>
+<text x="32" y="31" class="kicker" text-anchor="start">CRANELIFT    /    3,072 LIVE POSITIONS    /    64 MARKETS</text>
+<text x="32" y="99" class="note" text-anchor="start">Median milliseconds summed across the blocks needed to clear each workload. Lower is faster.</text>
+<rect x="285" y="125" width="17.00" height="12" rx="2" fill="var(--light)"/>
+<text x="310" y="137" class="note" text-anchor="start">Earlier draft</text>
+<rect x="495" y="125" width="17.00" height="12" rx="2" fill="var(--blue)"/>
+<text x="520" y="137" class="note" text-anchor="start">Shared snapshot</text>
+<rect x="285" y="162" width="1.00" height="285" rx="0" fill="var(--line)"/>
+<text x="285" y="470" class="note" text-anchor="middle">0</text>
+<rect x="385" y="162" width="1.00" height="285" rx="0" fill="var(--line)"/>
+<text x="385" y="470" class="note" text-anchor="middle">50</text>
+<rect x="485" y="162" width="1.00" height="285" rx="0" fill="var(--line)"/>
+<text x="485" y="470" class="note" text-anchor="middle">100</text>
+<rect x="585" y="162" width="1.00" height="285" rx="0" fill="var(--line)"/>
+<text x="585" y="470" class="note" text-anchor="middle">150</text>
+<rect x="685" y="162" width="1.00" height="285" rx="0" fill="var(--line)"/>
+<text x="685" y="470" class="note" text-anchor="middle">200</text>
+<rect x="785" y="162" width="1.00" height="285" rx="0" fill="var(--line)"/>
+<text x="785" y="470" class="note" text-anchor="middle">250</text>
+<text x="32" y="194" class="bold" text-anchor="start">Quiet block</text>
+<text x="32" y="219" class="note" text-anchor="start">100 blocks per build</text>
+<rect x="285" y="180" width="25.32" height="17" rx="3" fill="var(--light)"/>
+<text x="320.321" y="194" class="note" text-anchor="start">12.66</text>
+<rect x="285" y="207" width="15.90" height="17" rx="3" fill="var(--blue)"/>
+<text x="310.904" y="221" class="bold" text-anchor="start">7.95</text>
+<text x="32" y="294" class="bold" text-anchor="start">64 orders + 64 LIQs</text>
+<text x="32" y="319" class="note" text-anchor="start">One block  ·  5 replays</text>
+<rect x="285" y="280" width="256.51" height="17" rx="3" fill="var(--light)"/>
+<text x="551.506" y="294" class="note" text-anchor="start">128.25</text>
+<rect x="285" y="307" width="220.12" height="17" rx="3" fill="var(--blue)"/>
+<text x="515.12" y="321" class="bold" text-anchor="start">110.06</text>
+<text x="32" y="394" class="bold" text-anchor="start">128 orders + 128 LIQs</text>
+<text x="32" y="419" class="note" text-anchor="start">Two blocks  ·  5 replays</text>
+<rect x="285" y="380" width="498.34" height="17" rx="3" fill="var(--light)"/>
+<text x="793.344" y="394" class="note" text-anchor="start">249.17</text>
+<rect x="285" y="407" width="459.16" height="17" rx="3" fill="var(--blue)"/>
+<text x="754.164" y="421" class="bold" text-anchor="start">229.58</text>
+<text x="32" y="507" class="note" text-anchor="start">Includes EndBlock, applying and hashing state, and commit. Each replay verified the exact trade IDs.</text>
+</svg>

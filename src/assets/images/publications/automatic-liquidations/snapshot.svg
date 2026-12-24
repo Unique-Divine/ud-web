@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="331.2pt" viewBox="0 0 720 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Which Calculations Can Two Longs Share?</title><desc>Worked example   /   Both trades use the same current accumulator. Charges are fractions of notional.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Which Calculations Can Two Longs Share?</dc:title>
+    <dc:description>Worked example   /   Both trades use the same current accumulator. Charges are fractions of notional.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="snapshot-figure_1">
+  <g id="snapshot-patch_1">
+   <path d="M 0 331.2
+L 720 331.2
+L 720 0
+L 0 0
+z
+" style="fill: #f7f5ef"/>
+  </g>
+  <g id="snapshot-axes_1">
+   <g id="snapshot-text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="109.9584" transform="rotate(-0 126.211765 109.9584)">1   Find identities</text>
+   </g>
+   <g id="snapshot-text_2">
+    <g id="snapshot-patch_2">
+     <path d="M 92.195358 158.147863
+L 160.228171 158.147863
+Q 164.828171 158.147863 164.828171 153.547863
+L 164.828171 143.869738
+Q 164.828171 139.269738 160.228171 139.269738
+L 92.195358 139.269738
+Q 87.595358 139.269738 87.595358 143.869738
+L 87.595358 153.547863
+Q 87.595358 158.147863 92.195358 158.147863
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="151.468175" transform="rotate(-0 126.211765 151.468175)">Oracle at 100</text>
+   </g>
+   <g id="snapshot-text_3">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="174.62445" transform="rotate(-0 126.211765 174.62445)">↓</text>
+   </g>
+   <g id="snapshot-text_4">
+    <g id="snapshot-patch_3">
+     <path d="M 65.338327 203.356662
+L 187.085202 203.356662
+Q 191.685202 203.356662 191.685202 198.756663
+L 191.685202 189.078538
+Q 191.685202 184.478538 187.085202 184.478538
+L 65.338327 184.478538
+Q 60.738327 184.478538 60.738327 189.078538
+L 60.738327 198.756663
+Q 60.738327 203.356662 65.338327 203.356662
+z
+" style="fill: #dfece8"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="196.676975" transform="rotate(-0 126.211765 196.676975)">Long ranks 104, 101, 92</text>
+   </g>
+   <g id="snapshot-text_5">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="219.83325" transform="rotate(-0 126.211765 219.83325)">↓</text>
+   </g>
+   <g id="snapshot-text_6">
+    <g id="snapshot-patch_4">
+     <path d="M 80.72739 248.565462
+L 171.69614 248.565462
+Q 176.29614 248.565462 176.29614 243.965463
+L 176.29614 234.287338
+Q 176.29614 229.687338 171.69614 229.687338
+L 80.72739 229.687338
+Q 76.12739 229.687338 76.12739 234.287338
+L 76.12739 243.965463
+Q 76.12739 248.565462 80.72739 248.565462
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="241.885775" transform="rotate(-0 126.211765 241.885775)">Seek 104 and 101</text>
+   </g>
+   <g id="snapshot-text_7">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="265.04205" transform="rotate(-0 126.211765 265.04205)">↓</text>
+   </g>
+   <g id="snapshot-text_8">
+    <g id="snapshot-patch_5">
+     <path d="M 63.696921 293.774263
+L 188.726608 293.774263
+Q 193.326608 293.774263 193.326608 289.174262
+L 193.326608 279.496137
+Q 193.326608 274.896138 188.726608 274.896138
+L 63.696921 274.896138
+Q 59.096921 274.896138 59.096921 279.496137
+L 59.096921 289.174262
+Q 59.096921 293.774263 63.696921 293.774263
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="126.211765" y="287.094575" transform="rotate(-0 126.211765 287.094575)">Skip 92 if ranks are fresh</text>
+   </g>
+  </g>
+  <g id="snapshot-axes_2">
+   <g id="snapshot-text_9">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="109.9584" transform="rotate(-0 360 109.9584)">2   Check exact prices</text>
+   </g>
+   <g id="snapshot-text_10">
+    <g id="snapshot-patch_6">
+     <path d="M 298.357813 158.147863
+L 421.642188 158.147863
+Q 426.242188 158.147863 426.242188 153.547863
+L 426.242188 143.869738
+Q 426.242188 139.269738 421.642188 139.269738
+L 298.357813 139.269738
+Q 293.757812 139.269738 293.757812 143.869738
+L 293.757812 153.547863
+Q 293.757812 158.147863 298.357813 158.147863
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="151.468175" transform="rotate(-0 360 151.468175)">One market in BTreeMap</text>
+   </g>
+   <g id="snapshot-text_11">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="174.62445" transform="rotate(-0 360 174.62445)">↓</text>
+   </g>
+   <g id="snapshot-text_12">
+    <g id="snapshot-patch_7">
+     <path d="M 301.039062 203.356662
+L 418.960938 203.356662
+Q 423.560938 203.356662 423.560938 198.756663
+L 423.560938 189.078538
+Q 423.560938 184.478538 418.960938 184.478538
+L 301.039062 184.478538
+Q 296.439062 184.478538 296.439062 189.078538
+L 296.439062 198.756663
+Q 296.439062 203.356662 301.039062 203.356662
+z
+" style="fill: #dfece8"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="196.676975" transform="rotate(-0 360 196.676975)">Long 10%   /   Short 0%</text>
+   </g>
+   <g id="snapshot-text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="219.83325" transform="rotate(-0 360 219.83325)">↓</text>
+   </g>
+   <g id="snapshot-text_14">
+    <g id="snapshot-patch_8">
+     <path d="M 296.457812 248.565462
+L 423.542188 248.565462
+Q 428.142187 248.565462 428.142187 243.965463
+L 428.142187 234.287338
+Q 428.142187 229.687338 423.542188 229.687338
+L 296.457812 229.687338
+Q 291.857812 229.687338 291.857812 234.287338
+L 291.857812 243.965463
+Q 291.857812 248.565462 296.457812 248.565462
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="241.885775" transform="rotate(-0 360 241.885775)">Alice saved 1%, owes 9%</text>
+   </g>
+   <g id="snapshot-text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="265.04205" transform="rotate(-0 360 265.04205)">↓</text>
+   </g>
+   <g id="snapshot-text_16">
+    <g id="snapshot-patch_9">
+     <path d="M 298.817969 293.774263
+L 421.182031 293.774263
+Q 425.782031 293.774263 425.782031 289.174262
+L 425.782031 279.496137
+Q 425.782031 274.896138 421.182031 274.896138
+L 298.817969 274.896138
+Q 294.217969 274.896138 294.217969 279.496137
+L 294.217969 289.174262
+Q 294.217969 293.774263 298.817969 293.774263
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="360" y="287.094575" transform="rotate(-0 360 287.094575)">Bob saved 8%, owes 2%</text>
+   </g>
+  </g>
+  <g id="snapshot-axes_3">
+   <g id="snapshot-text_17">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="109.9584" transform="rotate(-0 593.788235 109.9584)">3   Resolve attempts</text>
+   </g>
+   <g id="snapshot-text_18">
+    <g id="snapshot-patch_10">
+     <path d="M 534.529642 158.147863
+L 653.046829 158.147863
+Q 657.646829 158.147863 657.646829 153.547863
+L 657.646829 143.869738
+Q 657.646829 139.269738 653.046829 139.269738
+L 534.529642 139.269738
+Q 529.929642 139.269738 529.929642 143.869738
+L 529.929642 153.547863
+Q 529.929642 158.147863 534.529642 158.147863
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="151.468175" transform="rotate(-0 593.788235 151.468175)">Discard selection cache</text>
+   </g>
+   <g id="snapshot-text_19">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="174.62445" transform="rotate(-0 593.788235 174.62445)">↓</text>
+   </g>
+   <g id="snapshot-text_20">
+    <g id="snapshot-patch_11">
+     <path d="M 553.77261 203.356662
+L 633.80386 203.356662
+Q 638.40386 203.356662 638.40386 198.756663
+L 638.40386 189.078538
+Q 638.40386 184.478538 633.80386 184.478538
+L 553.77261 184.478538
+Q 549.17261 184.478538 549.17261 189.078538
+L 549.17261 198.756663
+Q 549.17261 203.356662 553.77261 203.356662
+z
+" style="fill: #dfece8"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="196.676975" transform="rotate(-0 593.788235 196.676975)">Revalidate Alice</text>
+   </g>
+   <g id="snapshot-text_21">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="219.83325" transform="rotate(-0 593.788235 219.83325)">↓</text>
+   </g>
+   <g id="snapshot-text_22">
+    <g id="snapshot-patch_12">
+     <path d="M 532.931204 248.565462
+L 654.645267 248.565462
+Q 659.245267 248.565462 659.245267 243.965463
+L 659.245267 234.287338
+Q 659.245267 229.687338 654.645267 229.687338
+L 532.931204 229.687338
+Q 528.331204 229.687338 528.331204 234.287338
+L 528.331204 243.965463
+Q 528.331204 248.565462 532.931204 248.565462
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="241.885775" transform="rotate(-0 593.788235 241.885775)">Apply her state changes</text>
+   </g>
+   <g id="snapshot-text_23">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="265.04205" transform="rotate(-0 593.788235 265.04205)">↓</text>
+   </g>
+   <g id="snapshot-text_24">
+    <g id="snapshot-patch_13">
+     <path d="M 556.132767 293.774263
+L 631.443704 293.774263
+Q 636.043704 293.774263 636.043704 289.174262
+L 636.043704 279.496137
+Q 636.043704 274.896138 631.443704 274.896138
+L 556.132767 274.896138
+Q 551.532767 274.896138 551.532767 279.496137
+L 551.532767 289.174262
+Q 551.532767 293.774263 556.132767 293.774263
+z
+" style="fill: #ebe7dc"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.788235" y="287.094575" transform="rotate(-0 593.788235 287.094575)">Revalidate Bob</text>
+   </g>
+  </g>
+  <g id="snapshot-text_25">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="26.496" transform="rotate(-0 39.6 26.496)">Which Calculations Can Two Longs Share?</text>
+  </g>
+  <g id="snapshot-text_26">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="48.024" transform="rotate(-0 39.6 48.024)">Worked example   /   Both trades use the same current accumulator. Charges are fractions of notional.</text>
+  </g>
+ </g>
+</svg>

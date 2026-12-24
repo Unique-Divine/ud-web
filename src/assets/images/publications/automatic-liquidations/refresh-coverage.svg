@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 870" role="img" aria-labelledby="title desc">
+<title id="title">How Many Trades Closed in the First Eligible Block?</title><desc id="desc">Coverage denominators come from an independent eligibility scan. Each bar includes EndBlock, state application, hashing and commit.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="870" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">How Many Trades Closed in the First Eligible Block?</text>
+<text x="32" y="30" class="kicker" text-anchor="start">COVERAGE    /    FIRST CROSSING BLOCK</text>
+<text x="32" y="99" class="note" text-anchor="start">Median application time and successful closes in the first eligible block of three independent trials.</text>
+<rect x="32" y="128" width="14.00" height="14" rx="3" fill="var(--strong)"/>
+<text x="54" y="140" class="note" text-anchor="start">Draft</text>
+<rect x="306" y="128" width="14.00" height="14" rx="3" fill="var(--blue)"/>
+<text x="328" y="140" class="note" text-anchor="start">Spare inspections</text>
+<rect x="580" y="128" width="14.00" height="14" rx="3" fill="var(--mid)"/>
+<text x="602" y="140" class="note" text-anchor="start">Quiet expansion</text>
+<text x="32" y="182" class="bold" text-anchor="start">Workload</text>
+<text x="242" y="182" class="bold" text-anchor="start">Time (ms)</text>
+<text x="865" y="182" class="bold" text-anchor="end">Closed / eligible</text>
+<text x="32" y="242" class="bold" text-anchor="start">10 eligible</text>
+<rect x="242" y="206" width="86.15" height="15" rx="2" fill="var(--strong)"/>
+<text x="737" y="219" class="" text-anchor="end">53.0</text>
+<text x="865" y="219" class="bold" text-anchor="end">10 / 10</text>
+<rect x="242" y="229" width="84.86" height="15" rx="2" fill="var(--blue)"/>
+<text x="737" y="242" class="" text-anchor="end">52.2</text>
+<text x="865" y="242" class="bold" text-anchor="end">10 / 10</text>
+<rect x="242" y="252" width="82.21" height="15" rx="2" fill="var(--mid)"/>
+<text x="737" y="265" class="" text-anchor="end">50.6</text>
+<text x="865" y="265" class="bold" text-anchor="end">10 / 10</text>
+<text x="32" y="336" class="bold" text-anchor="start">128 eligible</text>
+<rect x="242" y="300" width="220.64" height="15" rx="2" fill="var(--strong)"/>
+<text x="737" y="313" class="" text-anchor="end">135.8</text>
+<text x="865" y="313" class="bold" text-anchor="end">128 / 128</text>
+<rect x="242" y="323" width="282.90" height="15" rx="2" fill="var(--blue)"/>
+<text x="737" y="336" class="" text-anchor="end">174.2</text>
+<text x="865" y="336" class="bold" text-anchor="end">128 / 128</text>
+<rect x="242" y="346" width="275.75" height="15" rx="2" fill="var(--mid)"/>
+<text x="737" y="359" class="" text-anchor="end">169.8</text>
+<text x="865" y="359" class="bold" text-anchor="end">128 / 128</text>
+<text x="32" y="430" class="bold" text-anchor="start">128 + 64 orders</text>
+<rect x="242" y="394" width="237.99" height="15" rx="2" fill="var(--strong)"/>
+<text x="737" y="407" class="" text-anchor="end">146.5</text>
+<text x="865" y="407" class="bold" text-anchor="end">64 / 128</text>
+<rect x="242" y="417" width="272.55" height="15" rx="2" fill="var(--blue)"/>
+<text x="737" y="430" class="" text-anchor="end">167.8</text>
+<text x="865" y="430" class="bold" text-anchor="end">64 / 128</text>
+<rect x="242" y="440" width="308.55" height="15" rx="2" fill="var(--mid)"/>
+<text x="737" y="453" class="" text-anchor="end">190.0</text>
+<text x="865" y="453" class="bold" text-anchor="end">64 / 128</text>
+<text x="32" y="524" class="bold" text-anchor="start">Rate change</text>
+<rect x="242" y="488" width="73.43" height="15" rx="2" fill="var(--strong)"/>
+<text x="737" y="501" class="" text-anchor="end">45.2</text>
+<text x="865" y="501" class="bold" text-anchor="end">10 / 10</text>
+<rect x="242" y="511" width="88.51" height="15" rx="2" fill="var(--blue)"/>
+<text x="737" y="524" class="" text-anchor="end">54.5</text>
+<text x="865" y="524" class="bold" text-anchor="end">10 / 10</text>
+<rect x="242" y="534" width="86.67" height="15" rx="2" fill="var(--mid)"/>
+<text x="737" y="547" class="" text-anchor="end">53.4</text>
+<text x="865" y="547" class="bold" text-anchor="end">10 / 10</text>
+<text x="32" y="618" class="bold" text-anchor="start">Steady borrowing</text>
+<rect x="242" y="582" width="47.09" height="15" rx="2" fill="var(--strong)"/>
+<text x="737" y="595" class="" text-anchor="end">29.0</text>
+<text x="865" y="595" class="bold" text-anchor="end">10 / 10</text>
+<rect x="242" y="605" width="81.88" height="15" rx="2" fill="var(--blue)"/>
+<text x="737" y="618" class="" text-anchor="end">50.4</text>
+<text x="865" y="618" class="bold" text-anchor="end">10 / 10</text>
+<rect x="242" y="628" width="86.17" height="15" rx="2" fill="var(--mid)"/>
+<text x="737" y="641" class="" text-anchor="end">53.1</text>
+<text x="865" y="641" class="bold" text-anchor="end">10 / 10</text>
+<text x="32" y="712" class="bold" text-anchor="start">128 + 1,024 orders</text>
+<rect x="242" y="676" width="266.61" height="15" rx="2" fill="var(--strong)"/>
+<text x="737" y="689" class="" text-anchor="end">164.1</text>
+<text x="865" y="689" class="bold" text-anchor="end">64 / 128</text>
+<rect x="242" y="699" width="282.78" height="15" rx="2" fill="var(--blue)"/>
+<text x="737" y="712" class="" text-anchor="end">174.1</text>
+<text x="865" y="712" class="bold" text-anchor="end">64 / 128</text>
+<rect x="242" y="722" width="259.18" height="15" rx="2" fill="var(--mid)"/>
+<text x="737" y="735" class="" text-anchor="end">159.6</text>
+<text x="865" y="735" class="bold" text-anchor="end">64 / 128</text>
+<text x="32" y="806" class="bold" text-anchor="start">Temporary move</text>
+<rect x="242" y="770" width="352.15" height="15" rx="2" fill="var(--strong)"/>
+<text x="737" y="783" class="" text-anchor="end">216.8</text>
+<text x="865" y="783" class="bold" text-anchor="end">128 / 2,304</text>
+<rect x="242" y="793" width="381.30" height="15" rx="2" fill="var(--blue)"/>
+<text x="737" y="806" class="" text-anchor="end">234.8</text>
+<text x="865" y="806" class="bold" text-anchor="end">128 / 2,304</text>
+<rect x="242" y="816" width="299.19" height="15" rx="2" fill="var(--mid)"/>
+<text x="737" y="829" class="" text-anchor="end">184.2</text>
+<text x="865" y="829" class="bold" text-anchor="end">128 / 2,304</text>
+</svg>

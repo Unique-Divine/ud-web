@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 334" role="img" aria-labelledby="title desc">
+<title id="title">Where the Refresh Loop Spends Time</title><desc id="desc">Separate tracing run with storage callback instrumentation.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="334" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">Where the Refresh Loop Spends Time</text>
+<text x="32" y="30" class="kicker" text-anchor="start">DIAGNOSTIC BUILD    /    64 REFRESHES</text>
+<text x="32" y="99" class="note" text-anchor="start">Median milliseconds per block. Callback boundaries approximate the work between successive reads.</text>
+<text x="32" y="148" class="" text-anchor="start">Load trade and prepare fees</text>
+<rect x="334" y="133" width="297.04" height="19" rx="2" fill="var(--blue)"/>
+<text x="863" y="148" class="focus" text-anchor="end">1.13 ms</text>
+<text x="32" y="195" class="" text-anchor="start">Read snapshot and compute LIQ</text>
+<rect x="334" y="180" width="262.32" height="19" rx="2" fill="var(--blue)"/>
+<text x="863" y="195" class="focus" text-anchor="end">1.00 ms</text>
+<text x="32" y="242" class="" text-anchor="start">Stage rank change and advance</text>
+<rect x="334" y="227" width="406.00" height="19" rx="2" fill="var(--blue)"/>
+<text x="863" y="242" class="focus" text-anchor="end">1.55 ms</text>
+<text x="32" y="289" class="" text-anchor="start">Flush LIQ writes to SDK cache</text>
+<rect x="334" y="274" width="70.91" height="19" rx="2" fill="var(--blue)"/>
+<text x="863" y="289" class="focus" text-anchor="end">0.27 ms</text>
+</svg>

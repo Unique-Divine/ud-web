@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 464" role="img" aria-labelledby="title desc">
+<title id="title">Where Spare Inspections Go</title><desc id="desc">The draft leaves 182 visits unused with ten distinct matches. Adaptive refresh spends them on the live map.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="464" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">Where Spare Inspections Go</text>
+<text x="32" y="30" class="kicker" text-anchor="start">INSPECTION BUDGET    /    NO ORDINARY ORDERS</text>
+<text x="32" y="99" class="note" text-anchor="start">Example with 10 distinct price matches, then a quiet block. The execution cap remains 128.</text>
+<rect x="32" y="127" width="14.00" height="14" rx="3" fill="var(--strong)"/>
+<text x="54" y="139" class="note" text-anchor="start">Live refresh visits</text>
+<rect x="306" y="127" width="14.00" height="14" rx="3" fill="var(--mid)"/>
+<text x="328" y="139" class="note" text-anchor="start">Price-index visits</text>
+<rect x="580" y="127" width="14.00" height="14" rx="3" fill="var(--line)"/>
+<text x="602" y="139" class="note" text-anchor="start">Unused inspections</text>
+<text x="246" y="183" class="note" text-anchor="middle">0</text>
+<rect x="246" y="192" width="1.00" height="245" rx="0" fill="var(--line)"/>
+<text x="374" y="183" class="note" text-anchor="middle">128</text>
+<rect x="374" y="192" width="1.00" height="245" rx="0" fill="var(--line)"/>
+<text x="502" y="183" class="note" text-anchor="middle">256</text>
+<rect x="502" y="192" width="1.00" height="245" rx="0" fill="var(--line)"/>
+<text x="630" y="183" class="note" text-anchor="middle">384</text>
+<rect x="630" y="192" width="1.00" height="245" rx="0" fill="var(--line)"/>
+<text x="758" y="183" class="note" text-anchor="middle">512</text>
+<rect x="758" y="192" width="1.00" height="245" rx="0" fill="var(--line)"/>
+<text x="32" y="218" class="" text-anchor="start">Draft · 10 matches</text>
+<rect x="246" y="201" width="256.00" height="22" rx="0" fill="var(--line)"/>
+<rect x="246" y="201" width="64.00" height="22" rx="0" fill="var(--strong)"/>
+<rect x="310" y="201" width="10.00" height="22" rx="0" fill="var(--mid)"/>
+<text x="865" y="218" class="focus" text-anchor="end">64 live</text>
+<text x="32" y="263" class="" text-anchor="start">Adaptive · 10 matches</text>
+<rect x="246" y="246" width="256.00" height="22" rx="0" fill="var(--line)"/>
+<rect x="246" y="246" width="246.00" height="22" rx="0" fill="var(--strong)"/>
+<rect x="492" y="246" width="10.00" height="22" rx="0" fill="var(--mid)"/>
+<text x="865" y="263" class="focus" text-anchor="end">246 live</text>
+<text x="32" y="326" class="" text-anchor="start">Draft · quiet</text>
+<rect x="246" y="309" width="256.00" height="22" rx="0" fill="var(--line)"/>
+<rect x="246" y="309" width="64.00" height="22" rx="0" fill="var(--strong)"/>
+<rect x="310" y="309" width="0.00" height="22" rx="0" fill="var(--mid)"/>
+<text x="865" y="326" class="focus" text-anchor="end">64 live</text>
+<text x="32" y="371" class="" text-anchor="start">Adaptive · quiet</text>
+<rect x="246" y="354" width="256.00" height="22" rx="0" fill="var(--line)"/>
+<rect x="246" y="354" width="256.00" height="22" rx="0" fill="var(--strong)"/>
+<rect x="502" y="354" width="0.00" height="22" rx="0" fill="var(--mid)"/>
+<text x="865" y="371" class="focus" text-anchor="end">256 live</text>
+<text x="32" y="416" class="" text-anchor="start">Expanded · quiet</text>
+<rect x="246" y="399" width="512.00" height="22" rx="0" fill="var(--line)"/>
+<rect x="246" y="399" width="512.00" height="22" rx="0" fill="var(--strong)"/>
+<rect x="758" y="399" width="0.00" height="22" rx="0" fill="var(--mid)"/>
+<text x="865" y="416" class="focus" text-anchor="end">512 live</text>
+</svg>

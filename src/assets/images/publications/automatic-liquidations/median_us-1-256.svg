@@ -1,0 +1,1007 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="360pt" viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>What Does the First 256-Row Sweep Cost?</title><desc>256 inspections   /   1 eligible   /   Fresh ranks   /   Native Rust, no settlement   /   Both axes logarithmic</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>What Does the First 256-Row Sweep Cost?</dc:title>
+    <dc:description>256 inspections   /   1 eligible   /   Fresh ranks   /   Native Rust, no settlement   /   Both axes logarithmic</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="median_us-1-256-figure_1">
+  <g id="median_us-1-256-patch_1">
+   <path d="M 0 360
+L 720 360
+L 720 0
+L 0 0
+z
+" style="fill: #f7f5ef"/>
+  </g>
+  <g id="median_us-1-256-axes_1">
+   <g id="median_us-1-256-patch_2">
+    <path d="M 75.6 280.8
+L 367.353555 280.8
+L 367.353555 104.4
+L 75.6 104.4
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="median_us-1-256-matplotlib.axis_1">
+    <g id="median_us-1-256-xtick_1">
+     <g id="median_us-1-256-line2d_1">
+      <defs>
+       <path id="median_us-1-256-mcfb065da3c" d="M 0 0
+L 0 3.5
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="88.861525" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="88.861525" y="295.398438" transform="rotate(-0 88.861525 295.398438)">512</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_2">
+     <g id="median_us-1-256-line2d_2">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="127.616349" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="127.616349" y="295.398438" transform="rotate(-0 127.616349 295.398438)">1,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_3">
+     <g id="median_us-1-256-line2d_3">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="220.790276" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="220.790276" y="295.398438" transform="rotate(-0 220.790276 295.398438)">5,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_4">
+     <g id="median_us-1-256-line2d_4">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="260.918102" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="260.918102" y="295.398438" transform="rotate(-0 260.918102 295.398438)">10,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_5">
+     <g id="median_us-1-256-line2d_5">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="354.092029" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="354.092029" y="295.398438" transform="rotate(-0 354.092029 295.398438)">50,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_6">
+     <g id="median_us-1-256-line2d_6">
+      <defs>
+       <path id="median_us-1-256-m876caba7e6" d="M 0 0
+L 0 2
+" style="stroke: #202f36; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="87.488523" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_7">
+     <g id="median_us-1-256-line2d_7">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="98.043522" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_8">
+     <g id="median_us-1-256-line2d_8">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="106.967646" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_9">
+     <g id="median_us-1-256-line2d_9">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="114.698074" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_10">
+     <g id="median_us-1-256-line2d_10">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="121.516795" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_11">
+     <g id="median_us-1-256-line2d_11">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="167.744175" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_12">
+     <g id="median_us-1-256-line2d_12">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="191.217449" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_13">
+     <g id="median_us-1-256-line2d_13">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="207.872001" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_14">
+     <g id="median_us-1-256-line2d_14">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="231.345275" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_15">
+     <g id="median_us-1-256-line2d_15">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="240.269399" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_16">
+     <g id="median_us-1-256-line2d_16">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="247.999828" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_17">
+     <g id="median_us-1-256-line2d_17">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="254.818549" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_18">
+     <g id="median_us-1-256-line2d_18">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="301.045928" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_19">
+     <g id="median_us-1-256-line2d_19">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="324.519202" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_20">
+     <g id="median_us-1-256-line2d_20">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="341.173755" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_21">
+     <g id="median_us-1-256-line2d_21">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="364.647028" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="221.476777" y="309.076563" transform="rotate(-0 221.476777 309.076563)">Live long positions</text>
+    </g>
+   </g>
+   <g id="median_us-1-256-matplotlib.axis_2">
+    <g id="median_us-1-256-ytick_1">
+     <g id="median_us-1-256-line2d_22">
+      <path d="M 75.6 270.66418
+L 367.353555 270.66418
+" clip-path="url(#median_us-1-256-p2c9f6e08be)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.27; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="median_us-1-256-line2d_23">
+      <defs>
+       <path id="median_us-1-256-m812823b926" d="M 0 0
+L -3.5 0
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#median_us-1-256-m812823b926" x="75.6" y="270.66418" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="68.6" y="274.463399" transform="rotate(-0 68.6 274.463399)">10</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_2">
+     <g id="median_us-1-256-line2d_24">
+      <path d="M 75.6 202.361361
+L 367.353555 202.361361
+" clip-path="url(#median_us-1-256-p2c9f6e08be)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.27; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="median_us-1-256-line2d_25">
+      <g>
+       <use xlink:href="#median_us-1-256-m812823b926" x="75.6" y="202.361361" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="68.6" y="206.16058" transform="rotate(-0 68.6 206.16058)">100</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_3">
+     <g id="median_us-1-256-line2d_26">
+      <path d="M 75.6 134.058543
+L 367.353555 134.058543
+" clip-path="url(#median_us-1-256-p2c9f6e08be)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.27; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="median_us-1-256-line2d_27">
+      <g>
+       <use xlink:href="#median_us-1-256-m812823b926" x="75.6" y="134.058543" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="68.6" y="137.857762" transform="rotate(-0 68.6 137.857762)">1000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_4">
+     <g id="median_us-1-256-line2d_28">
+      <defs>
+       <path id="median_us-1-256-maa41581cad" d="M 0 0
+L -2 0
+" style="stroke: #202f36; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="277.283407" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_5">
+     <g id="median_us-1-256-line2d_29">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="273.789545" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_6">
+     <g id="median_us-1-256-line2d_30">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="250.102983" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_7">
+     <g id="median_us-1-256-line2d_31">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="238.075453" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_8">
+     <g id="median_us-1-256-line2d_32">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="229.541786" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_9">
+     <g id="median_us-1-256-line2d_33">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="222.922559" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_10">
+     <g id="median_us-1-256-line2d_34">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="217.514256" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_11">
+     <g id="median_us-1-256-line2d_35">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="212.941602" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_12">
+     <g id="median_us-1-256-line2d_36">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="208.980588" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_13">
+     <g id="median_us-1-256-line2d_37">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="205.486727" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_14">
+     <g id="median_us-1-256-line2d_38">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="181.800164" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_15">
+     <g id="median_us-1-256-line2d_39">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="169.772635" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_16">
+     <g id="median_us-1-256-line2d_40">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="161.238967" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_17">
+     <g id="median_us-1-256-line2d_41">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="154.61974" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_18">
+     <g id="median_us-1-256-line2d_42">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="149.211438" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_19">
+     <g id="median_us-1-256-line2d_43">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="144.638783" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_20">
+     <g id="median_us-1-256-line2d_44">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="140.67777" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_21">
+     <g id="median_us-1-256-line2d_45">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="137.183908" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_22">
+     <g id="median_us-1-256-line2d_46">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="75.6" y="113.497346" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="37.070312" y="192.6" transform="rotate(-90 37.070312 192.6)">Median µs per sweep</text>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_47">
+    <path d="M 88.861525 114.435955
+L 127.616349 114.136119
+L 220.790276 114.296874
+L 260.918102 113.781732
+L 354.092029 113.586396
+" clip-path="url(#median_us-1-256-p2c9f6e08be)" style="fill: none; stroke: #805246; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="median_us-1-256-me1ac050421" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #805246"/>
+    </defs>
+    <g clip-path="url(#median_us-1-256-p2c9f6e08be)">
+     <use xlink:href="#median_us-1-256-me1ac050421" x="88.861525" y="114.435955" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="127.616349" y="114.136119" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="220.790276" y="114.296874" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="260.918102" y="113.781732" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="354.092029" y="113.586396" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_48">
+    <path d="M 88.861525 152.712382
+L 127.616349 152.294755
+L 220.790276 152.604069
+L 260.918102 152.617569
+L 354.092029 152.094009
+" clip-path="url(#median_us-1-256-p2c9f6e08be)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #315eac; stroke-width: 1.5"/>
+    <defs>
+     <path id="median_us-1-256-m29cd16bdd7" d="M -3 3
+L 3 3
+L 3 -3
+L -3 -3
+z
+" style="stroke: #315eac; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#median_us-1-256-p2c9f6e08be)">
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="88.861525" y="152.712382" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="127.616349" y="152.294755" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="220.790276" y="152.604069" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="260.918102" y="152.617569" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="354.092029" y="152.094009" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_49">
+    <path d="M 88.861525 270.410164
+L 127.616349 269.669518
+L 220.790276 270.281039
+L 260.918102 268.252432
+L 354.092029 267.741365
+" clip-path="url(#median_us-1-256-p2c9f6e08be)" style="fill: none; stroke-dasharray: 9.6,2.4,1.5,2.4; stroke-dashoffset: 0; stroke: #a35c00; stroke-width: 1.5"/>
+    <defs>
+     <path id="median_us-1-256-m984b61db2e" d="M 0 -3
+L -3 3
+L 3 3
+z
+" style="stroke: #a35c00; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#median_us-1-256-p2c9f6e08be)">
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="88.861525" y="270.410164" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="127.616349" y="269.669518" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="220.790276" y="270.281039" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="260.918102" y="268.252432" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="354.092029" y="267.741365" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_50">
+    <path d="M 88.861525 272.781818
+L 127.616349 272.045541
+L 220.790276 271.955552
+L 260.918102 269.855118
+L 354.092029 269.936051
+" clip-path="url(#median_us-1-256-p2c9f6e08be)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #007765; stroke-width: 1.5"/>
+    <defs>
+     <path id="median_us-1-256-m2557e29df0" d="M -3 3
+L 3 -3
+M -3 -3
+L 3 3
+" style="stroke: #007765"/>
+    </defs>
+    <g clip-path="url(#median_us-1-256-p2c9f6e08be)">
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="88.861525" y="272.781818" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="127.616349" y="272.045541" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="220.790276" y="271.955552" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="260.918102" y="269.855118" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="354.092029" y="269.936051" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-patch_3">
+    <path d="M 75.6 280.8
+L 75.6 104.4
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="median_us-1-256-patch_4">
+    <path d="M 75.6 280.8
+L 367.353555 280.8
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="median_us-1-256-text_11">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="221.476777" y="98.4" transform="rotate(-0 221.476777 98.4)">One occupied market</text>
+   </g>
+  </g>
+  <g id="median_us-1-256-axes_2">
+   <g id="median_us-1-256-patch_5">
+    <path d="M 399.446445 280.8
+L 691.2 280.8
+L 691.2 104.4
+L 399.446445 104.4
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="median_us-1-256-matplotlib.axis_3">
+    <g id="median_us-1-256-xtick_22">
+     <g id="median_us-1-256-line2d_51">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="412.707971" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="412.707971" y="295.398438" transform="rotate(-0 412.707971 295.398438)">512</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_23">
+     <g id="median_us-1-256-line2d_52">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="451.462795" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="451.462795" y="295.398438" transform="rotate(-0 451.462795 295.398438)">1,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_24">
+     <g id="median_us-1-256-line2d_53">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="544.636722" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="544.636722" y="295.398438" transform="rotate(-0 544.636722 295.398438)">5,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_25">
+     <g id="median_us-1-256-line2d_54">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="584.764548" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="584.764548" y="295.398438" transform="rotate(-0 584.764548 295.398438)">10,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_26">
+     <g id="median_us-1-256-line2d_55">
+      <g>
+       <use xlink:href="#median_us-1-256-mcfb065da3c" x="677.938475" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="median_us-1-256-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="677.938475" y="295.398438" transform="rotate(-0 677.938475 295.398438)">50,000</text>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_27">
+     <g id="median_us-1-256-line2d_56">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="411.334968" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_28">
+     <g id="median_us-1-256-line2d_57">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="421.889967" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_29">
+     <g id="median_us-1-256-line2d_58">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="430.814092" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_30">
+     <g id="median_us-1-256-line2d_59">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="438.54452" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_31">
+     <g id="median_us-1-256-line2d_60">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="445.363241" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_32">
+     <g id="median_us-1-256-line2d_61">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="491.590621" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_33">
+     <g id="median_us-1-256-line2d_62">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="515.063894" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_34">
+     <g id="median_us-1-256-line2d_63">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="531.718447" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_35">
+     <g id="median_us-1-256-line2d_64">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="555.191721" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_36">
+     <g id="median_us-1-256-line2d_65">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="564.115845" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_37">
+     <g id="median_us-1-256-line2d_66">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="571.846273" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_38">
+     <g id="median_us-1-256-line2d_67">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="578.664994" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_39">
+     <g id="median_us-1-256-line2d_68">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="624.892374" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_40">
+     <g id="median_us-1-256-line2d_69">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="648.365648" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_41">
+     <g id="median_us-1-256-line2d_70">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="665.0202" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-xtick_42">
+     <g id="median_us-1-256-line2d_71">
+      <g>
+       <use xlink:href="#median_us-1-256-m876caba7e6" x="688.493474" y="280.8" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="545.323223" y="309.076563" transform="rotate(-0 545.323223 309.076563)">Live long positions</text>
+    </g>
+   </g>
+   <g id="median_us-1-256-matplotlib.axis_4">
+    <g id="median_us-1-256-ytick_23">
+     <g id="median_us-1-256-line2d_72">
+      <path d="M 399.446445 270.66418
+L 691.2 270.66418
+" clip-path="url(#median_us-1-256-p87eed05129)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.27; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="median_us-1-256-line2d_73">
+      <g>
+       <use xlink:href="#median_us-1-256-m812823b926" x="399.446445" y="270.66418" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_24">
+     <g id="median_us-1-256-line2d_74">
+      <path d="M 399.446445 202.361361
+L 691.2 202.361361
+" clip-path="url(#median_us-1-256-p87eed05129)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.27; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="median_us-1-256-line2d_75">
+      <g>
+       <use xlink:href="#median_us-1-256-m812823b926" x="399.446445" y="202.361361" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_25">
+     <g id="median_us-1-256-line2d_76">
+      <path d="M 399.446445 134.058543
+L 691.2 134.058543
+" clip-path="url(#median_us-1-256-p87eed05129)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.27; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="median_us-1-256-line2d_77">
+      <g>
+       <use xlink:href="#median_us-1-256-m812823b926" x="399.446445" y="134.058543" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_26">
+     <g id="median_us-1-256-line2d_78">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="277.283407" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_27">
+     <g id="median_us-1-256-line2d_79">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="273.789545" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_28">
+     <g id="median_us-1-256-line2d_80">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="250.102983" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_29">
+     <g id="median_us-1-256-line2d_81">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="238.075453" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_30">
+     <g id="median_us-1-256-line2d_82">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="229.541786" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_31">
+     <g id="median_us-1-256-line2d_83">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="222.922559" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_32">
+     <g id="median_us-1-256-line2d_84">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="217.514256" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_33">
+     <g id="median_us-1-256-line2d_85">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="212.941602" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_34">
+     <g id="median_us-1-256-line2d_86">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="208.980588" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_35">
+     <g id="median_us-1-256-line2d_87">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="205.486727" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_36">
+     <g id="median_us-1-256-line2d_88">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="181.800164" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_37">
+     <g id="median_us-1-256-line2d_89">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="169.772635" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_38">
+     <g id="median_us-1-256-line2d_90">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="161.238967" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_39">
+     <g id="median_us-1-256-line2d_91">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="154.61974" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_40">
+     <g id="median_us-1-256-line2d_92">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="149.211438" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_41">
+     <g id="median_us-1-256-line2d_93">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="144.638783" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_42">
+     <g id="median_us-1-256-line2d_94">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="140.67777" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_43">
+     <g id="median_us-1-256-line2d_95">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="137.183908" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="median_us-1-256-ytick_44">
+     <g id="median_us-1-256-line2d_96">
+      <g>
+       <use xlink:href="#median_us-1-256-maa41581cad" x="399.446445" y="113.497346" style="fill: #202f36; stroke: #202f36; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_97">
+    <path d="M 412.707971 113.290756
+L 451.462795 113.233178
+L 544.636722 112.961173
+L 584.764548 113.001125
+L 677.938475 112.418182
+" clip-path="url(#median_us-1-256-p87eed05129)" style="fill: none; stroke: #805246; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#median_us-1-256-p87eed05129)">
+     <use xlink:href="#median_us-1-256-me1ac050421" x="412.707971" y="113.290756" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="451.462795" y="113.233178" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="544.636722" y="112.961173" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="584.764548" y="113.001125" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="677.938475" y="112.418182" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_98">
+    <path d="M 412.707971 143.406718
+L 451.462795 143.648362
+L 544.636722 143.567711
+L 584.764548 143.52309
+L 677.938475 143.172149
+" clip-path="url(#median_us-1-256-p87eed05129)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #315eac; stroke-width: 1.5"/>
+    <g clip-path="url(#median_us-1-256-p87eed05129)">
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="412.707971" y="143.406718" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="451.462795" y="143.648362" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="544.636722" y="143.567711" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="584.764548" y="143.52309" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="677.938475" y="143.172149" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_99">
+    <path d="M 412.707971 177.339574
+L 451.462795 177.019536
+L 544.636722 175.841427
+L 584.764548 175.530827
+L 677.938475 174.105778
+" clip-path="url(#median_us-1-256-p87eed05129)" style="fill: none; stroke-dasharray: 9.6,2.4,1.5,2.4; stroke-dashoffset: 0; stroke: #a35c00; stroke-width: 1.5"/>
+    <g clip-path="url(#median_us-1-256-p87eed05129)">
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="412.707971" y="177.339574" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="451.462795" y="177.019536" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="544.636722" y="175.841427" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="584.764548" y="175.530827" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="677.938475" y="174.105778" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-line2d_100">
+    <path d="M 412.707971 190.192477
+L 451.462795 189.149213
+L 544.636722 188.007073
+L 584.764548 187.56463
+L 677.938475 185.263553
+" clip-path="url(#median_us-1-256-p87eed05129)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #007765; stroke-width: 1.5"/>
+    <g clip-path="url(#median_us-1-256-p87eed05129)">
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="412.707971" y="190.192477" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="451.462795" y="189.149213" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="544.636722" y="188.007073" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="584.764548" y="187.56463" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="677.938475" y="185.263553" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-patch_6">
+    <path d="M 399.446445 280.8
+L 399.446445 104.4
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="median_us-1-256-patch_7">
+    <path d="M 399.446445 280.8
+L 691.2 280.8
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="median_us-1-256-text_18">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="545.323223" y="98.4" transform="rotate(-0 545.323223 98.4)">64 occupied markets</text>
+   </g>
+  </g>
+  <g id="median_us-1-256-text_19">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="28.8" transform="rotate(-0 39.6 28.8)">What Does the First 256-Row Sweep Cost?</text>
+  </g>
+  <g id="median_us-1-256-text_20">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="52.2" transform="rotate(-0 39.6 52.2)">256 inspections   /   1 eligible   /   Fresh ranks   /   Native Rust, no settlement   /   Both axes logarithmic</text>
+  </g>
+  <g id="median_us-1-256-legend_1">
+   <g id="median_us-1-256-line2d_101">
+    <path d="M 194.08125 345.420313
+L 204.08125 345.420313
+L 214.08125 345.420313
+" style="fill: none; stroke: #805246; stroke-width: 1.5; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#median_us-1-256-me1ac050421" x="204.08125" y="345.420313" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="222.08125" y="348.920313" transform="rotate(-0 222.08125 348.920313)">Scalar</text>
+   </g>
+   <g id="median_us-1-256-line2d_102">
+    <path d="M 273.073437 345.420313
+L 283.073437 345.420313
+L 293.073437 345.420313
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #315eac; stroke-width: 1.5"/>
+    <g>
+     <use xlink:href="#median_us-1-256-m29cd16bdd7" x="283.073437" y="345.420313" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-text_22">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="301.073437" y="348.920313" transform="rotate(-0 301.073437 348.920313)">Batch</text>
+   </g>
+   <g id="median_us-1-256-line2d_103">
+    <path d="M 349.81875 345.420313
+L 359.81875 345.420313
+L 369.81875 345.420313
+" style="fill: none; stroke-dasharray: 9.6,2.4,1.5,2.4; stroke-dashoffset: 0; stroke: #a35c00; stroke-width: 1.5"/>
+    <g>
+     <use xlink:href="#median_us-1-256-m984b61db2e" x="359.81875" y="345.420313" style="fill: #a35c00; stroke: #a35c00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-text_23">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="377.81875" y="348.920313" transform="rotate(-0 377.81875 348.920313)">Lazy</text>
+   </g>
+   <g id="median_us-1-256-line2d_104">
+    <path d="M 420.685938 345.420313
+L 430.685938 345.420313
+L 440.685938 345.420313
+" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #007765; stroke-width: 1.5"/>
+    <g>
+     <use xlink:href="#median_us-1-256-m2557e29df0" x="430.685938" y="345.420313" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="median_us-1-256-text_24">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="448.685938" y="348.920313" transform="rotate(-0 448.685938 348.920313)">Optimized Lazy</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="median_us-1-256-p2c9f6e08be">
+   <rect x="75.6" y="104.4" width="291.753555" height="176.4"/>
+  </clipPath>
+  <clipPath id="median_us-1-256-p87eed05129">
+   <rect x="399.446445" y="104.4" width="291.753555" height="176.4"/>
+  </clipPath>
+ </defs>
+</svg>

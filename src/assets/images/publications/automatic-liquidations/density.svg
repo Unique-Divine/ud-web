@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="352.8pt" viewBox="0 0 720 352.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>When Do Fresh Ranks Stop Saving Time?</title><desc>Laptop   /   Uncapped native discovery   /   Positive values favor Optimized Lazy   /   30 paired samples</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>When Do Fresh Ranks Stop Saving Time?</dc:title>
+    <dc:description>Laptop   /   Uncapped native discovery   /   Positive values favor Optimized Lazy   /   30 paired samples</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="density-figure_1">
+  <g id="density-patch_1">
+   <path d="M 0 352.8
+L 720 352.8
+L 720 0
+L 0 0
+z
+" style="fill: #f7f5ef"/>
+  </g>
+  <g id="density-axes_1">
+   <g id="density-patch_2">
+    <path d="M 64.8 271.656
+L 366.514286 271.656
+L 366.514286 102.312
+L 64.8 102.312
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="density-matplotlib.axis_1">
+    <g id="density-xtick_1">
+     <g id="density-line2d_1">
+      <defs>
+       <path id="density-mcaf25d260e" d="M 0 0
+L 0 3.5
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="78.514286" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="78.514286" y="286.254437" transform="rotate(-0 78.514286 286.254437)">75</text>
+     </g>
+    </g>
+    <g id="density-xtick_2">
+     <g id="density-line2d_2">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="133.371429" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="133.371429" y="286.254437" transform="rotate(-0 133.371429 286.254437)">80</text>
+     </g>
+    </g>
+    <g id="density-xtick_3">
+     <g id="density-line2d_3">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="188.228571" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="188.228571" y="286.254437" transform="rotate(-0 188.228571 286.254437)">85</text>
+     </g>
+    </g>
+    <g id="density-xtick_4">
+     <g id="density-line2d_4">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="243.085714" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="243.085714" y="286.254437" transform="rotate(-0 243.085714 286.254437)">90</text>
+     </g>
+    </g>
+    <g id="density-xtick_5">
+     <g id="density-line2d_5">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="297.942857" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="297.942857" y="286.254437" transform="rotate(-0 297.942857 286.254437)">95</text>
+     </g>
+    </g>
+    <g id="density-xtick_6">
+     <g id="density-line2d_6">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="352.8" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="352.8" y="286.254437" transform="rotate(-0 352.8 286.254437)">100</text>
+     </g>
+    </g>
+    <g id="density-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="215.657143" y="299.932563" transform="rotate(-0 215.657143 299.932563)">Eligible positions (%)</text>
+    </g>
+   </g>
+   <g id="density-matplotlib.axis_2">
+    <g id="density-ytick_1">
+     <g id="density-line2d_7">
+      <path d="M 64.8 262.830728
+L 366.514286 262.830728
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_8">
+      <defs>
+       <path id="density-mc144af2a99" d="M 0 0
+L -3.5 0
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="64.8" y="262.830728" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="266.629946" transform="rotate(-0 57.8 266.629946)">−40</text>
+     </g>
+    </g>
+    <g id="density-ytick_2">
+     <g id="density-line2d_9">
+      <path d="M 64.8 237.574478
+L 366.514286 237.574478
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_10">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="64.8" y="237.574478" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="241.373697" transform="rotate(-0 57.8 241.373697)">−30</text>
+     </g>
+    </g>
+    <g id="density-ytick_3">
+     <g id="density-line2d_11">
+      <path d="M 64.8 212.318228
+L 366.514286 212.318228
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_12">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="64.8" y="212.318228" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="216.117447" transform="rotate(-0 57.8 216.117447)">−20</text>
+     </g>
+    </g>
+    <g id="density-ytick_4">
+     <g id="density-line2d_13">
+      <path d="M 64.8 187.061979
+L 366.514286 187.061979
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_14">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="64.8" y="187.061979" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="190.861197" transform="rotate(-0 57.8 190.861197)">−10</text>
+     </g>
+    </g>
+    <g id="density-ytick_5">
+     <g id="density-line2d_15">
+      <path d="M 64.8 161.805729
+L 366.514286 161.805729
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_16">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="64.8" y="161.805729" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="165.604948" transform="rotate(-0 57.8 165.604948)">0</text>
+     </g>
+    </g>
+    <g id="density-ytick_6">
+     <g id="density-line2d_17">
+      <path d="M 64.8 136.549479
+L 366.514286 136.549479
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_18">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="64.8" y="136.549479" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="140.348698" transform="rotate(-0 57.8 140.348698)">10</text>
+     </g>
+    </g>
+    <g id="density-ytick_7">
+     <g id="density-line2d_19">
+      <path d="M 64.8 111.29323
+L 366.514286 111.29323
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_20">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="64.8" y="111.29323" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="115.092448" transform="rotate(-0 57.8 115.092448)">20</text>
+     </g>
+    </g>
+    <g id="density-text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="30.615625" y="186.984" transform="rotate(-90 30.615625 186.984)">Median time saved vs. batch (%)</text>
+    </g>
+   </g>
+   <g id="density-line2d_21">
+    <path d="M 78.514286 110.009455
+L 134.228571 122.305308
+L 187.8 135.545266
+L 243.514286 149.551422
+L 297.085714 162.093903
+L 352.8 177.202015
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #805246; stroke-width: 1.3; stroke-linecap: square"/>
+    <defs>
+     <path id="density-m406f04d564" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #805246"/>
+    </defs>
+    <g clip-path="url(#density-p2512459e0c)">
+     <use xlink:href="#density-m406f04d564" x="78.514286" y="110.009455" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="134.228571" y="122.305308" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="187.8" y="135.545266" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="243.514286" y="149.551422" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="297.085714" y="162.093903" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="352.8" y="177.202015" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="density-line2d_22">
+    <path d="M 78.514286 121.590859
+L 133.371429 124.795751
+L 188.228571 138.158681
+L 243.085714 151.410307
+L 297.942857 165.863777
+L 352.8 191.910194
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #315eac; stroke-width: 1.3; stroke-linecap: square"/>
+    <defs>
+     <path id="density-m23f225329d" d="M -3 3
+L 3 3
+L 3 -3
+L -3 -3
+z
+" style="stroke: #315eac; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#density-p2512459e0c)">
+     <use xlink:href="#density-m23f225329d" x="78.514286" y="121.590859" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="133.371429" y="124.795751" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="188.228571" y="138.158681" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="243.085714" y="151.410307" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="297.942857" y="165.863777" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="352.8" y="191.910194" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="density-line2d_23">
+    <path d="M 78.514286 118.863134
+L 133.371429 133.9199
+L 188.228571 150.17808
+L 243.085714 165.166982
+L 297.942857 183.94066
+L 352.8 193.140628
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #007765; stroke-width: 1.3; stroke-linecap: square"/>
+    <defs>
+     <path id="density-m167e404a71" d="M 0 -3
+L -3 3
+L 3 3
+z
+" style="stroke: #007765; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#density-p2512459e0c)">
+     <use xlink:href="#density-m167e404a71" x="78.514286" y="118.863134" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="133.371429" y="133.9199" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="188.228571" y="150.17808" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="243.085714" y="165.166982" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="297.942857" y="183.94066" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="352.8" y="193.140628" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="density-line2d_24">
+    <path d="M 64.8 161.805729
+L 366.514286 161.805729
+" clip-path="url(#density-p2512459e0c)" style="fill: none; stroke: #202f36; stroke-linecap: square"/>
+   </g>
+   <g id="density-patch_3">
+    <path d="M 64.8 271.656
+L 64.8 102.312
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="density-patch_4">
+    <path d="M 64.8 271.656
+L 366.514286 271.656
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="density-text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="215.657143" y="96.312" transform="rotate(-0 215.657143 96.312)">1 occupied market</text>
+   </g>
+  </g>
+  <g id="density-axes_2">
+   <g id="density-patch_5">
+    <path d="M 396.685714 271.656
+L 698.4 271.656
+L 698.4 102.312
+L 396.685714 102.312
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="density-matplotlib.axis_3">
+    <g id="density-xtick_7">
+     <g id="density-line2d_25">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="410.4" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="410.4" y="286.254437" transform="rotate(-0 410.4 286.254437)">75</text>
+     </g>
+    </g>
+    <g id="density-xtick_8">
+     <g id="density-line2d_26">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="465.257143" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="465.257143" y="286.254437" transform="rotate(-0 465.257143 286.254437)">80</text>
+     </g>
+    </g>
+    <g id="density-xtick_9">
+     <g id="density-line2d_27">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="520.114286" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="520.114286" y="286.254437" transform="rotate(-0 520.114286 286.254437)">85</text>
+     </g>
+    </g>
+    <g id="density-xtick_10">
+     <g id="density-line2d_28">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="574.971429" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="574.971429" y="286.254437" transform="rotate(-0 574.971429 286.254437)">90</text>
+     </g>
+    </g>
+    <g id="density-xtick_11">
+     <g id="density-line2d_29">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="629.828571" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="629.828571" y="286.254437" transform="rotate(-0 629.828571 286.254437)">95</text>
+     </g>
+    </g>
+    <g id="density-xtick_12">
+     <g id="density-line2d_30">
+      <g>
+       <use xlink:href="#density-mcaf25d260e" x="684.685714" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="density-text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="684.685714" y="286.254437" transform="rotate(-0 684.685714 286.254437)">100</text>
+     </g>
+    </g>
+    <g id="density-text_23">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="547.542857" y="299.932563" transform="rotate(-0 547.542857 299.932563)">Eligible positions (%)</text>
+    </g>
+   </g>
+   <g id="density-matplotlib.axis_4">
+    <g id="density-ytick_8">
+     <g id="density-line2d_31">
+      <path d="M 396.685714 262.830728
+L 698.4 262.830728
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_32">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="396.685714" y="262.830728" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="density-ytick_9">
+     <g id="density-line2d_33">
+      <path d="M 396.685714 237.574478
+L 698.4 237.574478
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_34">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="396.685714" y="237.574478" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="density-ytick_10">
+     <g id="density-line2d_35">
+      <path d="M 396.685714 212.318228
+L 698.4 212.318228
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_36">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="396.685714" y="212.318228" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="density-ytick_11">
+     <g id="density-line2d_37">
+      <path d="M 396.685714 187.061979
+L 698.4 187.061979
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_38">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="396.685714" y="187.061979" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="density-ytick_12">
+     <g id="density-line2d_39">
+      <path d="M 396.685714 161.805729
+L 698.4 161.805729
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_40">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="396.685714" y="161.805729" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="density-ytick_13">
+     <g id="density-line2d_41">
+      <path d="M 396.685714 136.549479
+L 698.4 136.549479
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_42">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="396.685714" y="136.549479" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="density-ytick_14">
+     <g id="density-line2d_43">
+      <path d="M 396.685714 111.29323
+L 698.4 111.29323
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="density-line2d_44">
+      <g>
+       <use xlink:href="#density-mc144af2a99" x="396.685714" y="111.29323" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="density-line2d_45">
+    <path d="M 410.4 124.829948
+L 466.114286 133.60993
+L 519.685714 144.554751
+L 575.4 156.34558
+L 628.971429 167.317729
+L 684.685714 179.828513
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #805246; stroke-width: 1.3; stroke-linecap: square"/>
+    <g clip-path="url(#density-p657537080d)">
+     <use xlink:href="#density-m406f04d564" x="410.4" y="124.829948" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="466.114286" y="133.60993" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="519.685714" y="144.554751" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="575.4" y="156.34558" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="628.971429" y="167.317729" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#density-m406f04d564" x="684.685714" y="179.828513" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="density-line2d_46">
+    <path d="M 410.4 116.092422
+L 465.257143 124.613654
+L 520.114286 137.161388
+L 574.971429 151.847038
+L 629.828571 163.678455
+L 684.685714 185.861549
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #315eac; stroke-width: 1.3; stroke-linecap: square"/>
+    <g clip-path="url(#density-p657537080d)">
+     <use xlink:href="#density-m23f225329d" x="410.4" y="116.092422" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="465.257143" y="124.613654" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="520.114286" y="137.161388" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="574.971429" y="151.847038" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="629.828571" y="163.678455" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m23f225329d" x="684.685714" y="185.861549" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="density-line2d_47">
+    <path d="M 410.4 158.655315
+L 465.257143 249.646511
+L 520.114286 171.817988
+L 574.971429 192.079916
+L 629.828571 213.25026
+L 684.685714 263.958545
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #007765; stroke-width: 1.3; stroke-linecap: square"/>
+    <g clip-path="url(#density-p657537080d)">
+     <use xlink:href="#density-m167e404a71" x="410.4" y="158.655315" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="465.257143" y="249.646511" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="520.114286" y="171.817988" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="574.971429" y="192.079916" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="629.828571" y="213.25026" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#density-m167e404a71" x="684.685714" y="263.958545" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="density-line2d_48">
+    <path d="M 396.685714 161.805729
+L 698.4 161.805729
+" clip-path="url(#density-p657537080d)" style="fill: none; stroke: #202f36; stroke-linecap: square"/>
+   </g>
+   <g id="density-patch_6">
+    <path d="M 396.685714 271.656
+L 396.685714 102.312
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="density-patch_7">
+    <path d="M 396.685714 271.656
+L 698.4 271.656
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="density-text_24">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="547.542857" y="96.312" transform="rotate(-0 547.542857 96.312)">64 occupied markets</text>
+   </g>
+  </g>
+  <g id="density-text_25">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="28.224" transform="rotate(-0 39.6 28.224)">When Do Fresh Ranks Stop Saving Time?</text>
+  </g>
+  <g id="density-text_26">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="51.156" transform="rotate(-0 39.6 51.156)">Laptop   /   Uncapped native discovery   /   Positive values favor Optimized Lazy   /   30 paired samples</text>
+  </g>
+  <g id="density-legend_1">
+   <g id="density-line2d_49">
+    <path d="M 211.691406 338.220313
+L 221.691406 338.220313
+L 231.691406 338.220313
+" style="fill: none; stroke: #805246; stroke-width: 1.3; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#density-m406f04d564" x="221.691406" y="338.220313" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="density-text_27">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="239.691406" y="341.720313" transform="rotate(-0 239.691406 341.720313)">512 longs</text>
+   </g>
+   <g id="density-line2d_50">
+    <path d="M 308.749219 338.220313
+L 318.749219 338.220313
+L 328.749219 338.220313
+" style="fill: none; stroke: #315eac; stroke-width: 1.3; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#density-m23f225329d" x="318.749219" y="338.220313" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="density-text_28">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="336.749219" y="341.720313" transform="rotate(-0 336.749219 341.720313)">5,000 longs</text>
+   </g>
+   <g id="density-line2d_51">
+    <path d="M 415.347656 338.220313
+L 425.347656 338.220313
+L 435.347656 338.220313
+" style="fill: none; stroke: #007765; stroke-width: 1.3; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#density-m167e404a71" x="425.347656" y="338.220313" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="density-text_29">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="443.347656" y="341.720313" transform="rotate(-0 443.347656 341.720313)">50,000 longs</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="density-p2512459e0c">
+   <rect x="64.8" y="102.312" width="301.714286" height="169.344"/>
+  </clipPath>
+  <clipPath id="density-p657537080d">
+   <rect x="396.685714" y="102.312" width="301.714286" height="169.344"/>
+  </clipPath>
+ </defs>
+</svg>

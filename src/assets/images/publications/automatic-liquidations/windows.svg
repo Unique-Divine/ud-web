@@ -1,0 +1,1012 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="309.6pt" viewBox="0 0 720 309.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Which Refresh Budgets Caught the Brief Crossing?</title><desc>512 longs   /   256 inspections per block   /   The target stays open, even after discovery</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Which Refresh Budgets Caught the Brief Crossing?</dc:title>
+    <dc:description>512 longs   /   256 inspections per block   /   The target stays open, even after discovery</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="windows-figure_1">
+  <g id="windows-patch_1">
+   <path d="M 0 309.6
+L 720 309.6
+L 720 0
+L 0 0
+z
+" style="fill: #f7f5ef"/>
+  </g>
+  <g id="windows-axes_1">
+   <g id="windows-patch_2">
+    <path d="M 108 222.912
+L 684 222.912
+L 684 80.496
+L 108 80.496
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="windows-PathCollection_1">
+    <defs>
+     <path id="windows-m579c857ba3" d="M -7.664855 7.664855
+L 7.664855 7.664855
+L 7.664855 -7.664855
+L -7.664855 -7.664855
+z
+" style="stroke: #d7ab6b"/>
+    </defs>
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="121.229682" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_2">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="141.583039" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_3">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="161.936396" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_4">
+    <defs>
+     <path id="windows-m526144b53f" d="M -7.664855 7.664855
+L 7.664855 7.664855
+L 7.664855 -7.664855
+L -7.664855 -7.664855
+z
+" style="stroke: #d8dcdb"/>
+    </defs>
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="182.289753" y="96.928615" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_5">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="202.64311" y="96.928615" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_6">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="222.996466" y="96.928615" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_7">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="243.349823" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_8">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="263.70318" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_9">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="284.056537" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_10">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="304.409894" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_11">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="324.763251" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_12">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="345.116608" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_13">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="365.469965" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_14">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="385.823322" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_15">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="406.176678" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_16">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="426.530035" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_17">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="446.883392" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_18">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="467.236749" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_19">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="487.590106" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_20">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="507.943463" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_21">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="528.29682" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_22">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="548.650177" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_23">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="569.003534" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_24">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="589.35689" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_25">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="609.710247" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_26">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="630.063604" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_27">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="650.416961" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_28">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="670.770318" y="96.928615" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_29">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="121.229682" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_30">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="141.583039" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_31">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="161.936396" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_32">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="182.289753" y="124.316308" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_33">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="202.64311" y="124.316308" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_34">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="222.996466" y="124.316308" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_35">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="243.349823" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_36">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="263.70318" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_37">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="284.056537" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_38">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="304.409894" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_39">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="324.763251" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_40">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="345.116608" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_41">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="365.469965" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_42">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="385.823322" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_43">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="406.176678" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_44">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="426.530035" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_45">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="446.883392" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_46">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="467.236749" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_47">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="487.590106" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_48">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="507.943463" y="124.316308" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_49">
+    <defs>
+     <path id="windows-m63c5565e20" d="M -7.664855 7.664855
+L 7.664855 7.664855
+L 7.664855 -7.664855
+L -7.664855 -7.664855
+z
+" style="stroke: #007765"/>
+    </defs>
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="528.29682" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_50">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="548.650177" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_51">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="569.003534" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_52">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="589.35689" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_53">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="609.710247" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_54">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="630.063604" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_55">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="650.416961" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_56">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="670.770318" y="124.316308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_57">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="121.229682" y="151.704" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_58">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="141.583039" y="151.704" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_59">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="161.936396" y="151.704" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_60">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="182.289753" y="151.704" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_61">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="202.64311" y="151.704" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_62">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="222.996466" y="151.704" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_63">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="243.349823" y="151.704" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_64">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="263.70318" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_65">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="284.056537" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_66">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="304.409894" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_67">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="324.763251" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_68">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="345.116608" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_69">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="365.469965" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_70">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="385.823322" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_71">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="406.176678" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_72">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="426.530035" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_73">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="446.883392" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_74">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="467.236749" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_75">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="487.590106" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_76">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="507.943463" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_77">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="528.29682" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_78">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="548.650177" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_79">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="569.003534" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_80">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="589.35689" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_81">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="609.710247" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_82">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="630.063604" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_83">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="650.416961" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_84">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="670.770318" y="151.704" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_85">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="121.229682" y="179.091692" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_86">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="141.583039" y="179.091692" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_87">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="161.936396" y="179.091692" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_88">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="182.289753" y="179.091692" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_89">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="202.64311" y="179.091692" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_90">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="222.996466" y="179.091692" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_91">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="243.349823" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_92">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="263.70318" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_93">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="284.056537" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_94">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="304.409894" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_95">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="324.763251" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_96">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="345.116608" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_97">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="365.469965" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_98">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="385.823322" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_99">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="406.176678" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_100">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="426.530035" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_101">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="446.883392" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_102">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="467.236749" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_103">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="487.590106" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_104">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="507.943463" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_105">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="528.29682" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_106">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="548.650177" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_107">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="569.003534" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_108">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="589.35689" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_109">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="609.710247" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_110">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="630.063604" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_111">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="650.416961" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_112">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="670.770318" y="179.091692" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_113">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="121.229682" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_114">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="141.583039" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_115">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="161.936396" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_116">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="182.289753" y="206.479385" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_117">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="202.64311" y="206.479385" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_118">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m526144b53f" x="222.996466" y="206.479385" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_119">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="243.349823" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_120">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="263.70318" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_121">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="284.056537" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_122">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="304.409894" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_123">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="324.763251" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_124">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="345.116608" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_125">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="365.469965" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_126">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="385.823322" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_127">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="406.176678" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_128">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="426.530035" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_129">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="446.883392" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_130">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="467.236749" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_131">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="487.590106" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_132">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="507.943463" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_133">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="528.29682" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_134">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="548.650177" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_135">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="569.003534" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_136">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="589.35689" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_137">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="609.710247" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_138">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="630.063604" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_139">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m579c857ba3" x="650.416961" y="206.479385" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_140">
+    <g clip-path="url(#windows-p29931f65bf)">
+     <use xlink:href="#windows-m63c5565e20" x="670.770318" y="206.479385" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-PathCollection_141"/>
+   <g id="windows-PathCollection_142"/>
+   <g id="windows-PathCollection_143"/>
+   <g id="windows-matplotlib.axis_1">
+    <g id="windows-xtick_1">
+     <g id="windows-line2d_1">
+      <defs>
+       <path id="windows-mbca9886621" d="M 0 0
+L 0 3.5
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="121.229682" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="121.229682" y="237.510437" transform="rotate(-0 121.229682 237.510437)">0</text>
+     </g>
+    </g>
+    <g id="windows-xtick_2">
+     <g id="windows-line2d_2">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="182.289753" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="182.289753" y="237.510437" transform="rotate(-0 182.289753 237.510437)">3</text>
+     </g>
+    </g>
+    <g id="windows-xtick_3">
+     <g id="windows-line2d_3">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="243.349823" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="243.349823" y="237.510437" transform="rotate(-0 243.349823 237.510437)">6</text>
+     </g>
+    </g>
+    <g id="windows-xtick_4">
+     <g id="windows-line2d_4">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="304.409894" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="304.409894" y="237.510437" transform="rotate(-0 304.409894 237.510437)">9</text>
+     </g>
+    </g>
+    <g id="windows-xtick_5">
+     <g id="windows-line2d_5">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="365.469965" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="365.469965" y="237.510437" transform="rotate(-0 365.469965 237.510437)">12</text>
+     </g>
+    </g>
+    <g id="windows-xtick_6">
+     <g id="windows-line2d_6">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="426.530035" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="426.530035" y="237.510437" transform="rotate(-0 426.530035 237.510437)">15</text>
+     </g>
+    </g>
+    <g id="windows-xtick_7">
+     <g id="windows-line2d_7">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="487.590106" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="487.590106" y="237.510437" transform="rotate(-0 487.590106 237.510437)">18</text>
+     </g>
+    </g>
+    <g id="windows-xtick_8">
+     <g id="windows-line2d_8">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="548.650177" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="548.650177" y="237.510437" transform="rotate(-0 548.650177 237.510437)">21</text>
+     </g>
+    </g>
+    <g id="windows-xtick_9">
+     <g id="windows-line2d_9">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="609.710247" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="609.710247" y="237.510437" transform="rotate(-0 609.710247 237.510437)">24</text>
+     </g>
+    </g>
+    <g id="windows-xtick_10">
+     <g id="windows-line2d_10">
+      <g>
+       <use xlink:href="#windows-mbca9886621" x="670.770318" y="222.912" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="670.770318" y="237.510437" transform="rotate(-0 670.770318 237.510437)">27</text>
+     </g>
+    </g>
+    <g id="windows-text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="396" y="251.188562" transform="rotate(-0 396 251.188562)">Blocks since height 10,100</text>
+    </g>
+   </g>
+   <g id="windows-matplotlib.axis_2">
+    <g id="windows-ytick_1">
+     <g id="windows-line2d_11">
+      <defs>
+       <path id="windows-m5b72a12511" d="M 0 0
+L -3.5 0
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#windows-m5b72a12511" x="108" y="96.928615" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="101" y="100.727834" transform="rotate(-0 101 100.727834)">0%</text>
+     </g>
+    </g>
+    <g id="windows-ytick_2">
+     <g id="windows-line2d_12">
+      <g>
+       <use xlink:href="#windows-m5b72a12511" x="108" y="124.316308" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="101" y="128.115526" transform="rotate(-0 101 128.115526)">10%</text>
+     </g>
+    </g>
+    <g id="windows-ytick_3">
+     <g id="windows-line2d_13">
+      <g>
+       <use xlink:href="#windows-m5b72a12511" x="108" y="151.704" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="101" y="155.503219" transform="rotate(-0 101 155.503219)">25%</text>
+     </g>
+    </g>
+    <g id="windows-ytick_4">
+     <g id="windows-line2d_14">
+      <g>
+       <use xlink:href="#windows-m5b72a12511" x="108" y="179.091692" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="101" y="182.890911" transform="rotate(-0 101 182.890911)">50%</text>
+     </g>
+    </g>
+    <g id="windows-ytick_5">
+     <g id="windows-line2d_15">
+      <g>
+       <use xlink:href="#windows-m5b72a12511" x="108" y="206.479385" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="windows-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="101" y="210.278603" transform="rotate(-0 101 210.278603)">100%</text>
+     </g>
+    </g>
+    <g id="windows-text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="66.33125" y="151.704" transform="rotate(-90 66.33125 151.704)">Reserved share</text>
+    </g>
+   </g>
+   <g id="windows-patch_3">
+    <path d="M 108 222.912
+L 108 80.496
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="windows-patch_4">
+    <path d="M 108 222.912
+L 684 222.912
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="windows-text_18">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="24.768" transform="rotate(-0 39.6 24.768)">Which Refresh Budgets Caught the Brief Crossing?</text>
+  </g>
+  <g id="windows-text_19">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="44.892" transform="rotate(-0 39.6 44.892)">512 longs   /   256 inspections per block   /   The target stays open, even after discovery</text>
+  </g>
+  <g id="windows-legend_1">
+   <g id="windows-PathCollection_144">
+    <defs>
+     <path id="windows-m3dc42e08e1" d="M -5 5
+L 5 5
+L 5 -5
+L -5 -5
+z
+" style="stroke: #007765"/>
+    </defs>
+    <g>
+     <use xlink:href="#windows-m3dc42e08e1" x="184.135938" y="295.895312" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="windows-text_20">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="202.135938" y="298.520312" transform="rotate(-0 202.135938 298.520312)">Found while eligible</text>
+   </g>
+   <g id="windows-PathCollection_145">
+    <defs>
+     <path id="windows-m60e9dc7eeb" d="M -5 5
+L 5 5
+L 5 -5
+L -5 -5
+z
+" style="stroke: #d7ab6b"/>
+    </defs>
+    <g>
+     <use xlink:href="#windows-m60e9dc7eeb" x="331.364063" y="295.895312" style="fill: #d7ab6b; stroke: #d7ab6b"/>
+    </g>
+   </g>
+   <g id="windows-text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="349.364063" y="298.520312" transform="rotate(-0 349.364063 298.520312)">Eligible but unseen</text>
+   </g>
+   <g id="windows-PathCollection_146">
+    <defs>
+     <path id="windows-mb715023906" d="M -5 5
+L 5 5
+L 5 -5
+L -5 -5
+z
+" style="stroke: #d8dcdb"/>
+    </defs>
+    <g>
+     <use xlink:href="#windows-mb715023906" x="475.135938" y="295.895312" style="fill: #d8dcdb; stroke: #d8dcdb"/>
+    </g>
+   </g>
+   <g id="windows-text_22">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="493.135938" y="298.520312" transform="rotate(-0 493.135938 298.520312)">Recovered</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="windows-p29931f65bf">
+   <rect x="108" y="80.496" width="576" height="142.416"/>
+  </clipPath>
+ </defs>
+</svg>

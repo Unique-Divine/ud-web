@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 525" role="img" aria-labelledby="title desc">
+<title id="title">How Often Should Perp Refresh Live Trades?</title><desc id="desc">At the default 64 visits the median is 17.08 ms, p99 is 25.42 ms and a full pass takes 48 blocks. At zero visits the price search still runs.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="525" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">How Often Should Perp Refresh Live Trades?</text>
+<text x="32" y="30" class="kicker" text-anchor="start">SAI    /    CRANELIFT    /    64 MARKETS</text>
+<text x="32" y="99" class="note" text-anchor="start">3,072 healthy trades   ·   300 committed blocks per row   ·   EndBlock through commit</text>
+<text x="42" y="154" class="bold" text-anchor="start">Visits / block</text>
+<text x="234" y="154" class="bold" text-anchor="start">Block time (ms)</text>
+<text x="574" y="154" class="bold" text-anchor="end">Median</text>
+<text x="684" y="154" class="bold" text-anchor="end">p99</text>
+<text x="860" y="154" class="bold" text-anchor="end">Full pass</text>
+<text x="234" y="181" class="note" text-anchor="middle">0</text>
+<rect x="234" y="192" width="1.00" height="260" rx="0" fill="var(--line)"/>
+<text x="294" y="181" class="note" text-anchor="middle">20</text>
+<rect x="294" y="192" width="1.00" height="260" rx="0" fill="var(--line)"/>
+<text x="354" y="181" class="note" text-anchor="middle">40</text>
+<rect x="354" y="192" width="1.00" height="260" rx="0" fill="var(--line)"/>
+<text x="414" y="181" class="note" text-anchor="middle">60</text>
+<rect x="414" y="192" width="1.00" height="260" rx="0" fill="var(--line)"/>
+<text x="474" y="181" class="note" text-anchor="middle">80</text>
+<rect x="474" y="192" width="1.00" height="260" rx="0" fill="var(--line)"/>
+<text x="42" y="224" class="bold" text-anchor="start">0</text>
+<text x="860" y="224" class="bold" text-anchor="end">Never</text>
+<rect x="234" y="211" width="44.20" height="14" rx="3" fill="var(--light)"/>
+<text x="684" y="224" class="bold" text-anchor="end">14.73</text>
+<rect x="234" y="211" width="32.59" height="14" rx="3" fill="var(--strong)"/>
+<text x="574" y="224" class="bold" text-anchor="end">10.86</text>
+<g opacity=".14">
+<rect x="24" y="245" width="852.00" height="50" rx="7" fill="var(--mid)"/>
+</g>
+<rect x="24" y="246" width="4.00" height="48" rx="2" fill="var(--blue)"/>
+<text x="97" y="275" class="kicker" text-anchor="start">DEFAULT</text>
+<text x="42" y="276" class="focus" text-anchor="start">64</text>
+<text x="860" y="276" class="focus" text-anchor="end">48 blocks</text>
+<rect x="234" y="263" width="76.26" height="14" rx="3" fill="var(--light)"/>
+<text x="684" y="276" class="focus" text-anchor="end">25.42</text>
+<rect x="234" y="263" width="51.23" height="14" rx="3" fill="var(--strong)"/>
+<text x="574" y="276" class="focus" text-anchor="end">17.08</text>
+<text x="42" y="328" class="bold" text-anchor="start">128</text>
+<text x="860" y="328" class="bold" text-anchor="end">24 blocks</text>
+<rect x="234" y="315" width="106.46" height="14" rx="3" fill="var(--light)"/>
+<text x="684" y="328" class="bold" text-anchor="end">35.49</text>
+<rect x="234" y="315" width="63.53" height="14" rx="3" fill="var(--strong)"/>
+<text x="574" y="328" class="bold" text-anchor="end">21.18</text>
+<text x="42" y="380" class="bold" text-anchor="start">256</text>
+<text x="860" y="380" class="bold" text-anchor="end">12 blocks</text>
+<rect x="234" y="367" width="151.34" height="14" rx="3" fill="var(--light)"/>
+<text x="684" y="380" class="bold" text-anchor="end">50.45</text>
+<rect x="234" y="367" width="85.86" height="14" rx="3" fill="var(--strong)"/>
+<text x="574" y="380" class="bold" text-anchor="end">28.62</text>
+<text x="42" y="432" class="bold" text-anchor="start">512</text>
+<text x="860" y="432" class="bold" text-anchor="end">6 blocks</text>
+<rect x="234" y="419" width="241.16" height="14" rx="3" fill="var(--light)"/>
+<text x="684" y="432" class="bold" text-anchor="end">80.39</text>
+<rect x="234" y="419" width="156.33" height="14" rx="3" fill="var(--strong)"/>
+<text x="574" y="432" class="bold" text-anchor="end">52.11</text>
+<rect x="32" y="464" width="836.00" height="1" rx="0" fill="var(--line)"/>
+<rect x="40" y="487" width="15.00" height="12" rx="2" fill="var(--strong)"/>
+<text x="63" y="499" class="note" text-anchor="start">Median</text>
+<rect x="143" y="487" width="15.00" height="12" rx="2" fill="var(--light)"/>
+<text x="166" y="499" class="note" text-anchor="start">Up to p99</text>
+<text x="860" y="499" class="note" text-anchor="end">Full pass assumes the same visit count each block.</text>
+</svg>
