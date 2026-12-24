@@ -64,9 +64,20 @@ for (const button of book.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
   button.onclick = async () => {
     const status = button.parentElement!.querySelector("output")!
     try {
-      const response = await fetch(button.dataset.copy!)
-      if (!response.ok) throw Error()
-      await navigator.clipboard.writeText(await response.text())
+      const text = fetch(button.dataset.copy!).then((response) => {
+        if (!response.ok) throw Error()
+        return response.text()
+      })
+      // Safari needs the clipboard call during user activation.
+      if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/plain": text.then(
+              (value) => new Blob([value], { type: "text/plain" }),
+            ),
+          }),
+        ])
+      } else await navigator.clipboard.writeText(await text)
       status.textContent = "Copied"
     } catch {
       status.textContent = "Copy failed. Use Download Markdown."

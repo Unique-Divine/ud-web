@@ -74,3 +74,15 @@ test("chapter math leaves currency and code alone", async () => {
   expect(code.match(/<math /g)).toHaveLength(2)
   expect(code).toContain("$y$")
 })
+
+test("currency in code and labels cannot consume later equation delimiters", async () => {
+  const processor = await createMarkdownProcessor(markdownPlugins)
+  const { code } = await processor.render(
+    "```\n$$\n```\n\n$USD or $EUR and $10, plus $x_i$.\n\n![Cost $5](https://example.org/x.png)\n\n$$\nx^2\n$$",
+    { fileURL: new URL("file:///src/content/chapter/book/01-a.md") },
+  )
+  expect(code).toContain("$USD or $EUR and $10")
+  expect(code).toContain("Cost $5")
+  expect(code.match(/<math /g)).toHaveLength(2)
+  expect(code).not.toContain("\uE000")
+})

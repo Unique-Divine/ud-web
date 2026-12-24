@@ -10,26 +10,43 @@ import { unified } from "unified"
 const equations = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
 export function chapterMath() {
   return (tree, file) => {
+    const path = file.path?.replaceAll("\\", "/") ?? ""
     if (
-      !file.path?.includes("/content/chapter/") &&
-      file.data.astro.frontmatter.format !== "chaptered"
+      path.endsWith(".mdx") ||
+      (!path.includes("/content/chapter/") &&
+        file.data.astro.frontmatter.format !== "chaptered")
     )
       return
-    // Mask unmatched currency signs without shifting source offsets.
     const source = String(file)
     if (!source.includes("$")) return
+    // Preserve source offsets, including in fenced code and image descriptions.
     const mark = "\uE000"
     if (source.includes(mark)) throw Error("Reserved math marker")
-    const masked = source.replace(
-      /\$\$[\s\S]*?\$\$|\$(?!\s)[^$\n]*?[^\s$]\$(?!\d)|\$/g,
+    let masked = source
+    function protect(node) {
+      if (
+        ["code", "inlineCode", "html", "image", "definition"].includes(
+          node.type,
+        )
+      ) {
+        const start = node.position.start.offset,
+          end = node.position.end.offset
+        masked =
+          masked.slice(0, start) +
+          masked.slice(start, end).replaceAll("$", mark) +
+          masked.slice(end)
+      } else node.children?.forEach(protect)
+    }
+    protect(tree)
+    masked = masked.replace(
+      /\\\$|\$\$|\$(?!\s)[^$\n\uE000]*?[^\s$\uE000]\$(?!\d)|\$/g,
       (s) => (s === "$" ? mark : s),
     )
     const parsed = equations.parse(masked)
     function restore(node) {
-      if (typeof node.value === "string")
-        node.value = node.value.replaceAll(mark, "$")
-      if (typeof node.url === "string")
-        node.url = node.url.replaceAll(mark, "$")
+      for (const [key, value] of Object.entries(node)) {
+        if (typeof value === "string") node[key] = value.replaceAll(mark, "$")
+      }
       node.children?.forEach(restore)
     }
     restore(parsed)
