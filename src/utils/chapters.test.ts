@@ -2,7 +2,11 @@ import { expect, test } from "bun:test"
 
 import type { Post } from "../types"
 import { chapterKey, connectChapters } from "./chapters"
-import { deepenHeadings } from "./markdown-copy"
+import {
+  deepenHeadings,
+  reduceMarkdown,
+  withoutChapterTitle,
+} from "./markdown-copy"
 
 const parent = (): Post => ({
   id: "book",
@@ -52,4 +56,17 @@ test("children keep visibility without inheriting the parent's URL", () => {
   expect(deepenHeadings("Intro\n=====\n\n> ## Quote")).toBe(
     "## Intro\n\n> ### Quote",
   )
+})
+
+test("chapter copies strip setext titles and leave math alone", async () => {
+  const body = "$$\n[f](/x)\n$$"
+  expect(withoutChapterTitle("Title\n=====\n\n" + body)).toBe(body)
+  expect(
+    await reduceMarkdown(body, {
+      chaptered: true,
+      mdx: false,
+      page: "https://example.org/a",
+      site: "https://example.org",
+    }),
+  ).toBe(body + "\n")
 })

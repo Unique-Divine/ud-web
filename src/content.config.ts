@@ -90,7 +90,13 @@ const postCollection = defineCollection({
 export const collections = {
   post: postCollection,
   chapter: defineCollection({
-    loader: markdownIn("chapter"),
+    loader: glob({
+      base: "./src/content/chapter",
+      pattern: "**/[^_]*.{md,mdx}",
+      // A slug override changes the URL, never the collection or order.
+      generateId: ({ entry }) =>
+        entry.replaceAll("\\", "/").replace(/\.mdx?$/, ""),
+    }),
     schema: z.object({
       title: z.string().min(1).optional(),
       description: z.string().min(1).optional(),

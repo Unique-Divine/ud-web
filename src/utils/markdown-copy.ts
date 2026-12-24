@@ -17,6 +17,8 @@ import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
 import { unified } from "unified"
 
+import { parseChapter } from "./frontmatter.mjs"
+
 /** Markdown copy path for a page: `/blog/x` becomes `/blog/x.md`. */
 export function markdownCopyHref(page: string): string {
   const path = page.replace(/\/+$/, "")
@@ -118,6 +120,7 @@ export function markdownTable(
 export interface ReduceOptions {
   /** Parse as MDX. Plain Markdown keeps raw HTML; MDX turns it into JSX. */
   mdx: boolean
+  chaptered?: boolean
   /** Absolute canonical URL of the HTML page. */
   page: string
   /** Site origin, such as `https://uniquedivine.com`. */
@@ -330,7 +333,10 @@ export async function reduceMarkdown(
   options: ReduceOptions,
 ): Promise<string> {
   const { page, site } = options
-  const tree = parseMarkdown(source, options.mdx)
+  const tree =
+    options.chaptered && !options.mdx
+      ? parseChapter(source)
+      : parseMarkdown(source, options.mdx)
   const modules = new Map<string, string>()
   const edits: Edit[] = []
 
@@ -719,6 +725,13 @@ export function mdxLeftovers(markdown: string): string[] {
   )
 }
 
+export function withoutChapterTitle(body: string) {
+  const first = parseChapter(body).children[0]
+  return first?.type === "heading" && first.depth === 1
+    ? body.slice(first.position!.end.offset!).trimStart()
+    : body
+}
+
 export function deepenHeadings(body: string) {
   function deepen(node: Nodes) {
     if (node.type === "heading" && node.depth < 6) {
@@ -733,6 +746,6 @@ export function deepenHeadings(body: string) {
       body = body.slice(0, start) + replacement + body.slice(end)
     } else if ("children" in node) node.children.reverse().forEach(deepen)
   }
-  deepen(unified().use(remarkParse).parse(body))
+  deepen(parseChapter(body))
   return body
 }

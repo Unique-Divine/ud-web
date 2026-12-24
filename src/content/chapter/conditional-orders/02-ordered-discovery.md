@@ -32,7 +32,9 @@ The first condition in a market makes the market discoverable. Removing the last
 
 ![Six trades share two stamped quotes from one market request.](/publications/conditional-orders/quotes.png)
 
-Perp sends the market pairs in ascending market order to `get_exchange_rates_stamped`. A missing rate can occupy a null slot. A response of the wrong length cannot safely associate the remaining elements with markets, so selection yields no candidates. An empty index needs no market request.
+Perp combines the markets needed for ordinary orders and liquidations. It sends each base and quote token index once to `get_prices_stamped`, then matches the results by token index. If markets 2 and 7 share a quote token, three token prices can supply both market rates.
+
+A missing price rules out the markets that need that token. Other markets can still trade. If the entire oracle request fails, the sweep has no market rates to work with. Even when there are no ordinary orders, the liquidation search may need quotes.
 
 ## How Does the Selector Spend Its Budget?
 

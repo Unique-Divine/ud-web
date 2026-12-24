@@ -17,41 +17,43 @@ export function chapterMath() {
         file.data.astro.frontmatter.format !== "chaptered")
     )
       return
-    const source = String(file)
-    if (!source.includes("$")) return
-    // Preserve source offsets, including in fenced code and image descriptions.
-    const mark = "\uE000"
-    if (source.includes(mark)) throw Error("Reserved math marker")
-    let masked = source
-    function protect(node) {
-      if (
-        ["code", "inlineCode", "html", "image", "definition"].includes(
-          node.type,
-        )
-      ) {
-        const start = node.position.start.offset,
-          end = node.position.end.offset
-        masked =
-          masked.slice(0, start) +
-          masked.slice(start, end).replaceAll("$", mark) +
-          masked.slice(end)
-      } else node.children?.forEach(protect)
-    }
-    protect(tree)
-    masked = masked.replace(
-      /\\\$|\$\$|\$(?!\s)[^$\n\uE000]*?[^\s$\uE000]\$(?!\d)|\$/g,
-      (s) => (s === "$" ? mark : s),
-    )
-    const parsed = equations.parse(masked)
-    function restore(node) {
-      for (const [key, value] of Object.entries(node)) {
-        if (typeof value === "string") node[key] = value.replaceAll(mark, "$")
-      }
-      node.children?.forEach(restore)
-    }
-    restore(parsed)
-    tree.children = parsed.children
+    tree.children = parseChapter(String(file), tree).children
   }
+}
+
+const prose = unified().use(remarkParse).use(remarkGfm)
+export function parseChapter(source, tree = prose.parse(source)) {
+  if (!source.includes("$")) return tree
+  // Preserve source offsets, including in fenced code and image descriptions.
+  const mark = "\uE000"
+  if (source.includes(mark)) throw Error("Reserved math marker")
+  let masked = source
+  function protect(node) {
+    if (
+      ["code", "inlineCode", "html", "image", "definition"].includes(node.type)
+    ) {
+      const start = node.position.start.offset,
+        end = node.position.end.offset
+      masked =
+        masked.slice(0, start) +
+        masked.slice(start, end).replaceAll("$", mark) +
+        masked.slice(end)
+    } else node.children?.forEach(protect)
+  }
+  protect(tree)
+  masked = masked.replace(
+    /\\\$|\$\$|\$(?!\s)[^$\n\uE000]*?[^\s$\uE000]\$(?![\p{L}\p{N}])|\$/gu,
+    (s) => (s === "$" ? mark : s),
+  )
+  const parsed = equations.parse(masked)
+  function restore(node) {
+    for (const [key, value] of Object.entries(node)) {
+      if (typeof value === "string") node[key] = value.replaceAll(mark, "$")
+    }
+    node.children?.forEach(restore)
+  }
+  restore(parsed)
+  return parsed
 }
 
 export function readingTimeRemarkPlugin() {

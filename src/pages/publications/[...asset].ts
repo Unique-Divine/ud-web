@@ -13,7 +13,7 @@ export async function getStaticPaths() {
     for (const unit of [p, ...p.chapters]) {
       if (typeof unit.image === "string") urls.add(unit.image)
       for (const { url } of references(unit.content!))
-        if (url.startsWith("/publications/")) urls.add(url)
+        if (url.startsWith("/publications/")) urls.add(url.split("#")[0])
     }
   }
   return [...urls].map((url) => ({

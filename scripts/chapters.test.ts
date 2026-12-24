@@ -54,3 +54,33 @@ test("validate before writing, reject escapes, import once", async () => {
     rmSync(tmp, { recursive: true })
   }
 })
+
+test("rewrite nested destinations without changing titles, site links or equations", async () => {
+  const tmp = mkdtempSync(tmpdir() + "/chapter-")
+  try {
+    const folder = tmp + "/example"
+    mkdirSync(folder + "/images", { recursive: true })
+    writeFileSync(folder + "/images/test.svg", "<svg/>")
+    writeFileSync(
+      folder + "/README.md",
+      "---\nauthor: A\ncategory: Coding\ntags: [example]\nexcerpt: A book\nimage: ./images/test.svg\n---\n# Book\n\n## Price $x _i + y_{j}$\n\n[Blog](/blog/)",
+    )
+    const equation = "$$\n[f](x) = 2x\n$$"
+    writeFileSync(
+      folder + "/01-start.md",
+      '# Start\n\n[![View](./images/test.svg#figure "./images/test.svg#figure")](README.md "README.md")\n\n[Price](README.md#price-x-_i--y_j)\n\n' +
+        equation,
+    )
+    expect((await importBook(folder, false, tmp)).assets).toBe(1)
+    const result = readFileSync(
+      tmp + "/src/content/chapter/example/01-start.md",
+      "utf8",
+    )
+    expect(result).toContain(
+      '[![View](/publications/example/test.svg#figure "./images/test.svg#figure")](/blog/00-01-01-example "README.md")',
+    )
+    expect(result).toContain(equation)
+  } finally {
+    rmSync(tmp, { recursive: true })
+  }
+})

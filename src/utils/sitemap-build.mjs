@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import sitemap from "@astrojs/sitemap"
@@ -94,6 +94,37 @@ function htmlFiles(dir) {
   })
 }
 
+// The importer knows the chapter inventory. Astro also generates archives,
+// standalone pages and Markdown downloads that only exist in the built site.
+export function validateChapterLinks(html, url, config) {
+  if (!html.includes('class="book"')) return
+  const body = querySelector(parse(html), ".text-body")
+  if (!body) return
+  for (const link of querySelectorAll(body, "a[href]")) {
+    const href = link.attributes.href
+    if (!href.startsWith("/") || href.startsWith("//")) continue
+    const target = new URL(href, url)
+    const file = new URL(target.pathname.slice(1), config.outDir)
+    const page = htmlPath(target, config)
+    if (
+      target.pathname.endsWith(".md") ||
+      target.pathname.startsWith("/publications/")
+    ) {
+      if (existsSync(file)) continue
+    } else if (existsSync(page)) {
+      if (
+        !target.hash ||
+        querySelectorAll(parse(readFileSync(page, "utf8")), "[id]").some(
+          (node) =>
+            node.attributes.id === decodeURIComponent(target.hash.slice(1)),
+        )
+      )
+        continue
+    }
+    throw Error(`Broken chapter link on ${url} to ${href}`)
+  }
+}
+
 /** Also runs after compression and robots generation, including direct Astro builds. */
 export function validateBuiltSitemap(config) {
   const site = new URL(config.base, config.site)
@@ -108,7 +139,12 @@ export function validateBuiltSitemap(config) {
     return new URL(route, site).href
   }
   const expected = htmlFiles(root)
-    .map((path) => ({ url: toUrl(path), html: readFileSync(path, "utf8") }))
+    .map((path) => {
+      const url = toUrl(path)
+      const html = readFileSync(path, "utf8")
+      validateChapterLinks(html, url, config)
+      return { url, html }
+    })
     .filter(({ url, html }) =>
       isDiscoverablePage(url, { site, ...readPageMetadata(html) }),
     )

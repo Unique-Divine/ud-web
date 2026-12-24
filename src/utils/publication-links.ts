@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs"
 import { resolve } from "node:path"
 import type { Nodes } from "mdast"
-import remarkParse from "remark-parse"
-import { unified } from "unified"
+
+import { parseChapter } from "./frontmatter.mjs"
 
 export function references(body: string) {
   const links: Extract<Nodes, { type: "image" | "definition" | "link" }>[] = []
@@ -15,7 +15,7 @@ export function references(body: string) {
       links.push(node)
     if ("children" in node) node.children.forEach(visit)
   }
-  visit(unified().use(remarkParse).parse(body))
+  visit(parseChapter(body))
   return links
 }
 export interface DocumentInfo {
@@ -47,12 +47,21 @@ export function validateLinks(
     if (p.image) check(p.image)
     for (const { type, url } of references(p.body)) {
       if (/^(https?:|mailto:)/.test(url)) continue
-      if (type === "image" || /\.(png|svg|webp|jpe?g)$/i.test(url)) {
-        check(url)
+      const [path, anchor] = url.split("#")
+      if (type === "image" || path.startsWith("/publications/")) {
+        check(path)
         continue
       }
-      const [path, anchor] = url.split("#")
       const target = routes.get(path || p.path)
+      // Other site routes, including Markdown downloads, exist only after Astro builds.
+      if (
+        !target &&
+        /^\/(?!\/)/.test(path) &&
+        !pages.some(
+          (page) => path.startsWith(page.path + "/") && !path.endsWith(".md"),
+        )
+      )
+        continue
       if (
         !target ||
         (!p.draft && target.draft) ||

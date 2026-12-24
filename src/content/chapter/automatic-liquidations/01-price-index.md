@@ -976,13 +976,7 @@ test targets. A conservative range can still exceed the inspection budget.
 
 ### First Boundary Experiment
 
-Run the small integer model from the Boku root.
-
-~~~sh
-python3 epics/26-06-29-sai-auto-liq/check_drift.py
-~~~
-
-The grid covers four entry prices, four collateral amounts, four integer
+I tested the bound with an integer model. The grid covers four entry prices, four collateral amounts, four integer
 leverages, five starting rates, four increments and both sides. The oracle
 is placed exactly at each new threshold. Each case checks whether the
 cached rank would still be included. One starting rate sits a single

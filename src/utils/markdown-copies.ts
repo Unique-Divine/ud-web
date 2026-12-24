@@ -19,6 +19,7 @@ import {
   reduceMarkdown,
   renderMarkdownCopy,
   skillCopyBody,
+  withoutChapterTitle,
   type MarkdownCopy,
   type PageCopy,
 } from "./markdown-copy"
@@ -33,6 +34,7 @@ import { skillsCatalogMarkdown } from "./skills-markdown"
 
 /** One page that gets a Markdown copy. */
 export interface MarkdownSource {
+  chaptered?: boolean
   units?: MarkdownSource[]
   navigation?: string
   kind: "post" | "project" | "skill" | "mcp" | "page"
@@ -92,9 +94,8 @@ export async function getMarkdownSources(): Promise<MarkdownSource[]> {
               : post.publishDate,
             updateDate: post.updateDate,
             body:
-              post === parent
-                ? entry.body
-                : entry.body.replace(/^\s*# [^\n]+\n/, ""),
+              post === parent ? entry.body : withoutChapterTitle(entry.body),
+            chaptered: !!parent.chapters,
             filePath: entry.filePath,
           }
         },
@@ -299,6 +300,7 @@ export async function buildMarkdownCopy(
     body:
       (source.navigation ? source.navigation + "\n\n" : "") +
       (await reduceMarkdown(source.body, {
+        chaptered: source.chaptered,
         mdx: source.filePath.endsWith(".mdx"),
         page,
         site,
