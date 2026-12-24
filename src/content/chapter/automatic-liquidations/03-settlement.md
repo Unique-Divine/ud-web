@@ -119,7 +119,7 @@ exercise the enclosing rollback when a downstream message fails.
 
 ## Where Does the Time Go When 128 Liquidations Settle?
 
-For a current compiler comparison, see [the matched 512-position replay](/blog/00-01-01-automatic-liquidations/discovery#what-changed-under-cranelift).
+For a current compiler comparison, see [the matched 512-position replay](/blog/26-12-24-automatic-liquidations/discovery#what-changed-under-cranelift).
 Exhaustive Batch found and closed 128 positions in 163.22 ms on Singlepass
 and 69.50 ms on Cranelift. Use the profile below to understand the work
 inside settlement. Its individual stages have yet to be timed on Cranelift.
@@ -180,7 +180,7 @@ combined interval was 19.59 ms.
 
 The next measurements use a running Cranelift validator with 3,072
 positions across 64 markets. They compare earlier refresh policies.
-For the current combined sweep see [the release measurements](/blog/00-01-01-automatic-liquidations#what-did-the-validator-execute).
+For the current combined sweep see [the release measurements](/blog/26-12-24-automatic-liquidations#what-did-the-validator-execute).
 The stage data and
 profile use different timers.
 
@@ -301,7 +301,7 @@ The early Wasm tests varied the number of eligible trades and the work allowed p
 
 ## What Does Each Control Measure?
 
-The [four benchmark variants](/blog/00-01-01-automatic-liquidations/discovery#what-do-scalar-batch-lazy-and-optimized-lazy-mean)
+The [four benchmark variants](/blog/26-12-24-automatic-liquidations/discovery#what-do-scalar-batch-lazy-and-optimized-lazy-mean)
 differ in how they search for candidates. Scalar and Batch scan live
 trades in order. Lazy and Optimized Lazy use the liquidation price index.
 Batch and Optimized Lazy share calculations across positions in the same market.
@@ -483,5 +483,5 @@ IDs 304 and 320 for 2,688,535 SDK gas. Optimized Lazy closed all 128 for
 15,738,622 gas. The first qualifying ID need not lie among the first
 256 because setup can advance the scan. The 128-eligible results cost
 more partly because Optimized Lazy performed 126 additional settlements.
-The [committed study](/blog/00-01-01-automatic-liquidations/coverage) tests consecutive blocks
+The [committed study](/blog/26-12-24-automatic-liquidations/coverage) tests consecutive blocks
 on an independent fixture.

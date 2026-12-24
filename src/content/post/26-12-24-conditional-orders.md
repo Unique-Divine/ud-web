@@ -15,9 +15,8 @@ title: Executing Conditional Orders on Sai
 kind: article
 format: chaptered
 chapterCollection: conditional-orders
-draft: true
 stickyToc: true
-publishDate: 2000-01-01T00:00:00.000Z
+publishDate: 2026-12-24T00:00:00.000Z
 ---
 
 Suppose I place a limit order to go long at $95. In the next block the Oracle publishes $94. By the following block the price is back at $96. How much time does Sai have to act?
@@ -36,7 +35,7 @@ A quote can qualify on price and still be too old. A trade can qualify on both c
 
 Consider the last of 128 closes. The other 127 can settle, but the Vault has paused payouts. An early version learned this by trying the last transfer. It lost the work of the first 127 and repeated each close in isolation. We could recover the same 127 fills more cheaply by projecting the transfer before accepting the trade.
 
-In [one controlled replay](/blog/00-01-01-conditional-orders/performance#what-did-removing-retries-save), the daily window had expired and payouts were paused. Median EndBlock time fell from **464.4 to 189.8 milliseconds** on the same one-market workload. Those are local Wasm measurements. The improvement depended on avoiding a retry path. In another trial we forced a failure after all checks passed. The new executor lost the whole sweep.
+In [one controlled replay](/blog/26-12-24-conditional-orders/performance#what-did-removing-retries-save), the daily window had expired and payouts were paused. Median EndBlock time fell from **464.4 to 189.8 milliseconds** on the same one-market workload. Those are local Wasm measurements. The improvement depended on avoiding a retry path. In another trial we forced a failure after all checks passed. The new executor lost the whole sweep.
 
 ## Which Work Belongs Together?
 
@@ -48,4 +47,4 @@ That decision also governs how automatic liquidations compete with ordinary orde
 
 The [December 19 migration](https://sai.fun/explore/tx/BB2F800CBB63802D40B17705DF50E13F3BFF8C026C8123C5E9955104C1524ECD) put conditional scheduling on Nibiru Mainnet. It took 55 calls to scan the existing trade history. The [final page](https://sai.fun/explore/tx/B1C84009457F5DB14EC87CB362089BA15B47B46A980034C2BA10BB8A21BA0171) held just 554 rows. Four days later the [liquidation upgrade](https://sai.fun/explore/tx/4E071CD7D5AFF3237A05139710F97291E54430B673E53AEA03C05F9204C44955) brought both searches into one scheduled sweep.
 
-See [Automatic Liquidations on Sai](/blog/00-01-01-automatic-liquidations) for the first 17 observed closes and the limits of that evidence.
+See [Automatic Liquidations on Sai](/blog/26-12-24-automatic-liquidations) for the first 17 observed closes and the limits of that evidence.

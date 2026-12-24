@@ -13,6 +13,7 @@ import yaml from "js-yaml"
 
 import { chapterKey, slugPattern } from "../src/utils/chapters"
 import { markdownPlugins } from "../src/utils/frontmatter.mjs"
+import { markdownDestinations } from "../src/utils/markdown-destinations"
 import { postPermalink } from "../src/utils/post-routes"
 import {
   references,
@@ -144,6 +145,7 @@ export async function importBook(
   if (!orders.size) throw Error("No chapters")
   const files = new Map<string, Buffer | string>()
   function asset(name: string) {
+    name = name.replace(/^\.\//, "")
     if (!/^images\/[\w-]+\.(png|webp|jpe?g|svg)$/i.test(name))
       throw Error("Unsupported asset " + name)
     const file = resolve(images, basename(name)),
@@ -157,24 +159,25 @@ export async function importBook(
   for (const doc of docs) {
     let { body } = doc
     if (doc.meta.image) doc.meta.image = asset(String(doc.meta.image))
-    for (const node of references(body).reverse()) {
+    const destinations = markdownDestinations(body)
+    const edits = []
+    for (const node of references(body)) {
       const { url, position } = node
-      if (/^(https:\/\/|mailto:|#)/.test(url)) continue
+      if (/^(https?:\/\/|mailto:|#|\/(?!\/))/.test(url)) continue
       const [local, hash] = url.split("#")
       const target = docs.find((d) => d.name === local.replace(/^\.\//, ""))
-      const dest = target
-        ? target.path + (hash ? "#" + hash : "")
-        : asset(local)
-      const end = position!.end.offset!,
-        start = position!.start.offset!
-      const offset = body.slice(start, end).lastIndexOf(url)
-      if (offset < 0) throw Error("Unsupported link " + url)
-      body =
-        body.slice(0, start + offset) +
-        dest +
-        body.slice(start + offset + url.length)
+      const dest = (target?.path ?? asset(local)) + (hash ? "#" + hash : "")
+      const span = destinations.get(position!.start.offset!)
+      if (!span) throw Error("Unsupported link " + url)
+      edits.push({ ...span, dest })
+    }
+    for (const { start, end, dest } of edits.sort(
+      (a, b) => b.start - a.start,
+    )) {
+      body = body.slice(0, start) + dest + body.slice(end)
     }
     const { metadata } = await processor.render(body, {
+      frontmatter: { ...doc.meta },
       fileURL: new URL("file://" + doc.file),
     })
     const anchors = metadata.headings

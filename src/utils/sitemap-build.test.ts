@@ -17,6 +17,7 @@ import { SITE } from "~/utils/config"
 import {
   readPageMetadata,
   validateBuiltSitemap,
+  validateChapterLinks,
 } from "~/utils/sitemap-build.mjs"
 
 const built = repoUrl("dist/")
@@ -175,3 +176,26 @@ buildTest("validation rejects a page that becomes noindex", () => {
   )
   expect(() => validateBuiltSitemap(config(dir))).toThrow("mismatch")
 })
+
+buildTest(
+  "chapter site links resolve against built pages and downloads",
+  () => {
+    const check = (path: string) =>
+      validateChapterLinks(
+        `<div class="book"><div class="text-body"><a href="${path}">Go</a></div></div>`,
+        SITE.site!,
+        config(),
+      )
+    for (const path of ["/blog/", "/llms.txt", "/rss.xml"])
+      expect(() => check(path)).not.toThrow()
+    expect(() =>
+      check("/blog/26-12-01-mori-graphql-across-repos.md"),
+    ).not.toThrow()
+    for (const path of [
+      "/missing-page",
+      "/blog/#missing-heading",
+      "/missing.md",
+    ])
+      expect(() => check(path)).toThrow("Broken chapter link")
+  },
+)

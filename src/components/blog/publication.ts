@@ -1,22 +1,18 @@
 import "../common/expandable-diagram"
 
 const book = document.querySelector<HTMLElement>(".book")!
-const list = book.querySelector<HTMLDetailsElement>(".chapter-list")!
-const wide = matchMedia("(min-width:1024px)")
-function resize() {
-  list.open = wide.matches
-}
-resize()
-wide.addEventListener("change", resize)
-const help = book.querySelector<HTMLDialogElement>("#keys")!
+const list = book.querySelector<HTMLDetailsElement>("details.chapter-list")!
+matchMedia("(min-width:1024px)").addEventListener("change", () => {
+  list.open = false
+})
+const help = book.querySelector<HTMLDialogElement>("[data-shortcuts]")!
 book
   .querySelector("[data-help]")!
   .addEventListener("click", () => help.showModal())
 document.addEventListener("click", (e) => {
   for (const menu of book.querySelectorAll<HTMLDetailsElement>(
-    "details[open]",
+    ".chapter-list[open], .actions > details[open]",
   )) {
-    if (menu === list && wide.matches) continue
     if (!menu.contains(e.target as Node)) menu.open = false
   }
 })
@@ -41,12 +37,10 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key === "Escape") {
     for (const menu of book.querySelectorAll<HTMLDetailsElement>(
-      "details[open]",
+      ".chapter-list[open], .actions > details[open]",
     )) {
-      if (menu !== list || !wide.matches) {
-        menu.open = false
-        menu.querySelector("summary")?.focus({ preventScroll: true })
-      }
+      menu.open = false
+      menu.querySelector("summary")?.focus({ preventScroll: true })
     }
   }
   if (e.key === "?") help.showModal()
@@ -84,20 +78,23 @@ for (const button of book.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
     }
   }
 }
-const template = book.querySelector<HTMLTemplateElement>("#figure")!
+const template = book.querySelector<HTMLTemplateElement>(
+  "template[data-figure]",
+)!
 for (const img of book.querySelectorAll<HTMLImageElement>(".text-body img")) {
-  if (img.closest("a,expandable-diagram")) continue
+  const paragraph = img.parentElement
+  if (
+    paragraph?.tagName !== "P" ||
+    paragraph.childElementCount !== 1 ||
+    paragraph.textContent?.trim() ||
+    img.closest("a,button,expandable-diagram") ||
+    !(img.title || img.alt)
+  )
+    continue
   const figure = template.content.cloneNode(true) as DocumentFragment
   figure.querySelector("a")!.href = img.src
   figure.querySelector("figcaption")!.textContent = img.title || img.alt
   img.dataset.diagramPreview = ""
-  const marker = document.createComment("figure")
-  img.replaceWith(marker)
   figure.querySelector("button")!.append(img)
-  if (
-    marker.parentElement?.tagName === "P" &&
-    marker.parentElement.childNodes.length === 1
-  )
-    marker.parentElement.replaceWith(figure)
-  else marker.replaceWith(figure)
+  paragraph.replaceWith(figure)
 }

@@ -45,22 +45,28 @@ const headings = i
     }{post.title}
   </nav>
   <div class="reading">
-    <details class="chapter-list" open>
-      <summary>Chapters</summary>
-      <nav aria-label="Chapters">
-        {
-          units.map((unit, j) => (
-            <a
-              href={"/" + unit.permalink}
-              aria-current={i === j ? "page" : undefined}
-            >
-              <small>{String(j + 1).padStart(2, "0")}</small>
-              {j ? unit.title : "Overview"}
-            </a>
-          ))
-        }
-      </nav>
-    </details>
+    {
+      (["details", "div"] as const).map((Panel) => (
+        <Panel class="chapter-list">
+          {Panel === "details" ? (
+            <summary>Chapters</summary>
+          ) : (
+            <strong>Chapters</strong>
+          )}
+          <nav aria-label="Chapters">
+            {units.map((unit, j) => (
+              <a
+                href={"/" + unit.permalink}
+                aria-current={i === j ? "page" : undefined}
+              >
+                <small>{String(j + 1).padStart(2, "0")}</small>
+                {j ? unit.title : "Overview"}
+              </a>
+            ))}
+          </nav>
+        </Panel>
+      ))
+    }
     <article>
       <ArticleBody stickyToc headings={headings}>
         <div class="byline">
@@ -68,12 +74,21 @@ const headings = i
         </div>
         <h1>{post.title}</h1>
         <p>
-          {post.author} · {
-            post.slug.startsWith("00-") || parent.slug.startsWith("00-")
+          {post.author && <>{post.author} · </>}{
+            parent.slug.startsWith("00-01-01-")
               ? "Draft"
               : getFormattedDate(post.publishDate)
-          } · <a class="capitalize" href={"/category/" + post.category}
-            >{post.category}</a>
+          }{
+            post.category && (
+              <>
+                {" "}
+                ·{" "}
+                <a class="capitalize" href={"/category/" + post.category}>
+                  {post.category}
+                </a>
+              </>
+            )
+          }
         </p>
         <Tags tags={post.tags} />
         <div class="actions">
@@ -148,7 +163,7 @@ const headings = i
       </ArticleBody>
     </article>
   </div>
-  <dialog id="keys" aria-label="Keyboard shortcuts">
+  <dialog data-shortcuts aria-label="Keyboard shortcuts">
     <form method="dialog"><button class="float-right">Close ×</button></form>
     <h2>Shortcuts</h2>
     <p>
@@ -157,7 +172,7 @@ const headings = i
       menu or dialog
     </p>
   </dialog>
-  <template id="figure">
+  <template data-figure>
     <expandable-diagram class="ed-diagram"
       ><figure class="ed-figure">
         <button class="ed-preview" data-diagram-open aria-haspopup="dialog"
@@ -167,7 +182,8 @@ const headings = i
         <div class="ed-toolbar">
           <a target="_blank" rel="noopener">Open original ↗</a><button
             autofocus
-            data-diagram-close>Close ×</button>
+            data-diagram-close>Close ×</button
+          >
         </div>
         <div class="ed-dialog-body" tabindex="0">
           <img alt="" data-diagram-expanded />

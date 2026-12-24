@@ -17,6 +17,9 @@ import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
 import { unified } from "unified"
 
+import { parseChapter } from "./frontmatter.mjs"
+import { markdownDestinations } from "./markdown-destinations"
+
 /** Markdown copy path for a page: `/blog/x` becomes `/blog/x.md`. */
 export function markdownCopyHref(page: string): string {
   const path = page.replace(/\/+$/, "")
@@ -118,6 +121,7 @@ export function markdownTable(
 export interface ReduceOptions {
   /** Parse as MDX. Plain Markdown keeps raw HTML; MDX turns it into JSX. */
   mdx: boolean
+  chaptered?: boolean
   /** Absolute canonical URL of the HTML page. */
   page: string
   /** Site origin, such as `https://uniquedivine.com`. */
@@ -330,7 +334,11 @@ export async function reduceMarkdown(
   options: ReduceOptions,
 ): Promise<string> {
   const { page, site } = options
-  const tree = parseMarkdown(source, options.mdx)
+  const tree =
+    options.chaptered && !options.mdx
+      ? parseChapter(source)
+      : parseMarkdown(source, options.mdx)
+  let destinations: ReturnType<typeof markdownDestinations> | undefined
   const modules = new Map<string, string>()
   const edits: Edit[] = []
 
@@ -611,6 +619,14 @@ export async function reduceMarkdown(
       case "link": {
         const link = node as Link
         const absolute = absoluteLink(link.url, page, site, options.base)
+        if (options.chaptered && !options.mdx && absolute !== link.url) {
+          destinations ??= markdownDestinations(source)
+          const span = destinations.get(start(node))
+          if (span) {
+            edits.push({ ...span, text: absolute })
+            break
+          }
+        }
         const text = source.slice(start(node), end(node))
         const at = text.lastIndexOf("](")
         if (absolute !== link.url && at >= 0) {
@@ -639,7 +655,8 @@ export async function reduceMarkdown(
         modules.set(name, module)
   for (const node of tree.children) await visit(node)
 
-  return applyEdits(source, edits).trim() + "\n"
+  const output = applyEdits(source, edits)
+  return (options.chaptered ? output.trimEnd() : output.trim()) + "\n"
 }
 
 export interface MarkdownCopy {
@@ -719,6 +736,13 @@ export function mdxLeftovers(markdown: string): string[] {
   )
 }
 
+export function withoutChapterTitle(body: string) {
+  const first = parseChapter(body).children[0]
+  return first?.type === "heading" && first.depth === 1
+    ? body.slice(first.position!.end.offset!).replace(/^(?:[ \t]*\r?\n)+/, "")
+    : body
+}
+
 export function deepenHeadings(body: string) {
   function deepen(node: Nodes) {
     if (node.type === "heading" && node.depth < 6) {
@@ -733,6 +757,6 @@ export function deepenHeadings(body: string) {
       body = body.slice(0, start) + replacement + body.slice(end)
     } else if ("children" in node) node.children.reverse().forEach(deepen)
   }
-  deepen(unified().use(remarkParse).parse(body))
+  deepen(parseChapter(body))
   return body
 }

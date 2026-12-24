@@ -81,6 +81,18 @@ buildTest("every page with a Markdown copy shows the button", () => {
   expect(skills.length).toBeGreaterThan(10)
   for (const page of pages) {
     expect(existsSync(new URL(`${page.slice(1)}/index.html`, dist))).toBe(true)
+    const document = parse(read(`${page.slice(1)}/index.html`))
+    if (querySelectorAll(document, ".book").length) {
+      const parent = page.split("/").slice(0, 3).join("/")
+      const targets = querySelectorAll(document, "button[data-copy]").map(
+        (button) => button.attributes["data-copy"],
+      )
+      expect(targets).toEqual([`${page}.md`, `${parent}/full.md`])
+      for (const target of targets)
+        expect(read(target.slice(1)).trim().length).toBeGreaterThan(0)
+      expect(buttonProps(page)).toBeUndefined()
+      continue
+    }
     expect([page, buttonProps(page)?.markdown]).toEqual([
       page,
       read(`${page.slice(1)}.md`),
@@ -91,7 +103,13 @@ buildTest("every page with a Markdown copy shows the button", () => {
 buildTest("pages without copyForLlm show no button", () => {
   const copies = new Set(pagesWithCopies())
   const extra = allPages().filter(
-    (page) => !copies.has(page) && buttonProps(page),
+    (page) =>
+      !copies.has(page) &&
+      (buttonProps(page) ||
+        querySelectorAll(
+          parse(read(page ? `${page.slice(1)}/index.html` : "index.html")),
+          "button[data-copy]",
+        ).length),
   )
   expect(extra).toEqual([])
   for (const page of ["", "/about", "/contact", "/blog", "/code/projects"])

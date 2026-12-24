@@ -192,7 +192,7 @@ cursor could differ when the signed price update landed.
 
 The default keeps 64 visits and lends unused **attempts** across the
 two queues. It leaves spare **inspections** unused. The [refresh
-profile](/blog/00-01-01-automatic-liquidations/settlement#how-expensive-is-the-background-refresh) shows
+profile](/blog/26-12-24-automatic-liquidations/settlement#how-expensive-is-the-background-refresh) shows
 the time cost of turning this into a full background walk. An operator
 can raise the target and LIQ inspection limit together when shorter
 revisit intervals justify that cost.
@@ -444,7 +444,7 @@ build so that we could vary the inspection count independently.
 The experiment opened 3,072 positions across 64 markets through signed
 transactions on an isolated Host A validator. Each market started with
 36 longs and 12 shorts. One funded account owned all positions. The
-[earlier GMX-scale replay](/blog/00-01-01-automatic-liquidations/discovery#what-happens-at-3072-live-positions)
+[earlier GMX-scale replay](/blog/26-12-24-automatic-liquidations/discovery#what-happens-at-3072-live-positions)
 used 1,536 accounts and discarded each replay's writes. Here the next
 block inherits the previous block's state, including its cursor.
 

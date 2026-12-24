@@ -364,7 +364,7 @@ separately.
 
 These hook counts describe the research build, before the combined
 transaction and unchanged-rank optimization. A logical delete followed
-by a set need not produce two host writes today. The [execution note](/blog/00-01-01-automatic-liquidations/settlement)
+by a set need not produce two host writes today. The [execution note](/blog/26-12-24-automatic-liquidations/settlement)
 follows those writes through settlement and commit.
 
 A saved rank can become stale even at a constant oracle price. Follow the arithmetic that bounds the search.
@@ -399,7 +399,7 @@ The three values can come from three different trades.
 `liq_price_search_padding`
 combines them into one allowance. It returns zero when the accumulator
 has not advanced from the stored minimum. A wide range can consume the
-inspection budget. The [crowded market example](/blog/00-01-01-automatic-liquidations/coverage) shows the consequence.
+inspection budget. The [crowded market example](/blog/26-12-24-automatic-liquidations/coverage) shows the consequence.
 
 ## How Borrowing Moves the Liquidation Price
 
@@ -636,7 +636,7 @@ eligible trades.
 A refresh replaces the search key when the computed rank changes.
 Resetting the trade's initial reading at refresh would forgive the
 unsettled borrowing in the example. Only the trade lifecycle can move
-that baseline. See [the resize sequence](/blog/00-01-01-automatic-liquidations/price-index#follow-b-from-a-limit-order-to-a-close).
+that baseline. See [the resize sequence](/blog/26-12-24-automatic-liquidations/price-index#follow-b-from-a-limit-order-to-a-close).
 
 ## Did the Rounding Correction Matter?
 
@@ -669,7 +669,7 @@ deliberately put trades on the boundary. The regression test
 
 These are counts of eligible observations. To measure how often a
 trade stays eligible for several blocks and escapes *every* visit,
-we need a different denominator. [Coverage](/blog/00-01-01-automatic-liquidations/coverage) groups
+we need a different denominator. [Coverage](/blog/26-12-24-automatic-liquidations/coverage) groups
 consecutive eligible observations into windows.
 
 The live fee calculation uses a market accumulator. The historical group comparison explains why the team removed the premium.
@@ -692,7 +692,7 @@ in `trade.rs` and `update_position_size.rs` still reset the snapshot after
 settling fees on edits.
 
 The opening or reset snapshot $A_0$ determines the fee a trader owes.
-A separate [accumulator recorded when Sai saves a rank](/blog/00-01-01-automatic-liquidations/price-index#why-keep-three-borrowing-bounds-per-market-and-side)
+A separate [accumulator recorded when Sai saves a rank](/blog/26-12-24-automatic-liquidations/price-index#why-keep-three-borrowing-bounds-per-market-and-side)
 helps estimate how far the saved liquidation price may have moved.
 Refreshing the rank leaves the trader's fee snapshot intact.
 
@@ -976,13 +976,7 @@ test targets. A conservative range can still exceed the inspection budget.
 
 ### First Boundary Experiment
 
-Run the small integer model from the Boku root.
-
-~~~sh
-python3 epics/26-06-29-sai-auto-liq/check_drift.py
-~~~
-
-The grid covers four entry prices, four collateral amounts, four integer
+I tested the bound with an integer model. The grid covers four entry prices, four collateral amounts, four integer
 leverages, five starting rates, four increments and both sides. The oracle
 is placed exactly at each new threshold. Each case checks whether the
 cached rank would still be included. One starting rate sits a single
