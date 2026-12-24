@@ -7,7 +7,7 @@ import { getCollection } from "astro:content"
 import { fetchPosts } from "./blog"
 import { SITE } from "./config"
 import { fetchLocalImages } from "./images"
-import { absoluteUrl } from "./llms"
+import { absoluteUrl, escapeLinkText } from "./llms"
 import { markdownComponents } from "./markdown-components"
 import {
   deepenHeadings,
@@ -105,7 +105,7 @@ export async function getMarkdownSources(): Promise<MarkdownSource[]> {
         .map(
           (unit) =>
             "[" +
-            unit.title +
+            escapeLinkText(unit.title) +
             "](" +
             absoluteUrl(unit.page, siteOrigin()) +
             ")",

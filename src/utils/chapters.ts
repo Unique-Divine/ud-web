@@ -1,4 +1,5 @@
 import type { Post } from "../types"
+import { getCanonical, getPermalink } from "./permalinks"
 import { assertUniquePermalinks } from "./post-routes"
 
 export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -50,7 +51,14 @@ export function connectChapters(
       ...parent,
       ...child,
       chapters: undefined,
-      metadata: {},
+      metadata: {
+        robots:
+          parent.metadata?.canonical &&
+          parent.metadata.canonical !==
+            String(getCanonical(getPermalink(parent.permalink, "post")))
+            ? { index: false }
+            : parent.metadata?.robots,
+      },
       image: child.image ?? parent.image,
       slug,
       order,
@@ -65,5 +73,9 @@ export function connectChapters(
       0,
     )
   }
-  assertUniquePermalinks(posts.flatMap((p) => [p, ...(p.chapters ?? [])]))
+  assertUniquePermalinks(
+    posts
+      .filter((p) => !p.draft || p.format)
+      .flatMap((p) => [p, ...(p.chapters ?? [])]),
+  )
 }

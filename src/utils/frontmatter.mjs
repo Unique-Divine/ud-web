@@ -4,7 +4,7 @@ import getReadingTime from "reading-time"
 
 export function readingTimeRemarkPlugin() {
   return function (tree, file) {
-    if (file.path?.includes("/content/chapter/")) {
+    if (file.path?.replaceAll("\\", "/").includes("/content/chapter/")) {
       const first = tree.children[0]
       if (first?.type === "heading" && first.depth === 1) {
         file.data.astro.frontmatter.chapterTitle = toString(first)

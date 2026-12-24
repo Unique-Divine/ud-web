@@ -39,3 +39,17 @@ test("reject ambiguous routes and missing owners", () => {
     expect(() => connectChapters([parent()], ids.map(child))).toThrow()
   expect(() => connectChapters([parent(), parent()], [])).toThrow()
 })
+
+test("children keep visibility without inheriting the parent's URL", () => {
+  const p = parent()
+  p.metadata = { robots: { index: false } }
+  connectChapters(
+    [p, { ...p, format: undefined, chapterCollection: undefined, draft: true }],
+    [child("book/01-one")],
+  )
+  expect(p.chapters?.[0].metadata?.robots?.index).toBe(false)
+  expect(p.chapters?.[0].metadata?.canonical).toBeUndefined()
+  expect(deepenHeadings("Intro\n=====\n\n> ## Quote")).toBe(
+    "## Intro\n\n> ### Quote",
+  )
+})

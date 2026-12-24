@@ -80,7 +80,7 @@ const link = APP_BLOG?.post?.isEnabled
             }</time
           >
           {
-            post.chapters && (
+            link && post.chapters && (
               <a class="ml-3 underline" href={link + "#contents"}>
                 {post.chapters.length + 1} chapters
               </a>

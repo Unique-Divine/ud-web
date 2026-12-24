@@ -720,11 +720,19 @@ export function mdxLeftovers(markdown: string): string[] {
 }
 
 export function deepenHeadings(body: string) {
-  const nodes = unified().use(remarkParse).parse(body).children
-  for (const node of nodes.reverse()) {
-    if (node.type !== "heading" || node.depth === 6) continue
-    const start = node.position!.start.offset!
-    body = body.slice(0, start) + "#" + body.slice(start)
+  function deepen(node: Nodes) {
+    if (node.type === "heading" && node.depth < 6) {
+      const start = node.position!.start.offset!
+      const end = node.position!.end.offset!
+      const raw = body.slice(start, end)
+      const replacement = raw.startsWith("#")
+        ? "#" + raw
+        : "#".repeat(node.depth + 1) +
+          " " +
+          raw.slice(0, raw.lastIndexOf("\n")).trimEnd()
+      body = body.slice(0, start) + replacement + body.slice(end)
+    } else if ("children" in node) node.children.reverse().forEach(deepen)
   }
+  deepen(unified().use(remarkParse).parse(body))
   return body
 }

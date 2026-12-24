@@ -77,7 +77,7 @@ const href = APP_BLOG.post.isEnabled
           }</time
         >
         {
-          post.chapters && (
+          href && post.chapters && (
             <a class="relative z-10 underline" href={href + "#contents"}>
               {post.chapters.length + 1} chapters
             </a>
@@ -88,7 +88,7 @@ const href = APP_BLOG.post.isEnabled
         class="post-title font-heading font-semibold tracking-tight text-slate-900 dark:text-slate-100"
       >
         {
-          post.chapters ? (
+          href && post.chapters ? (
             <a class="after:absolute after:inset-0" href={href}>
               {post.title}
             </a>
