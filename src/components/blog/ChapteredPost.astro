@@ -6,6 +6,8 @@ import { Icon } from "astro-icon/components"
 
 import type { Post } from "~/types"
 import { getPageCopy } from "~/utils/markdown-copies"
+import { pageCopyIntro } from "~/utils/markdown-copy"
+import { getCanonical } from "~/utils/permalinks"
 import { getFormattedDate } from "~/utils/utils"
 
 import diagramStyles from "../common/expandable-diagram.css?raw"
@@ -30,7 +32,11 @@ const prev = units[i - 1],
 const Content = post.Content!
 const home = "/" + parent.permalink
 const page = copy ? await getPageCopy(Astro.url.pathname) : undefined
-const full = home + "/full.md"
+const full = {
+  href: home + "/full.md",
+  canonical: String(getCanonical(home)),
+  intro: pageCopyIntro(parent.title),
+}
 const headings = i
   ? post.headings
   : [...(post.headings ?? []), { slug: "contents", text: "Contents", depth: 2 }]
@@ -42,12 +48,10 @@ const headings = i
     {
       i > 0 && (
         <>
-          <>
-            <span>/</span>
-            <a href={home} data-home>
-              {parent.title}
-            </a>
-          </>
+          <span>/</span>
+          <a href={home} data-home>
+            {parent.title}
+          </a>
         </>
       )
     }
@@ -57,7 +61,7 @@ const headings = i
       (["details", "div"] as const).map((Panel) => (
         <Panel class="chapter-list">
           {Panel === "details" ? (
-            <summary>
+            <summary id="publication-contents">
               Contents{" "}
               <Icon name="tabler:chevron-down" width={16} height={16} />
             </summary>
@@ -85,7 +89,7 @@ const headings = i
       ))
     }
     <article>
-      <ArticleBody stickyToc headings={headings}>
+      <ArticleBody overviewLabel="Top" stickyToc headings={headings}>
         <h1>{post.title}</h1>
         <div class="actions">
           <span>
@@ -170,6 +174,9 @@ const headings = i
             {next?.title ?? parent.title}
           </a>
         </nav>
+        <a class="back-to-contents" href="#publication-contents"
+          ><Icon name="tabler:arrow-up" width={16} height={16} /> Contents</a
+        >
       </ArticleBody>
     </article>
   </div>

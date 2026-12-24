@@ -6,12 +6,15 @@ import { getArticleContents } from "~/utils/article-contents"
 import ArticleContents from "./ArticleContents.astro"
 
 interface Props {
+  overviewLabel?: string
   stickyToc?: boolean
   headings?: MarkdownHeading[]
 }
 
 const { stickyToc = false, headings = [] } = Astro.props
 const { items, overviewId } = getArticleContents(headings, stickyToc)
+if (items.length && Astro.props.overviewLabel)
+  items[0].label = Astro.props.overviewLabel
 ---
 
 <div class="relative" data-article-body id={overviewId}>

@@ -9,9 +9,7 @@ const dist = repoUrl("dist/")
 const read = (file: string) => readFileSync(new URL(file, dist), "utf8")
 
 /** Props of the page's Copy for LLM island, or undefined when it has none. */
-function buttonProps(
-  page: string,
-): { markdown: string; intro: string } | undefined {
+function buttonProps(page: string) {
   const html = read(page ? `${page.slice(1)}/index.html` : "index.html")
   const island = querySelectorAll(parse(html), "astro-island").find((node) =>
     /\/CopyForLLM\.[\w-]+\.js$/.test(String(node.attributes["component-url"])),
@@ -24,8 +22,19 @@ function buttonProps(
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
   // Astro serializes each prop as [type, value]; 0 is a plain value.
-  const props = JSON.parse(json) as Record<string, [number, string]>
-  return { markdown: props.markdown[1], intro: props.intro[1] }
+  type Value = [number, string]
+  const props = JSON.parse(json) as {
+    markdown: Value
+    intro: Value
+    canonical?: Value
+    full?: [number, { intro: Value; canonical: Value }]
+  }
+  return {
+    markdown: props.markdown[1],
+    intro: props.intro[1],
+    canonical: props.canonical?.[1],
+    full: props.full?.[1],
+  }
 }
 
 /** Every built HTML page, as site paths such as `/blog/x`; `` is `/`. */
@@ -92,7 +101,13 @@ buildTest("every page with a Markdown copy shows the button", () => {
       expect(read(parent.slice(1) + "/full.md").trim().length).toBeGreaterThan(
         0,
       )
-      expect(buttonProps(page)?.intro).toContain("a page on uniquedivine.com")
+      const props = buttonProps(page)
+      expect(props?.intro).toContain("a page on uniquedivine.com")
+      expect(props?.canonical).toBe("https://uniquedivine.com" + page)
+      expect(props?.full?.intro[1]).toBe(buttonProps(parent)?.intro)
+      expect(props?.full?.canonical[1]).toBe(
+        "https://uniquedivine.com" + parent,
+      )
     }
     expect([page, buttonProps(page)?.markdown]).toEqual([
       page,

@@ -30,7 +30,6 @@
 }
 .book :where(summary, button) {
   cursor: pointer;
-  color: var(--link);
 }
 .book :is(h1, h2, h3, h4) {
   font-family: "Archivo Variable", sans-serif;
@@ -128,8 +127,15 @@
   align-items: center;
   gap: 0.5rem 1rem;
 }
-.book .actions > span:first-child {
-  margin-right: auto;
+.book .crumbs > :not(:last-child) {
+  flex: none;
+}
+.book .ex-copy-tooltip {
+  left: auto;
+  right: 0;
+}
+.book .ex-copy-action {
+  margin-left: auto;
 }
 .book .publication-footer {
   margin-top: 2.5rem;
@@ -185,14 +191,15 @@
 .book .turn {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: -0.5rem;
   gap: 0.5rem;
   border-block: 1px solid var(--rule);
   padding: 0.5rem 0;
-  margin: 1.5rem 0;
+  margin-block: 1.5rem;
 }
 .book .turn a {
   color: var(--link);
-  padding: 1rem;
+  padding: 1rem 0.5rem;
   font-weight: 600;
   line-height: 1.4;
   border-radius: 0.4rem;
@@ -222,6 +229,9 @@
   outline-offset: -2px;
 }
 @media (width<36rem) {
+  .book .turn a + a {
+    border-top: 1px solid var(--rule);
+  }
   .book .turn {
     grid-template-columns: 1fr;
   }
@@ -231,7 +241,7 @@
 }
 .book .article-contents {
   --toc-card: var(--surface);
-  --toc-ink: var(--ink);
+  --toc-ink: var(--muted);
   --toc-line: var(--rule);
   --toc-muted: var(--muted);
   --toc-accent: var(--link);
@@ -299,7 +309,8 @@
   .book .reading:not(:has(.article-contents)) article {
     padding-top: 4.5rem;
   }
-  .book .reading summary {
+  .book .reading .article-contents-mobile summary,
+  .book .reading .chapter-list summary {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -309,6 +320,7 @@
     padding: 0.5rem;
     color: var(--ink);
     list-style: none;
+    border-radius: 0.5rem;
   }
   .book summary::-webkit-details-marker {
     display: none;
@@ -328,7 +340,9 @@
     overflow: auto;
     box-shadow: 0 12px 28px #0002;
   }
-  .book .article-contents-mobile nav {
+  .book .article-contents .article-contents-mobile nav {
+    max-height: 60dvh;
+    background: var(--paper);
     left: calc(-100% - 0.5rem - 3px);
   }
 }
@@ -337,6 +351,7 @@
   white-space: nowrap;
 }
 .book .ex-copy-action {
+  gap: 0.375rem;
   --copy-llm-muted: var(--muted);
   --copy-llm-accent: var(--link);
   --copy-llm-panel: var(--paper);
@@ -435,4 +450,60 @@
   background: var(--surface);
   border: 1px solid var(--rule);
   border-bottom-width: 2px;
+}
+
+body:has(.book) #header[data-aw-sticky-header] > div:first-child {
+  background-color: var(--aw-color-bg-page);
+  mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent);
+}
+.book .article-contents .article-contents-title,
+.book .chapter-list strong {
+  display: block;
+  font-size: 0.925rem;
+  line-height: 1.6rem;
+  font-weight: 650;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+.book .article-contents nav a[aria-current] {
+  font-weight: 600;
+}
+.book .article-contents-desktop {
+  padding-bottom: 1rem;
+}
+.book .back-to-contents {
+  display: none;
+}
+@media (width<1024px) {
+  .book .back-to-contents {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--link);
+    font-size: 0.9rem;
+    padding-block: 0.5rem;
+  }
+  .book #publication-contents {
+    scroll-margin-top: 110px;
+  }
+}
+@media (1024px<=width<1280px) {
+  .book .article-contents .article-contents-mobile {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+  }
+  .book .article-contents .article-contents-mobile summary {
+    padding: 0.5rem 0;
+    min-height: 2.5rem;
+  }
+}
+.book [data-article-body] :is(h2, h3)[id] {
+  scroll-margin-top: 110px;
+}
+@media (hover: none) {
+  .book .ex-copy-tooltip {
+    display: none;
+  }
 }

@@ -16,7 +16,7 @@ export interface CopyForLLMProps {
   /** Context sentence placed before the page URL. */
   intro: string
   canonical?: string
-  full?: string
+  full?: { href: string; canonical: string; intro: string }
 }
 
 /** Build the clipboard text: context, page URL, then the page Markdown. */
@@ -71,7 +71,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
       : state === "copied"
         ? "Copied!"
         : "Copy for LLM"
-  async function copy(full?: string) {
+  async function copy(full?: CopyForLLMProps["full"]) {
     if (open) {
       setOpen(false)
       toggle.current?.focus()
@@ -83,12 +83,13 @@ export default function CopyForLLM(props: CopyForLLMProps) {
     setState("copying")
     try {
       const url = props.canonical ?? window.location.href
+      if (!navigator.clipboard) throw Error("Clipboard unavailable")
       if (full) {
-        const text = fetch(full).then(async (response) => {
+        const text = fetch(full.href).then(async (response) => {
           if (!response.ok) throw Error("Markdown unavailable")
           return pageMarkdown(
-            { intro: props.intro, markdown: await response.text() },
-            url,
+            { intro: full.intro, markdown: await response.text() },
+            full.canonical,
           )
         })
         // Safari needs the clipboard call during user activation.
@@ -170,7 +171,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
             </>
           )}
         </svg>
-        <span>{label}</span>
+        <span>{failed && props.full ? "Copy failed" : label}</span>
       </button>
       {props.full && (
         <>
@@ -202,7 +203,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
               Copy complete publication
             </button>
             <a
-              href={props.full}
+              href={props.full.href}
               download
               onClick={() => {
                 setOpen(false)

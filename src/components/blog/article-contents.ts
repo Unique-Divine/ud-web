@@ -12,6 +12,9 @@ function initializeContents(root: HTMLElement) {
   const currentLabel = root.querySelector<HTMLElement>(
     "[data-contents-current]",
   )!
+  const rail = root.closest(".book")
+    ? root.querySelector<HTMLElement>(".article-contents-desktop")
+    : null
   let pending = false
 
   function update() {
@@ -21,7 +24,10 @@ function initializeContents(root: HTMLElement) {
       header?.getBoundingClientRect().bottom ?? 0,
     )
     const mobile = getComputedStyle(details).display !== "none"
-    const barHeight = mobile ? details.getBoundingClientRect().height : 0
+    const barHeight =
+      mobile && getComputedStyle(root).position === "sticky"
+        ? details.getBoundingClientRect().height
+        : 0
     const threshold = headerBottom + barHeight + 32
     root.style.setProperty("--contents-header-bottom", `${headerBottom}px`)
     root.style.setProperty("--contents-bar-height", `${barHeight}px`)
@@ -37,6 +43,17 @@ function initializeContents(root: HTMLElement) {
     }
     for (const link of links) {
       if (linkId(link) === current) {
+        if (
+          rail &&
+          !mobile &&
+          rail.contains(link) &&
+          !link.hasAttribute("aria-current")
+        ) {
+          const bounds = rail.getBoundingClientRect()
+          const item = link.getBoundingClientRect()
+          if (item.top < bounds.top || item.bottom > bounds.bottom)
+            rail.scrollTop += item.top - bounds.top - rail.clientHeight / 2
+        }
         link.setAttribute("aria-current", "location")
         currentLabel.textContent = link.textContent
         currentLabel.title = link.textContent ?? ""
