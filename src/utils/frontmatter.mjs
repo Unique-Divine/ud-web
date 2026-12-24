@@ -4,6 +4,16 @@ import getReadingTime from "reading-time"
 
 export function readingTimeRemarkPlugin() {
   return function (tree, file) {
+    if (file.path?.replaceAll("\\", "/").includes("/content/chapter/")) {
+      const first = tree.children[0]
+      if (first?.type === "heading" && first.depth === 1) {
+        file.data.astro.frontmatter.chapterTitle = toString(first)
+        tree.children.shift()
+      }
+      const intro = tree.children.find((node) => node.type === "paragraph")
+      if (intro)
+        file.data.astro.frontmatter.intro = toString(intro).replace(/\s+/g, " ")
+    }
     const textOnPage = toString(tree)
     const readingTime = Math.ceil(getReadingTime(textOnPage).minutes)
 

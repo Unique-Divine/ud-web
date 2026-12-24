@@ -8,6 +8,7 @@ import type { Post } from "~/types"
 import { getAsset, getBlogPermalink, getPermalink } from "./permalinks"
 
 export interface LlmsLink {
+  children?: LlmsLink[]
   title: string
   /** Site-relative path, such as `/blog/26-10-19-block-latency`. */
   href: string
@@ -29,7 +30,13 @@ export interface LlmsIndex {
 /** A post, standing page, or skill as `fetchPosts` returns it. */
 export type LlmsPost = Pick<
   Post,
-  "title" | "permalink" | "excerpt" | "kind" | "metadata" | "headings"
+  | "title"
+  | "permalink"
+  | "excerpt"
+  | "kind"
+  | "metadata"
+  | "headings"
+  | "chapters"
 >
 
 export interface LlmsProject {
@@ -118,6 +125,7 @@ export function postLink(post: LlmsPost): LlmsLink {
     title: post.title,
     href: getPermalink(post.permalink, "post"),
     description: postDescription(post),
+    ...(post.chapters ? { children: post.chapters.map(postLink) } : {}),
   }
 }
 
@@ -144,6 +152,14 @@ export function buildLlmsIndex(source: LlmsSource): LlmsIndex {
       links: section.links.map((link) => ({
         ...link,
         href: markdown.get(link.href) ?? link.href,
+        ...(link.children
+          ? {
+              children: link.children.map((c) => ({
+                ...c,
+                href: markdown.get(c.href) ?? c.href,
+              })),
+            }
+          : {}),
       })),
     })),
   }
@@ -248,7 +264,14 @@ export function renderLlmsTxt(index: LlmsIndex, site: string): string {
       const description = oneLine(link.description)
       return [
         `- [${escapeLinkText(oneLine(link.title))}](${url})` +
-          (description ? `: ${description}` : ""),
+          (description ? `: ${description}` : "") +
+          (link.children
+            ? ` [Complete Markdown](${url.replace(/\.md$/, "/full.md")})`
+            : ""),
+        ...(link.children?.map(
+          (c) =>
+            `  - [${escapeLinkText(oneLine(c.title))}](${absoluteUrl(c.href, site)})`,
+        ) ?? []),
       ]
     })
     return lines.length ? [`## ${section.title}`, "", ...lines, ""] : []

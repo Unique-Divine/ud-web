@@ -73,8 +73,19 @@ const link = APP_BLOG?.post?.isEnabled
             class="w-3.5 h-3.5 inline-block -mt-0.5 dark:text-gray-400"
           />
           <time datetime={String(post.publishDate)} class="inline-block"
-            >{getFormattedDate(post.publishDate)}</time
+            >{
+              post.slug.startsWith("00-01-01-")
+                ? "Draft"
+                : getFormattedDate(post.publishDate)
+            }</time
           >
+          {
+            link && post.chapters && (
+              <a class="ml-3 underline" href={link + "#contents"}>
+                {post.chapters.length + 1} chapters
+              </a>
+            )
+          }
           <!-- { -->
           <!--   post.author && ( -->
           <!--     <> -->

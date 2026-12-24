@@ -70,6 +70,17 @@ const metadata = {
                         <a href={page.href} data-sitemap-kind="page">
                           {page.label}
                         </a>
+                        {page.children && (
+                          <ol class="pl-5">
+                            {page.children.map((c) => (
+                              <li>
+                                <a href={c.href} data-sitemap-kind="page">
+                                  {c.label}
+                                </a>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
                       </li>
                     ))}
                   </ul>

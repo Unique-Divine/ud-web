@@ -7,9 +7,10 @@ import { getCollection } from "astro:content"
 import { fetchPosts } from "./blog"
 import { SITE } from "./config"
 import { fetchLocalImages } from "./images"
-import { absoluteUrl } from "./llms"
+import { absoluteUrl, escapeLinkText } from "./llms"
 import { markdownComponents } from "./markdown-components"
 import {
+  deepenHeadings,
   markdownCopyHref,
   markdownPagePath,
   pageCopyIntro,
@@ -32,6 +33,8 @@ import { skillsCatalogMarkdown } from "./skills-markdown"
 
 /** One page that gets a Markdown copy. */
 export interface MarkdownSource {
+  units?: MarkdownSource[]
+  navigation?: string
   kind: "post" | "project" | "skill" | "mcp" | "page"
   /** Site-relative HTML page path, such as `/blog/x`. */
   page: string
@@ -66,23 +69,58 @@ export async function getMarkdownSources(): Promise<MarkdownSource[]> {
   const entries = new Map(
     (await getCollection("post")).map((entry) => [entry.id, entry]),
   )
+  const chapters = new Map(
+    (await getCollection("chapter")).map((entry) => [entry.id, entry]),
+  )
   const posts = (await fetchPosts())
     .filter((post) => post.kind === "article" && isPublicPost(post))
-    .map((post): MarkdownSource => {
-      const entry = entries.get(post.id)
-      if (!entry?.filePath || entry.body === undefined)
-        throw new Error(`No Markdown source for post ${post.id}`)
-      const page = getPermalink(post.permalink, "post")
-      return {
-        kind: "post",
-        page,
-        href: markdownCopyHref(page),
-        title: post.title,
-        publishDate: post.publishDate,
-        updateDate: post.updateDate,
-        body: entry.body,
-        filePath: entry.filePath,
-      }
+    .flatMap((parent): MarkdownSource[] => {
+      const units = [parent, ...(parent.chapters ?? [])].map(
+        (post): MarkdownSource => {
+          const entry =
+            post === parent ? entries.get(post.id) : chapters.get(post.id)
+          if (!entry?.filePath || entry.body === undefined)
+            throw new Error(`No Markdown source for post ${post.id}`)
+          const page = getPermalink(post.permalink, "post")
+          return {
+            kind: "post",
+            page,
+            href: markdownCopyHref(page),
+            title: post.title,
+            publishDate: parent.slug.startsWith("00-01-01-")
+              ? undefined
+              : post.publishDate,
+            updateDate: post.updateDate,
+            body:
+              post === parent
+                ? entry.body
+                : entry.body.replace(/^\s*# [^\n]+\n/, ""),
+            filePath: entry.filePath,
+          }
+        },
+      )
+      if (!parent.chapters) return units
+      const first = units[0]
+      const navigation = units
+        .map(
+          (unit) =>
+            "[" +
+            escapeLinkText(unit.title) +
+            "](" +
+            absoluteUrl(unit.page, siteOrigin()) +
+            ")",
+        )
+        .join(" · ")
+      return [
+        ...units.map((unit) => ({ ...unit, navigation })),
+        {
+          ...first,
+          units,
+          navigation,
+          page: first.page + "/full",
+          href: first.page + "/full.md",
+        },
+      ]
     })
   const projects = (await getProjects())
     .map((project) => ({
@@ -236,19 +274,38 @@ export async function buildMarkdownCopy(
 ): Promise<MarkdownCopy> {
   const site = siteOrigin()
   const page = absoluteUrl(source.page, site)
+  if (source.units) {
+    const copies = await Promise.all(source.units.map(buildMarkdownCopy))
+    const sections = copies.map(
+      ({ title, url, body }, i) =>
+        "## " +
+        (i ? title : "Overview") +
+        "\n\n" +
+        url +
+        "\n\n" +
+        deepenHeadings(body),
+    )
+    return {
+      ...copies[0],
+      body:
+        "## Contents\n\n" + source.navigation + "\n\n" + sections.join("\n\n"),
+    }
+  }
   return {
     title: source.title,
     url: page,
     publishDate: source.publishDate,
     updateDate: source.updateDate,
-    body: await reduceMarkdown(source.body, {
-      mdx: source.filePath.endsWith(".mdx"),
-      page,
-      site,
-      resolveImage: (url) => optimizedImage(url, source.filePath),
-      components: markdownComponents(site),
-      base: source.linkBase && new URL(source.linkBase, site).href,
-    }),
+    body:
+      (source.navigation ? source.navigation + "\n\n" : "") +
+      (await reduceMarkdown(source.body, {
+        mdx: source.filePath.endsWith(".mdx"),
+        page,
+        site,
+        resolveImage: (url) => optimizedImage(url, source.filePath),
+        components: markdownComponents(site),
+        base: source.linkBase && new URL(source.linkBase, site).href,
+      })),
   }
 }
 
