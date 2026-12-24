@@ -1,0 +1,231 @@
+.book {
+  --paper: #efece5;
+  --surface: #e7e3da;
+  --ink: #15140f;
+  --muted: #55534a;
+  --rule: #cbc5b6;
+  --link: #006473;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 2rem 4vw 5rem;
+  font:
+    1.125rem/1.78 "Inter Variable",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.dark .book {
+  --paper: #111b24;
+  --surface: #1c303b;
+  --ink: #f6f1e8;
+  --muted: #c1ccce;
+  --rule: #475663;
+  --link: #74dbe4;
+}
+.book a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.book :is(summary, button) {
+  cursor: pointer;
+  color: var(--link);
+}
+.book :is(h1, h2, h3, h4) {
+  font-family: "Archivo Variable", sans-serif;
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  margin: 1.6em 0 0.65em;
+}
+.book h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900;
+  margin: 0.3em 0;
+}
+.book h2 {
+  font-size: 1.85rem;
+}
+.book h3 {
+  font-size: 1.45rem;
+}
+.book :is(p, pre, table, blockquote, ol, .text-body ul) {
+  margin: 1em 0;
+}
+.book :is(ol, .text-body ul) {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+.book .text-body ul {
+  list-style: disc;
+}
+.book blockquote {
+  padding-left: 1em;
+  border-left: 3px solid #01aac0;
+}
+.book :is(code, pre, .byline, small, kbd) {
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: 0.87em;
+}
+.book :is(pre, code) {
+  background: var(--surface);
+  padding: 0.15em;
+}
+.book pre {
+  overflow: auto;
+  padding: 1em;
+}
+.book pre code {
+  background: none;
+}
+.book :is(td, th) {
+  padding: 0.5em;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+  text-align: left;
+  overflow-wrap: normal;
+}
+.book math {
+  font:
+    1.18em "STIX Two Math",
+    math;
+}
+.book .katex:has(> math[display="block"]) {
+  display: block;
+  overflow: auto;
+  padding: 0.5em 0;
+}
+.book .text-body img {
+  max-width: 100%;
+  height: auto;
+}
+.book .reading,
+.book .crumbs {
+  max-width: 48rem;
+  margin: auto;
+}
+.book .crumbs,
+.book .byline,
+.book .chapter-list,
+.book .actions {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.book .crumbs {
+  margin-bottom: 2rem;
+}
+.book .chapter-list {
+  align-self: start;
+  position: sticky;
+  top: 90px;
+  max-height: 75vh;
+  overflow: auto;
+  z-index: 31;
+  background: var(--paper);
+}
+.book .chapter-list a {
+  display: flex;
+  gap: 0.75rem;
+  text-decoration: none;
+  line-height: 1.4;
+  padding: 0.75rem;
+}
+.book .chapter-list [aria-current] {
+  font-weight: 700;
+  background: var(--surface);
+  border-left: 3px solid #01aac0;
+}
+.book .actions,
+.book .turn {
+  display: flex;
+  gap: 1em;
+  align-items: baseline;
+  border-block: 1px solid var(--rule);
+  padding: 1em 0;
+  margin: 1.5em 0;
+}
+.book .actions details > * + * {
+  display: grid;
+  text-align: left;
+  justify-items: start;
+}
+.book .turn a:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+.book #keys {
+  margin: auto;
+  padding: 2rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.book #keys::backdrop {
+  background: #0009;
+}
+.book .article-contents {
+  --toc-card: var(--surface);
+  --toc-ink: var(--ink);
+  --toc-line: var(--rule);
+  --toc-muted: var(--muted);
+  --toc-accent: var(--link);
+}
+@media (min-width: 1024px) {
+  .book .reading {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 48rem);
+    gap: 3rem;
+  }
+  .book .reading,
+  .book .crumbs {
+    max-width: 64rem;
+  }
+}
+@media (min-width: 1440px) {
+  .book .reading,
+  .book .crumbs {
+    max-width: 80rem;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .book .article-contents {
+    position: sticky;
+    top: var(--contents-header-bottom);
+    left: 0;
+    width: auto;
+    bottom: auto;
+  }
+  .book .article-contents .article-contents-mobile {
+    display: block;
+  }
+  .book .article-contents .article-contents-desktop {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .book {
+    font-size: 1.03rem;
+  }
+  .book .chapter-list {
+    top: 0;
+    background: var(--surface);
+    padding: 0.5rem 0.85rem;
+    position: sticky;
+    bottom: 1rem;
+  }
+  .book .chapter-list:not([open]) {
+    position: fixed;
+    top: auto;
+    right: 1rem;
+    box-shadow: 0 1px 8px #0003;
+    border-radius: 0.6rem;
+  }
+  .book .chapter-list[open] {
+    position: fixed;
+    top: auto;
+    right: 1rem;
+    left: 1rem;
+  }
+}
+.book .chapter-list small {
+  flex: none;
+  white-space: nowrap;
+}

@@ -6,6 +6,7 @@ import type {
 } from "astro"
 import merge from "lodash.merge"
 
+import ChapteredPost from "~/components/blog/ChapteredPost.astro"
 import RelatedPosts from "~/components/blog/RelatedPosts.astro"
 import SinglePost from "~/components/blog/SinglePost.astro"
 import ToBlogLink from "~/components/blog/ToBlogLink.astro"
@@ -24,7 +25,7 @@ export const getStaticPaths = (async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
-const { post } = Astro.props as Props
+const { post, parent } = Astro.props as Props
 
 const url = getCanonical(getPermalink(post.permalink, "post"))
 // Public articles have a Markdown copy; frontmatter can turn the button off.
@@ -66,10 +67,16 @@ const metadata = merge(
 ) as MetaData
 ---
 
-<Layout metadata={metadata} copyForLlm={copyForLlm}>
-  <SinglePost post={{ ...post, image: image }} url={url} />
+<Layout metadata={metadata} copyForLlm={copyForLlm && !parent.chapters}>
   {
-    post.kind !== "page" && (
+    parent.chapters ? (
+      <ChapteredPost {post} {parent} {url} copy={copyForLlm} />
+    ) : (
+      <SinglePost post={{ ...post, image: image }} url={url} />
+    )
+  }
+  {
+    post.kind !== "page" && post.order === undefined && (
       <>
         <ToBlogLink />
         <RelatedPosts post={post} />

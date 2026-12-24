@@ -1,0 +1,182 @@
+---
+import "@fontsource/stix-two-math/latin-400.css"
+import "@fontsource-variable/inter/index.css"
+
+import type { Post } from "~/types"
+import { getFormattedDate } from "~/utils/utils"
+
+import diagramStyles from "../common/expandable-diagram.css?raw"
+import SocialShare from "../common/SocialShare.astro"
+import ArticleBody from "./ArticleBody.astro"
+import Tags from "./Tags.astro"
+
+import "./publication.css"
+
+interface Props {
+  parent: Post
+  post: Post
+  url: URL | string
+  copy: boolean
+}
+const { parent, post, url, copy } = Astro.props
+const units = [parent, ...parent.chapters!]
+const i = units.findIndex((p) => p.permalink === post.permalink)
+const prev = units[i - 1],
+  next = units[i + 1]
+const Content = post.Content!
+const home = "/" + parent.permalink
+const full = home + "/full.md"
+const headings = i
+  ? post.headings
+  : [...(post.headings ?? []), { slug: "contents", text: "Contents", depth: 2 }]
+---
+
+<div class="book">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/blog">Blog</a> / {
+      i > 0 && (
+        <>
+          <a href={home} data-home>
+            {parent.title}
+          </a>{" "}
+          /{" "}
+        </>
+      )
+    }{post.title}
+  </nav>
+  <div class="reading">
+    <details class="chapter-list" open>
+      <summary>Chapters</summary>
+      <nav aria-label="Chapters">
+        {
+          units.map((unit, j) => (
+            <a
+              href={"/" + unit.permalink}
+              aria-current={i === j ? "page" : undefined}
+            >
+              <small>{String(j + 1).padStart(2, "0")}</small>
+              {j ? unit.title : "Overview"}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+    <article>
+      <ArticleBody stickyToc headings={headings}>
+        <div class="byline">
+          Chapter {i + 1} of {units.length} · {post.readingTime} min read
+        </div>
+        <h1>{post.title}</h1>
+        <p>
+          {post.author} · {
+            post.slug.startsWith("00-") || parent.slug.startsWith("00-")
+              ? "Draft"
+              : getFormattedDate(post.publishDate)
+          } · <a class="capitalize" href={"/category/" + post.category}
+            >{post.category}</a>
+        </p>
+        <Tags tags={post.tags} />
+        <div class="actions">
+          {
+            copy && (
+              <details>
+                <>
+                  <summary>Copy for LLM</summary>
+                  <div>
+                    <>
+                      <button data-copy={"/" + post.permalink + ".md"}>
+                        {i ? "Copy this chapter" : "Copy overview"}
+                      </button>
+                      <button data-copy={full}>
+                        Copy complete publication
+                      </button>
+                      <a href={full} download>
+                        Download Markdown
+                      </a>
+                      <output aria-live="polite" />
+                    </>
+                  </div>
+                </>
+              </details>
+            )
+          }
+          <button data-help>Shortcuts <kbd>?</kbd></button>
+        </div>
+        <div class="text-body"><Content /></div>
+        {
+          !i && (
+            <section id="contents">
+              <>
+                <h2>Contents</h2>
+                <p>
+                  {units.length} chapters · {parent.totalMinutes} minutes
+                </p>
+                <ol>
+                  {units.map((u, j) => (
+                    <li>
+                      <a href={"/" + u.permalink}>{j ? u.title : "Overview"}</a>
+                      <p>{u.excerpt}</p>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            </section>
+          )
+        }
+        <SocialShare url={url} text={post.title} />
+        <nav class="turn" aria-label="Chapter navigation">
+          {
+            prev && (
+              <a rel="prev" href={"/" + prev.permalink}>
+                ← Previous
+                <br />
+                {prev.title}
+              </a>
+            )
+          }
+          {
+            next ? (
+              <a rel="next" href={"/" + next.permalink}>
+                Next →<br />
+                {next.title}
+              </a>
+            ) : (
+              <a href={home}>Return to overview</a>
+            )
+          }
+        </nav>
+      </ArticleBody>
+    </article>
+  </div>
+  <dialog id="keys" aria-label="Keyboard shortcuts">
+    <form method="dialog"><button class="float-right">Close ×</button></form>
+    <h2>Shortcuts</h2>
+    <p>
+      [ Previous chapter<br />] Next chapter<br />- Overview<br />Ctrl U / Ctrl
+      D Scroll half a page up / down<br />? Show shortcuts<br />Escape Close
+      menu or dialog
+    </p>
+  </dialog>
+  <template id="figure">
+    <expandable-diagram class="ed-diagram"
+      ><figure class="ed-figure">
+        <button class="ed-preview" data-diagram-open aria-haspopup="dialog"
+        ></button><figcaption class="ed-caption"></figcaption>
+      </figure>
+      <dialog class="ed-dialog">
+        <div class="ed-toolbar">
+          <a target="_blank" rel="noopener">Open original ↗</a><button
+            autofocus
+            data-diagram-close>Close ×</button>
+        </div>
+        <div class="ed-dialog-body" tabindex="0">
+          <img alt="" data-diagram-expanded />
+        </div>
+      </dialog></expandable-diagram
+    >
+  </template>
+</div>
+<style is:inline set:html={diagramStyles}></style>
+<script>
+  import "./publication"
+</script>

@@ -1,6 +1,58 @@
 import { rehypeHeadingIds } from "@astrojs/markdown-remark"
 import { toString } from "mdast-util-to-string"
 import getReadingTime from "reading-time"
+import rehypeKatex from "rehype-katex"
+import remarkGfm from "remark-gfm"
+import remarkMath from "remark-math"
+import remarkParse from "remark-parse"
+import { unified } from "unified"
+
+const equations = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
+export function chapterMath() {
+  return (tree, file) => {
+    const path = file.path?.replaceAll("\\", "/") ?? ""
+    if (
+      path.endsWith(".mdx") ||
+      (!path.includes("/content/chapter/") &&
+        file.data.astro.frontmatter.format !== "chaptered")
+    )
+      return
+    const source = String(file)
+    if (!source.includes("$")) return
+    // Preserve source offsets, including in fenced code and image descriptions.
+    const mark = "\uE000"
+    if (source.includes(mark)) throw Error("Reserved math marker")
+    let masked = source
+    function protect(node) {
+      if (
+        ["code", "inlineCode", "html", "image", "definition"].includes(
+          node.type,
+        )
+      ) {
+        const start = node.position.start.offset,
+          end = node.position.end.offset
+        masked =
+          masked.slice(0, start) +
+          masked.slice(start, end).replaceAll("$", mark) +
+          masked.slice(end)
+      } else node.children?.forEach(protect)
+    }
+    protect(tree)
+    masked = masked.replace(
+      /\\\$|\$\$|\$(?!\s)[^$\n\uE000]*?[^\s$\uE000]\$(?!\d)|\$/g,
+      (s) => (s === "$" ? mark : s),
+    )
+    const parsed = equations.parse(masked)
+    function restore(node) {
+      for (const [key, value] of Object.entries(node)) {
+        if (typeof value === "string") node[key] = value.replaceAll(mark, "$")
+      }
+      node.children?.forEach(restore)
+    }
+    restore(parsed)
+    tree.children = parsed.children
+  }
+}
 
 export function readingTimeRemarkPlugin() {
   return function (tree, file) {
@@ -77,6 +129,10 @@ export function legacyHeadingIdsRehypePlugin() {
 
 /** The site's Markdown plugins, shared by astro.config.mjs and tests. */
 export const markdownPlugins = {
-  remarkPlugins: [readingTimeRemarkPlugin],
-  rehypePlugins: [responsiveTablesRehypePlugin, legacyHeadingIdsRehypePlugin],
+  remarkPlugins: [chapterMath, readingTimeRemarkPlugin],
+  rehypePlugins: [
+    responsiveTablesRehypePlugin,
+    legacyHeadingIdsRehypePlugin,
+    () => rehypeKatex({ output: "mathml" }),
+  ],
 }
