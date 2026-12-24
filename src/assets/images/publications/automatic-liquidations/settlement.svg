@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 587" role="img" aria-labelledby="title desc">
+<title id="title">Fee and credit processing takes the most time</title><desc id="desc">Median work per 128 closes, from fee processing to the final storage flush. Disk commit is excluded.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="587" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">Fee and credit processing takes the most time</text>
+<text x="32" y="30" class="kicker" text-anchor="start">SETTLEMENT    /    128 CLOSES    /    64 MARKETS</text>
+<text x="32" y="97" class="note" text-anchor="start">Median milliseconds per batch across 16 instrumented Wasm EndBlock replays.</text>
+<rect x="300" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="300" y="133" class="note" text-anchor="middle">0</text>
+<rect x="370" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="370" y="133" class="note" text-anchor="middle">5</text>
+<rect x="440" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="440" y="133" class="note" text-anchor="middle">10</text>
+<rect x="510" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="510" y="133" class="note" text-anchor="middle">15</text>
+<rect x="580" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="580" y="133" class="note" text-anchor="middle">20</text>
+<rect x="650" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="650" y="133" class="note" text-anchor="middle">25</text>
+<rect x="720" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="720" y="133" class="note" text-anchor="middle">30</text>
+<rect x="790" y="144" width="1.00" height="305" rx="0" fill="var(--line)"/>
+<text x="790" y="133" class="note" text-anchor="middle">35</text>
+<text x="861" y="133" class="note" text-anchor="end">ms</text>
+<text x="32" y="171" class="" text-anchor="start">Fees, tiers and credits</text>
+<rect x="300" y="155" width="455.48" height="22" rx="3" fill="var(--strong)"/>
+<text x="861" y="171" class="bold" text-anchor="end">32.53</text>
+<text x="32" y="214" class="" text-anchor="start">P&amp;L and trade records</text>
+<rect x="300" y="198" width="306.92" height="22" rx="3" fill="var(--blue)"/>
+<text x="861" y="214" class="bold" text-anchor="end">21.92</text>
+<text x="32" y="257" class="" text-anchor="start">Trigger checks and context</text>
+<rect x="300" y="241" width="280.28" height="22" rx="3" fill="var(--blue)"/>
+<text x="861" y="257" class="bold" text-anchor="end">20.02</text>
+<text x="32" y="300" class="" text-anchor="start">Borrowing and open interest</text>
+<rect x="300" y="284" width="274.25" height="22" rx="3" fill="var(--blue)"/>
+<text x="861" y="300" class="bold" text-anchor="end">19.59</text>
+<text x="32" y="343" class="" text-anchor="start">Batch merging and payouts</text>
+<rect x="300" y="327" width="214.65" height="22" rx="3" fill="var(--blue)"/>
+<text x="861" y="343" class="bold" text-anchor="end">15.33</text>
+<text x="32" y="386" class="" text-anchor="start">Borrowing quote and valuation</text>
+<rect x="300" y="370" width="141.93" height="22" rx="3" fill="var(--blue)"/>
+<text x="861" y="386" class="bold" text-anchor="end">10.14</text>
+<text x="32" y="429" class="" text-anchor="start">Final storage writes</text>
+<rect x="300" y="413" width="19.29" height="22" rx="3" fill="var(--blue)"/>
+<text x="861" y="429" class="bold" text-anchor="end">1.38</text>
+<rect x="32" y="474" width="836.00" height="1" rx="0" fill="var(--line)"/>
+<text x="32" y="504" class="bold" text-anchor="start">Inside borrowing and open interest</text>
+<text x="32" y="532" class="focus" text-anchor="start">Borrowing and exposure updates   12.86 ms      /      Price impact updates   6.69 ms</text>
+<text x="32" y="563" class="note" text-anchor="start">The two detail timings are already in the fourth bar. Separately computed medians need not add up.</text>
+</svg>

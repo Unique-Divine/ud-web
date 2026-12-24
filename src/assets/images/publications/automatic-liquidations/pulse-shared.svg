@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 585" role="img" aria-labelledby="title desc">
+<title id="title">Two independent searches share one settlement batch</title><desc id="desc">Default limits in Perp. Spare attempts pass to the other class.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="585" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">Two independent searches share one settlement batch</text>
+<text x="32" y="31" class="kicker" text-anchor="start">SAI PULSE    /    ONE CALL AT ENDBLOCK</text>
+<path d="M233 194v31m-6 -6 6 6 6 -6" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<path d="M233 314v31m-6 -6 6 6 6 -6" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<path d="M667 194v31m-6 -6 6 6 6 -6" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<path d="M667 314v31m-6 -6 6 6 6 -6" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<rect x="32" y="110" width="836.00" height="80" rx="10" fill="var(--line)"/>
+<text x="450.0" y="140" class="bold" text-anchor="middle">One price snapshot for both searches</text>
+<text x="450.0" y="167" class="note" text-anchor="middle">Perp loads each market once and requests its token prices in one stamped batch.</text>
+<rect x="32" y="230" width="402.00" height="80" rx="10" fill="var(--line)"/>
+<text x="233.0" y="260" class="bold" text-anchor="middle">Ordinary orders  ·  256 inspections</text>
+<text x="233.0" y="287" class="note" text-anchor="middle">Stops, take profits and conditional entries</text>
+<rect x="466" y="230" width="402.00" height="80" rx="10" fill="var(--line)"/>
+<text x="667.0" y="260" class="bold" text-anchor="middle">LIQ  ·  256 inspections</text>
+<text x="667.0" y="287" class="note" text-anchor="middle">64 live refreshes, then up to 192 price ranks</text>
+<rect x="32" y="350" width="836.00" height="80" rx="10" fill="var(--line)"/>
+<text x="450.0" y="380" class="bold" text-anchor="middle">One settlement batch  ·  128 attempts</text>
+<text x="450.0" y="407" class="note" text-anchor="middle">Merge by trader and trade ID. Recheck each trade before executing it.</text>
+<text x="32" y="469" class="bold" text-anchor="start">When both queues are full</text>
+<rect x="32" y="486" width="418.00" height="10" rx="3" fill="var(--mid)"/>
+<rect x="450" y="486" width="418.00" height="10" rx="3" fill="var(--strong)"/>
+<text x="32" y="525" class="focus" text-anchor="start">64 ordinary attempts</text>
+<text x="868" y="525" class="focus" text-anchor="end">64 LIQ attempts</text>
+<text x="32" y="560" class="note" text-anchor="start">If only 20 ordinary orders qualify, LIQ can use up to 108 attempts.</text>
+</svg>

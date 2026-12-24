@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+<title id="title">Work Continues After EndBlock</title><desc id="desc">The validator applies cached writes and calculates a new state hash before it commits the block.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="410" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">Work Continues After EndBlock</text>
+<text x="32" y="30" class="kicker" text-anchor="start">CRANELIFT    /    COST BY STAGE</text>
+<text x="32" y="99" class="note" text-anchor="start">Each column reports its own median in milliseconds. The total uses the sum within each block.</text>
+<text x="32" y="144" class="bold" text-anchor="start">Refreshes</text>
+<text x="180" y="144" class="bold" text-anchor="start">EndBlock</text>
+<text x="365" y="144" class="bold" text-anchor="start">Apply and hash</text>
+<text x="557" y="144" class="bold" text-anchor="start">Commit</text>
+<text x="864" y="144" class="bold" text-anchor="end">Total</text>
+<text x="32" y="186" class="bold" text-anchor="start">0</text>
+<rect x="180" y="172" width="29.64" height="17" rx="2" fill="var(--strong)"/>
+<text x="345" y="186" class="" text-anchor="end">8.37</text>
+<rect x="365" y="172" width="0.42" height="17" rx="2" fill="var(--mid)"/>
+<text x="530" y="186" class="" text-anchor="end">0.12</text>
+<rect x="557" y="172" width="8.29" height="17" rx="2" fill="var(--blue)"/>
+<text x="722" y="186" class="" text-anchor="end">2.34</text>
+<text x="864" y="186" class="focus" text-anchor="end">10.86</text>
+<text x="32" y="234" class="bold" text-anchor="start">64</text>
+<rect x="180" y="220" width="40.38" height="17" rx="2" fill="var(--strong)"/>
+<text x="345" y="234" class="" text-anchor="end">11.41</text>
+<rect x="365" y="220" width="5.53" height="17" rx="2" fill="var(--mid)"/>
+<text x="530" y="234" class="" text-anchor="end">1.56</text>
+<rect x="557" y="220" width="15.41" height="17" rx="2" fill="var(--blue)"/>
+<text x="722" y="234" class="" text-anchor="end">4.35</text>
+<text x="864" y="234" class="focus" text-anchor="end">17.08</text>
+<text x="32" y="282" class="bold" text-anchor="start">128</text>
+<rect x="180" y="268" width="49.58" height="17" rx="2" fill="var(--strong)"/>
+<text x="345" y="282" class="" text-anchor="end">14.01</text>
+<rect x="365" y="268" width="7.48" height="17" rx="2" fill="var(--mid)"/>
+<text x="530" y="282" class="" text-anchor="end">2.11</text>
+<rect x="557" y="268" width="15.39" height="17" rx="2" fill="var(--blue)"/>
+<text x="722" y="282" class="" text-anchor="end">4.35</text>
+<text x="864" y="282" class="focus" text-anchor="end">21.18</text>
+<text x="32" y="330" class="bold" text-anchor="start">256</text>
+<rect x="180" y="316" width="70.19" height="17" rx="2" fill="var(--strong)"/>
+<text x="345" y="330" class="" text-anchor="end">19.83</text>
+<rect x="365" y="316" width="11.54" height="17" rx="2" fill="var(--mid)"/>
+<text x="530" y="330" class="" text-anchor="end">3.26</text>
+<rect x="557" y="316" width="17.76" height="17" rx="2" fill="var(--blue)"/>
+<text x="722" y="330" class="" text-anchor="end">5.02</text>
+<text x="864" y="330" class="focus" text-anchor="end">28.62</text>
+<text x="32" y="378" class="bold" text-anchor="start">512</text>
+<rect x="180" y="364" width="110.00" height="17" rx="2" fill="var(--strong)"/>
+<text x="345" y="378" class="" text-anchor="end">31.07</text>
+<rect x="365" y="364" width="19.47" height="17" rx="2" fill="var(--mid)"/>
+<text x="530" y="378" class="" text-anchor="end">5.50</text>
+<rect x="557" y="364" width="54.13" height="17" rx="2" fill="var(--blue)"/>
+<text x="722" y="378" class="" text-anchor="end">15.29</text>
+<text x="864" y="378" class="focus" text-anchor="end">52.11</text>
+</svg>

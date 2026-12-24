@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">The same six trades, ordered two ways</title><desc id="desc">At $100, B, D and F qualify. Sorting by descending long threshold puts those three together.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="440" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">The same six trades, ordered two ways</text>
+<text x="32" y="30" class="kicker" text-anchor="start">DISCOVERY    /    ONE MARKET    /    SIX LONGS</text>
+<text x="32" y="96" class="note" text-anchor="start">Oracle price  $100     •     A long qualifies when its liquidation price is at least $100.</text>
+<text x="32" y="154" class="bold" text-anchor="start">Live trade keys</text>
+<text x="32" y="177" class="note" text-anchor="start">Key order</text>
+<rect x="191" y="124" width="103.00" height="81" rx="7" fill="var(--line)"/>
+<rect x="193" y="126" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="242" y="151" class="note" text-anchor="middle">Trade A</text>
+<text x="242" y="182" class="price" text-anchor="middle">$95</text>
+<rect x="305" y="124" width="103.00" height="81" rx="7" fill="var(--strong)"/>
+<rect x="307" y="126" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="356" y="151" class="focus" text-anchor="middle">Trade B</text>
+<text x="356" y="182" class="price" text-anchor="middle">$112</text>
+<rect x="419" y="124" width="103.00" height="81" rx="7" fill="var(--line)"/>
+<rect x="421" y="126" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="470" y="151" class="note" text-anchor="middle">Trade C</text>
+<text x="470" y="182" class="price" text-anchor="middle">$80</text>
+<rect x="533" y="124" width="103.00" height="81" rx="7" fill="var(--strong)"/>
+<rect x="535" y="126" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="584" y="151" class="focus" text-anchor="middle">Trade D</text>
+<text x="584" y="182" class="price" text-anchor="middle">$105</text>
+<rect x="647" y="124" width="103.00" height="81" rx="7" fill="var(--line)"/>
+<rect x="649" y="126" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="698" y="151" class="note" text-anchor="middle">Trade E</text>
+<text x="698" y="182" class="price" text-anchor="middle">$65</text>
+<rect x="761" y="124" width="103.00" height="81" rx="7" fill="var(--strong)"/>
+<rect x="763" y="126" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="812" y="151" class="focus" text-anchor="middle">Trade F</text>
+<text x="812" y="182" class="price" text-anchor="middle">$101</text>
+<text x="32" y="285" class="bold" text-anchor="start">Price index</text>
+<text x="32" y="308" class="note" text-anchor="start">Highest first</text>
+<rect x="191" y="255" width="103.00" height="81" rx="7" fill="var(--strong)"/>
+<rect x="193" y="257" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="242" y="282" class="focus" text-anchor="middle">Trade B</text>
+<text x="242" y="313" class="price" text-anchor="middle">$112</text>
+<rect x="305" y="255" width="103.00" height="81" rx="7" fill="var(--strong)"/>
+<rect x="307" y="257" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="356" y="282" class="focus" text-anchor="middle">Trade D</text>
+<text x="356" y="313" class="price" text-anchor="middle">$105</text>
+<rect x="419" y="255" width="103.00" height="81" rx="7" fill="var(--strong)"/>
+<rect x="421" y="257" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="470" y="282" class="focus" text-anchor="middle">Trade F</text>
+<text x="470" y="313" class="price" text-anchor="middle">$101</text>
+<rect x="533" y="255" width="103.00" height="81" rx="7" fill="var(--line)"/>
+<rect x="535" y="257" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="584" y="282" class="note" text-anchor="middle">Trade A</text>
+<text x="584" y="313" class="price" text-anchor="middle">$95</text>
+<rect x="647" y="255" width="103.00" height="81" rx="7" fill="var(--line)"/>
+<rect x="649" y="257" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="698" y="282" class="note" text-anchor="middle">Trade C</text>
+<text x="698" y="313" class="price" text-anchor="middle">$80</text>
+<rect x="761" y="255" width="103.00" height="81" rx="7" fill="var(--line)"/>
+<rect x="763" y="257" width="99.00" height="77" rx="6" fill="var(--bg)"/>
+<text x="812" y="282" class="note" text-anchor="middle">Trade E</text>
+<text x="812" y="313" class="price" text-anchor="middle">$65</text>
+<path d="M527 237v112" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="191" y="363" class="focus" text-anchor="start">Recheck B, D and F</text>
+<text x="540" y="363" class="note" text-anchor="start">Outside the price range</text>
+<rect x="32" y="387" width="836.00" height="1" rx="0" fill="var(--line)"/>
+<text x="32" y="417" class="note" text-anchor="start">Fresh thresholds, no drift padding. A separate refresh pass can still visit healthy trades.</text>
+</svg>

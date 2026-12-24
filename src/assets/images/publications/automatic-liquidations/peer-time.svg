@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 568" role="img" aria-labelledby="title desc">
+<title id="title">Optimized Lazy saved time at all three workloads</title><desc id="desc">Exhaustive Batch and Optimized Lazy at zero, ten and 128 eligible positions.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="568" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">Optimized Lazy saved time at all three workloads</text>
+<text x="32" y="30" class="kicker" text-anchor="start">CRANELIFT    /    3,072 LIVE POSITIONS    /    64 MARKETS</text>
+<text x="32" y="101" class="note" text-anchor="start">Median EndBlock time in milliseconds, including discovery and any successful closes.</text>
+<text x="32" y="151" class="bold" text-anchor="start">Closes</text>
+<text x="865" y="151" class="bold" text-anchor="end">Time</text>
+<rect x="258.0" y="165" width="1.00" height="290" rx="0" fill="var(--line)"/>
+<text x="258.0" y="151" class="note" text-anchor="middle">0</text>
+<rect x="342.0" y="165" width="1.00" height="290" rx="0" fill="var(--line)"/>
+<text x="342.0" y="151" class="note" text-anchor="middle">20</text>
+<rect x="426.0" y="165" width="1.00" height="290" rx="0" fill="var(--line)"/>
+<text x="426.0" y="151" class="note" text-anchor="middle">40</text>
+<rect x="510.0" y="165" width="1.00" height="290" rx="0" fill="var(--line)"/>
+<text x="510.0" y="151" class="note" text-anchor="middle">60</text>
+<rect x="594.0" y="165" width="1.00" height="290" rx="0" fill="var(--line)"/>
+<text x="594.0" y="151" class="note" text-anchor="middle">80</text>
+<rect x="678.0" y="165" width="1.00" height="290" rx="0" fill="var(--line)"/>
+<text x="678.0" y="151" class="note" text-anchor="middle">100</text>
+<rect x="762.0" y="165" width="1.00" height="290" rx="0" fill="var(--line)"/>
+<text x="762.0" y="151" class="note" text-anchor="middle">120</text>
+<text x="32" y="221" class="price" text-anchor="start">0</text>
+<text x="102" y="206" class="bold" text-anchor="start">Full Batch</text>
+<rect x="258" y="190" width="158.16" height="22" rx="3" fill="var(--mid)"/>
+<text x="865" y="206" class="bold" text-anchor="end">37.66 ms</text>
+<text x="102" y="240" class="bold" text-anchor="start">Optimized Lazy</text>
+<rect x="258" y="224" width="39.49" height="22" rx="3" fill="var(--strong)"/>
+<text x="865" y="240" class="bold" text-anchor="end">9.40 ms</text>
+<text x="32" y="321" class="price" text-anchor="start">10</text>
+<text x="102" y="306" class="bold" text-anchor="start">Full Batch</text>
+<rect x="258" y="290" width="179.90" height="22" rx="3" fill="var(--mid)"/>
+<text x="865" y="306" class="bold" text-anchor="end">42.83 ms</text>
+<text x="102" y="340" class="bold" text-anchor="start">Optimized Lazy</text>
+<rect x="258" y="324" width="52.02" height="22" rx="3" fill="var(--strong)"/>
+<text x="865" y="340" class="bold" text-anchor="end">12.38 ms</text>
+<text x="32" y="421" class="price" text-anchor="start">128</text>
+<text x="102" y="406" class="bold" text-anchor="start">Full Batch</text>
+<rect x="258" y="390" width="462.35" height="22" rx="3" fill="var(--mid)"/>
+<text x="865" y="406" class="bold" text-anchor="end">110.08 ms</text>
+<text x="102" y="440" class="bold" text-anchor="start">Optimized Lazy</text>
+<rect x="258" y="424" width="288.84" height="22" rx="3" fill="var(--strong)"/>
+<text x="865" y="440" class="bold" text-anchor="end">68.77 ms</text>
+<rect x="32" y="480" width="836.00" height="1" rx="0" fill="var(--line)"/>
+<text x="32" y="512" class="note" text-anchor="start">Both methods closed every eligible trade. Each bar summarizes 20 warm replays.</text>
+<text x="32" y="539" class="note" text-anchor="start">No competing orders. The timer excludes state commit and consensus.</text>
+</svg>

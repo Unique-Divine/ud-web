@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="345.6pt" viewBox="0 0 720 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>When Does Batch Catch Up?</title><desc>Laptop   /   512 longs   /   30 paired observations per point   /   Positive values favor Optimized Lazy</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>When Does Batch Catch Up?</dc:title>
+    <dc:description>Laptop   /   512 longs   /   30 paired observations per point   /   Positive values favor Optimized Lazy</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="tradeoffs-figure_1">
+  <g id="tradeoffs-patch_1">
+   <path d="M 0 345.6
+L 720 345.6
+L 720 0
+L 0 0
+z
+" style="fill: #f7f5ef"/>
+  </g>
+  <g id="tradeoffs-axes_1">
+   <g id="tradeoffs-patch_2">
+    <path d="M 72 290.304
+L 336.615385 290.304
+L 336.615385 100.224
+L 72 100.224
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="tradeoffs-matplotlib.axis_1">
+    <g id="tradeoffs-xtick_1">
+     <g id="tradeoffs-line2d_1">
+      <defs>
+       <path id="tradeoffs-m98bacdc65a" d="M 0 0
+L 0 3.5
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="84.027972" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="84.027972" y="304.902437" transform="rotate(-0 84.027972 304.902437)">0</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_2">
+     <g id="tradeoffs-line2d_2">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="132.13986" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="132.13986" y="304.902437" transform="rotate(-0 132.13986 304.902437)">20</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_3">
+     <g id="tradeoffs-line2d_3">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="180.251748" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="180.251748" y="304.902437" transform="rotate(-0 180.251748 304.902437)">40</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_4">
+     <g id="tradeoffs-line2d_4">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="228.363636" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="228.363636" y="304.902437" transform="rotate(-0 228.363636 304.902437)">60</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_5">
+     <g id="tradeoffs-line2d_5">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="276.475524" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="276.475524" y="304.902437" transform="rotate(-0 276.475524 304.902437)">80</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_6">
+     <g id="tradeoffs-line2d_6">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="324.587413" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="324.587413" y="304.902437" transform="rotate(-0 324.587413 304.902437)">100</text>
+     </g>
+    </g>
+    <g id="tradeoffs-text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="204.307692" y="318.580562" transform="rotate(-0 204.307692 318.580562)">Administrative repairs per block</text>
+    </g>
+   </g>
+   <g id="tradeoffs-matplotlib.axis_2">
+    <g id="tradeoffs-ytick_1">
+     <g id="tradeoffs-line2d_7">
+      <defs>
+       <path id="tradeoffs-m1eb8012289" d="M 0 0
+L -3.5 0
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="72" y="272.043899" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="65" y="275.843118" transform="rotate(-0 65 275.843118)">−400</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_2">
+     <g id="tradeoffs-line2d_8">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="72" y="234.511564" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="65" y="238.310782" transform="rotate(-0 65 238.310782)">−200</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_3">
+     <g id="tradeoffs-line2d_9">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="72" y="196.979228" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="65" y="200.778446" transform="rotate(-0 65 200.778446)">0</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_4">
+     <g id="tradeoffs-line2d_10">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="72" y="159.446892" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="65" y="163.246111" transform="rotate(-0 65 163.246111)">200</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_5">
+     <g id="tradeoffs-line2d_11">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="72" y="121.914556" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="65" y="125.713775" transform="rotate(-0 65 125.713775)">400</text>
+     </g>
+    </g>
+    <g id="tradeoffs-text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="31.453125" y="195.264" transform="rotate(-90 31.453125 195.264)">µs saved per block by indexing</text>
+    </g>
+   </g>
+   <g id="tradeoffs-line2d_12">
+    <path d="M 72 196.979228
+L 336.615385 196.979228
+" clip-path="url(#tradeoffs-p4288c02e20)" style="fill: none; stroke: #202f36; stroke-linecap: square"/>
+   </g>
+   <g id="tradeoffs-LineCollection_1">
+    <path d="M 84.027972 118.364185
+L 84.027972 108.864
+" clip-path="url(#tradeoffs-p4288c02e20)" style="fill: none; stroke: #007765; stroke-width: 1.5"/>
+    <path d="M 86.433566 121.14458
+L 86.433566 118.378447
+" clip-path="url(#tradeoffs-p4288c02e20)" style="fill: none; stroke: #007765; stroke-width: 1.5"/>
+    <path d="M 108.083916 139.392239
+L 108.083916 123.344163
+" clip-path="url(#tradeoffs-p4288c02e20)" style="fill: none; stroke: #007765; stroke-width: 1.5"/>
+    <path d="M 204.307692 197.130671
+L 204.307692 187.005197
+" clip-path="url(#tradeoffs-p4288c02e20)" style="fill: none; stroke: #007765; stroke-width: 1.5"/>
+    <path d="M 324.587413 281.664
+L 324.587413 263.015308
+" clip-path="url(#tradeoffs-p4288c02e20)" style="fill: none; stroke: #007765; stroke-width: 1.5"/>
+   </g>
+   <g id="tradeoffs-line2d_13">
+    <defs>
+     <path id="tradeoffs-m47ff221117" d="M 4 0
+L -4 -0
+" style="stroke: #007765"/>
+    </defs>
+    <g clip-path="url(#tradeoffs-p4288c02e20)">
+     <use xlink:href="#tradeoffs-m47ff221117" x="84.027972" y="118.364185" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="86.433566" y="121.14458" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="108.083916" y="139.392239" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="204.307692" y="197.130671" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="324.587413" y="281.664" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="tradeoffs-line2d_14">
+    <g clip-path="url(#tradeoffs-p4288c02e20)">
+     <use xlink:href="#tradeoffs-m47ff221117" x="84.027972" y="108.864" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="86.433566" y="118.378447" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="108.083916" y="123.344163" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="204.307692" y="187.005197" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m47ff221117" x="324.587413" y="263.015308" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="tradeoffs-line2d_15">
+    <defs>
+     <path id="tradeoffs-m65fefe5f77" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #007765"/>
+    </defs>
+    <g clip-path="url(#tradeoffs-p4288c02e20)">
+     <use xlink:href="#tradeoffs-m65fefe5f77" x="84.027972" y="113.614092" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m65fefe5f77" x="86.433566" y="119.761514" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m65fefe5f77" x="108.083916" y="131.368201" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m65fefe5f77" x="204.307692" y="192.067934" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-m65fefe5f77" x="324.587413" y="272.339654" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="tradeoffs-patch_3">
+    <path d="M 72 290.304
+L 72 100.224
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="tradeoffs-patch_4">
+    <path d="M 72 290.304
+L 336.615385 290.304
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="tradeoffs-text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="204.307692" y="94.224" transform="rotate(-0 204.307692 94.224)">Median saving and absolute deviation</text>
+   </g>
+  </g>
+  <g id="tradeoffs-axes_2">
+   <g id="tradeoffs-patch_5">
+    <path d="M 426.584615 290.304
+L 691.2 290.304
+L 691.2 100.224
+L 426.584615 100.224
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="tradeoffs-matplotlib.axis_3">
+    <g id="tradeoffs-xtick_7">
+     <g id="tradeoffs-line2d_16">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="438.612587" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="438.612587" y="304.902437" transform="rotate(-0 438.612587 304.902437)">0</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_8">
+     <g id="tradeoffs-line2d_17">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="486.724476" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="486.724476" y="304.902437" transform="rotate(-0 486.724476 304.902437)">20</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_9">
+     <g id="tradeoffs-line2d_18">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="534.836364" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="534.836364" y="304.902437" transform="rotate(-0 534.836364 304.902437)">40</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_10">
+     <g id="tradeoffs-line2d_19">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="582.948252" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="582.948252" y="304.902437" transform="rotate(-0 582.948252 304.902437)">60</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_11">
+     <g id="tradeoffs-line2d_20">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="631.06014" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="631.06014" y="304.902437" transform="rotate(-0 631.06014 304.902437)">80</text>
+     </g>
+    </g>
+    <g id="tradeoffs-xtick_12">
+     <g id="tradeoffs-line2d_21">
+      <g>
+       <use xlink:href="#tradeoffs-m98bacdc65a" x="679.172028" y="290.304" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="679.172028" y="304.902437" transform="rotate(-0 679.172028 304.902437)">100</text>
+     </g>
+    </g>
+    <g id="tradeoffs-text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="558.892308" y="318.580562" transform="rotate(-0 558.892308 318.580562)">Eligible share of 512 positions (%)</text>
+    </g>
+   </g>
+   <g id="tradeoffs-matplotlib.axis_4">
+    <g id="tradeoffs-ytick_6">
+     <g id="tradeoffs-line2d_22">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="426.584615" y="270.094172" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="419.584615" y="273.893391" transform="rotate(-0 419.584615 273.893391)">0</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_7">
+     <g id="tradeoffs-line2d_23">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="426.584615" y="237.667387" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_23">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="419.584615" y="241.466606" transform="rotate(-0 419.584615 241.466606)">20</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_8">
+     <g id="tradeoffs-line2d_24">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="426.584615" y="205.240603" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_24">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="419.584615" y="209.039822" transform="rotate(-0 419.584615 209.039822)">40</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_9">
+     <g id="tradeoffs-line2d_25">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="426.584615" y="172.813818" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_25">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="419.584615" y="176.613037" transform="rotate(-0 419.584615 176.613037)">60</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_10">
+     <g id="tradeoffs-line2d_26">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="426.584615" y="140.387034" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_26">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="419.584615" y="144.186253" transform="rotate(-0 419.584615 144.186253)">80</text>
+     </g>
+    </g>
+    <g id="tradeoffs-ytick_11">
+     <g id="tradeoffs-line2d_27">
+      <g>
+       <use xlink:href="#tradeoffs-m1eb8012289" x="426.584615" y="107.960249" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="tradeoffs-text_27">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="419.584615" y="111.759468" transform="rotate(-0 419.584615 111.759468)">100</text>
+     </g>
+    </g>
+    <g id="tradeoffs-text_28">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="394.417428" y="195.264" transform="rotate(-90 394.417428 195.264)">Time saved vs. batch (%)</text>
+    </g>
+   </g>
+   <g id="tradeoffs-line2d_28">
+    <path d="M 438.612587 108.864
+L 439.08243 109.7767
+L 440.022115 110.416951
+L 440.961801 111.106669
+L 443.311014 112.79317
+L 450.828497 118.051805
+L 462.574563 126.0256
+L 498.752448 151.138426
+L 558.892308 193.617676
+L 619.032168 236.843261
+L 679.172028 279.977904
+" clip-path="url(#tradeoffs-p438a89fb49)" style="fill: none; stroke: #315eac; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="tradeoffs-m9dd74a7851" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: #315eac"/>
+    </defs>
+    <g clip-path="url(#tradeoffs-p438a89fb49)">
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="438.612587" y="108.864" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="439.08243" y="109.7767" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="440.022115" y="110.416951" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="440.961801" y="111.106669" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="443.311014" y="112.79317" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="450.828497" y="118.051805" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="462.574563" y="126.0256" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="498.752448" y="151.138426" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="558.892308" y="193.617676" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="619.032168" y="236.843261" style="fill: #315eac; stroke: #315eac"/>
+     <use xlink:href="#tradeoffs-m9dd74a7851" x="679.172028" y="279.977904" style="fill: #315eac; stroke: #315eac"/>
+    </g>
+   </g>
+   <g id="tradeoffs-line2d_29">
+    <path d="M 438.612587 126.804605
+L 439.08243 127.729774
+L 440.022115 128.583765
+L 440.961801 129.535443
+L 443.311014 131.418418
+L 450.828497 138.152715
+L 462.574563 148.726587
+L 498.752448 172.279263
+L 558.892308 207.897021
+L 619.032168 246.35736
+L 679.172028 281.664
+" clip-path="url(#tradeoffs-p438a89fb49)" style="fill: none; stroke: #007765; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="tradeoffs-me1068ca576" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: #007765"/>
+    </defs>
+    <g clip-path="url(#tradeoffs-p438a89fb49)">
+     <use xlink:href="#tradeoffs-me1068ca576" x="438.612587" y="126.804605" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="439.08243" y="127.729774" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="440.022115" y="128.583765" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="440.961801" y="129.535443" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="443.311014" y="131.418418" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="450.828497" y="138.152715" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="462.574563" y="148.726587" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="498.752448" y="172.279263" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="558.892308" y="207.897021" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="619.032168" y="246.35736" style="fill: #007765; stroke: #007765"/>
+     <use xlink:href="#tradeoffs-me1068ca576" x="679.172028" y="281.664" style="fill: #007765; stroke: #007765"/>
+    </g>
+   </g>
+   <g id="tradeoffs-line2d_30">
+    <path d="M 426.584615 270.094172
+L 691.2 270.094172
+" clip-path="url(#tradeoffs-p438a89fb49)" style="fill: none; stroke: #202f36; stroke-linecap: square"/>
+   </g>
+   <g id="tradeoffs-patch_6">
+    <path d="M 426.584615 290.304
+L 426.584615 100.224
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="tradeoffs-patch_7">
+    <path d="M 426.584615 290.304
+L 691.2 290.304
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="tradeoffs-text_29">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="558.892308" y="94.224" transform="rotate(-0 558.892308 94.224)">Uncapped discovery with fresh ranks</text>
+   </g>
+   <g id="tradeoffs-legend_1">
+    <g id="tradeoffs-line2d_31">
+     <path d="M 597.60625 113.322437
+L 607.60625 113.322437
+L 617.60625 113.322437
+" style="fill: none; stroke: #315eac; stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#tradeoffs-m9dd74a7851" x="607.60625" y="113.322437" style="fill: #315eac; stroke: #315eac"/>
+     </g>
+    </g>
+    <g id="tradeoffs-text_30">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="625.60625" y="116.822437" transform="rotate(-0 625.60625 116.822437)">1 market</text>
+    </g>
+    <g id="tradeoffs-line2d_32">
+     <path d="M 597.60625 128.000562
+L 607.60625 128.000562
+L 617.60625 128.000562
+" style="fill: none; stroke: #007765; stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#tradeoffs-me1068ca576" x="607.60625" y="128.000562" style="fill: #007765; stroke: #007765"/>
+     </g>
+    </g>
+    <g id="tradeoffs-text_31">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="625.60625" y="131.500562" transform="rotate(-0 625.60625 131.500562)">64 markets</text>
+    </g>
+   </g>
+  </g>
+  <g id="tradeoffs-text_32">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="27.648" transform="rotate(-0 39.6 27.648)">When Does Batch Catch Up?</text>
+  </g>
+  <g id="tradeoffs-text_33">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="50.112" transform="rotate(-0 39.6 50.112)">Laptop   /   512 longs   /   30 paired observations per point   /   Positive values favor Optimized Lazy</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="tradeoffs-p4288c02e20">
+   <rect x="72" y="100.224" width="264.615385" height="190.08"/>
+  </clipPath>
+  <clipPath id="tradeoffs-p438a89fb49">
+   <rect x="426.584615" y="100.224" width="264.615385" height="190.08"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="352.8pt" viewBox="0 0 720 352.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>How Does the Number of Markets Affect Cost?</title><desc>Laptop   /   Optimized Lazy   /   Uncapped native discovery   /   64 configured markets   /   30 samples</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>How Does the Number of Markets Affect Cost?</dc:title>
+    <dc:description>Laptop   /   Optimized Lazy   /   Uncapped native discovery   /   64 configured markets   /   30 samples</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="markets-figure_1">
+  <g id="markets-patch_1">
+   <path d="M 0 352.8
+L 720 352.8
+L 720 0
+L 0 0
+z
+" style="fill: #f7f5ef"/>
+  </g>
+  <g id="markets-axes_1">
+   <g id="markets-patch_2">
+    <path d="M 64.8 271.656
+L 366.514286 271.656
+L 366.514286 102.312
+L 64.8 102.312
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="markets-matplotlib.axis_1">
+    <g id="markets-xtick_1">
+     <g id="markets-line2d_1">
+      <defs>
+       <path id="markets-mdb0b63eb3b" d="M 0 0
+L 0 3.5
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="78.514286" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="78.514286" y="286.254437" transform="rotate(-0 78.514286 286.254437)">1</text>
+     </g>
+    </g>
+    <g id="markets-xtick_2">
+     <g id="markets-line2d_2">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="124.228571" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="124.228571" y="286.254437" transform="rotate(-0 124.228571 286.254437)">2</text>
+     </g>
+    </g>
+    <g id="markets-xtick_3">
+     <g id="markets-line2d_3">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="169.942857" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="169.942857" y="286.254437" transform="rotate(-0 169.942857 286.254437)">4</text>
+     </g>
+    </g>
+    <g id="markets-xtick_4">
+     <g id="markets-line2d_4">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="215.657143" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="215.657143" y="286.254437" transform="rotate(-0 215.657143 286.254437)">8</text>
+     </g>
+    </g>
+    <g id="markets-xtick_5">
+     <g id="markets-line2d_5">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="261.371429" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="261.371429" y="286.254437" transform="rotate(-0 261.371429 286.254437)">16</text>
+     </g>
+    </g>
+    <g id="markets-xtick_6">
+     <g id="markets-line2d_6">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="307.085714" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="307.085714" y="286.254437" transform="rotate(-0 307.085714 286.254437)">32</text>
+     </g>
+    </g>
+    <g id="markets-xtick_7">
+     <g id="markets-line2d_7">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="352.8" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="352.8" y="286.254437" transform="rotate(-0 352.8 286.254437)">64</text>
+     </g>
+    </g>
+    <g id="markets-text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="215.657143" y="299.932563" transform="rotate(-0 215.657143 299.932563)">Occupied markets</text>
+    </g>
+   </g>
+   <g id="markets-matplotlib.axis_2">
+    <g id="markets-ytick_1">
+     <g id="markets-line2d_8">
+      <path d="M 64.8 266.518284
+L 366.514286 266.518284
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_9">
+      <defs>
+       <path id="markets-m30b65d6c69" d="M 0 0
+L -3.5 0
+" style="stroke: #202f36; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="64.8" y="266.518284" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="270.317502" transform="rotate(-0 57.8 270.317502)">0</text>
+     </g>
+    </g>
+    <g id="markets-ytick_2">
+     <g id="markets-line2d_10">
+      <path d="M 64.8 230.110531
+L 366.514286 230.110531
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_11">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="64.8" y="230.110531" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="233.909749" transform="rotate(-0 57.8 233.909749)">200</text>
+     </g>
+    </g>
+    <g id="markets-ytick_3">
+     <g id="markets-line2d_12">
+      <path d="M 64.8 193.702778
+L 366.514286 193.702778
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_13">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="64.8" y="193.702778" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="197.501996" transform="rotate(-0 57.8 197.501996)">400</text>
+     </g>
+    </g>
+    <g id="markets-ytick_4">
+     <g id="markets-line2d_14">
+      <path d="M 64.8 157.295025
+L 366.514286 157.295025
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_15">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="64.8" y="157.295025" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="161.094244" transform="rotate(-0 57.8 161.094244)">600</text>
+     </g>
+    </g>
+    <g id="markets-ytick_5">
+     <g id="markets-line2d_16">
+      <path d="M 64.8 120.887272
+L 366.514286 120.887272
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_17">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="64.8" y="120.887272" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #202f36" x="57.8" y="124.686491" transform="rotate(-0 57.8 124.686491)">800</text>
+     </g>
+    </g>
+    <g id="markets-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="32.632812" y="186.984" transform="rotate(-90 32.632812 186.984)">Median µs per sweep</text>
+    </g>
+   </g>
+   <g id="markets-line2d_18">
+    <path d="M 78.514286 263.78306
+L 124.228571 263.958545
+L 169.942857 262.588431
+L 215.657143 259.829542
+L 261.371429 254.240679
+L 307.085714 243.792837
+L 352.8 218.895759
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #805246; stroke-width: 1.3; stroke-linecap: square"/>
+    <defs>
+     <path id="markets-m676cedb092" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #805246"/>
+    </defs>
+    <g clip-path="url(#markets-p07addb1e02)">
+     <use xlink:href="#markets-m676cedb092" x="78.514286" y="263.78306" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="124.228571" y="263.958545" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="169.942857" y="262.588431" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="215.657143" y="259.829542" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="261.371429" y="254.240679" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="307.085714" y="243.792837" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="352.8" y="218.895759" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="markets-line2d_19">
+    <path d="M 78.514286 262.929844
+L 124.228571 261.920166
+L 169.942857 260.858243
+L 215.657143 257.587371
+L 261.371429 252.244988
+L 307.085714 241.967717
+L 352.8 221.271274
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #315eac; stroke-width: 1.3; stroke-linecap: square"/>
+    <defs>
+     <path id="markets-m70d6e0abcf" d="M -3 3
+L 3 3
+L 3 -3
+L -3 -3
+z
+" style="stroke: #315eac; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#markets-p07addb1e02)">
+     <use xlink:href="#markets-m70d6e0abcf" x="78.514286" y="262.929844" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="124.228571" y="261.920166" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="169.942857" y="260.858243" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="215.657143" y="257.587371" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="261.371429" y="252.244988" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="307.085714" y="241.967717" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="352.8" y="221.271274" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="markets-line2d_20">
+    <path d="M 78.514286 187.500717
+L 124.228571 186.453175
+L 169.942857 183.608819
+L 215.657143 179.290405
+L 261.371429 170.767077
+L 307.085714 143.244454
+L 352.8 124.425104
+" clip-path="url(#markets-p07addb1e02)" style="fill: none; stroke: #007765; stroke-width: 1.3; stroke-linecap: square"/>
+    <defs>
+     <path id="markets-m06693ec233" d="M 0 -3
+L -3 3
+L 3 3
+z
+" style="stroke: #007765; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#markets-p07addb1e02)">
+     <use xlink:href="#markets-m06693ec233" x="78.514286" y="187.500717" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="124.228571" y="186.453175" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="169.942857" y="183.608819" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="215.657143" y="179.290405" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="261.371429" y="170.767077" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="307.085714" y="143.244454" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="352.8" y="124.425104" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="markets-patch_3">
+    <path d="M 64.8 271.656
+L 64.8 102.312
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="markets-patch_4">
+    <path d="M 64.8 271.656
+L 366.514286 271.656
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="markets-text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="215.657143" y="96.312" transform="rotate(-0 215.657143 96.312)">5,000 positions</text>
+   </g>
+  </g>
+  <g id="markets-axes_2">
+   <g id="markets-patch_5">
+    <path d="M 396.685714 271.656
+L 698.4 271.656
+L 698.4 102.312
+L 396.685714 102.312
+z
+" style="fill: #f7f5ef"/>
+   </g>
+   <g id="markets-matplotlib.axis_3">
+    <g id="markets-xtick_8">
+     <g id="markets-line2d_21">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="410.4" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="410.4" y="286.254437" transform="rotate(-0 410.4 286.254437)">1</text>
+     </g>
+    </g>
+    <g id="markets-xtick_9">
+     <g id="markets-line2d_22">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="456.114286" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="456.114286" y="286.254437" transform="rotate(-0 456.114286 286.254437)">2</text>
+     </g>
+    </g>
+    <g id="markets-xtick_10">
+     <g id="markets-line2d_23">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="501.828571" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="501.828571" y="286.254437" transform="rotate(-0 501.828571 286.254437)">4</text>
+     </g>
+    </g>
+    <g id="markets-xtick_11">
+     <g id="markets-line2d_24">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="547.542857" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="547.542857" y="286.254437" transform="rotate(-0 547.542857 286.254437)">8</text>
+     </g>
+    </g>
+    <g id="markets-xtick_12">
+     <g id="markets-line2d_25">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="593.257143" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="593.257143" y="286.254437" transform="rotate(-0 593.257143 286.254437)">16</text>
+     </g>
+    </g>
+    <g id="markets-xtick_13">
+     <g id="markets-line2d_26">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="638.971429" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="638.971429" y="286.254437" transform="rotate(-0 638.971429 286.254437)">32</text>
+     </g>
+    </g>
+    <g id="markets-xtick_14">
+     <g id="markets-line2d_27">
+      <g>
+       <use xlink:href="#markets-mdb0b63eb3b" x="684.685714" y="271.656" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="markets-text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="684.685714" y="286.254437" transform="rotate(-0 684.685714 286.254437)">64</text>
+     </g>
+    </g>
+    <g id="markets-text_23">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="547.542857" y="299.932563" transform="rotate(-0 547.542857 299.932563)">Occupied markets</text>
+    </g>
+   </g>
+   <g id="markets-matplotlib.axis_4">
+    <g id="markets-ytick_6">
+     <g id="markets-line2d_28">
+      <path d="M 396.685714 266.518284
+L 698.4 266.518284
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_29">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="396.685714" y="266.518284" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="markets-ytick_7">
+     <g id="markets-line2d_30">
+      <path d="M 396.685714 230.110531
+L 698.4 230.110531
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_31">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="396.685714" y="230.110531" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="markets-ytick_8">
+     <g id="markets-line2d_32">
+      <path d="M 396.685714 193.702778
+L 698.4 193.702778
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_33">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="396.685714" y="193.702778" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="markets-ytick_9">
+     <g id="markets-line2d_34">
+      <path d="M 396.685714 157.295025
+L 698.4 157.295025
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_35">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="396.685714" y="157.295025" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="markets-ytick_10">
+     <g id="markets-line2d_36">
+      <path d="M 396.685714 120.887272
+L 698.4 120.887272
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="markets-line2d_37">
+      <g>
+       <use xlink:href="#markets-m30b65d6c69" x="396.685714" y="120.887272" style="fill: #202f36; stroke: #202f36; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="markets-line2d_38">
+    <path d="M 410.4 262.384638
+L 456.114286 261.033547
+L 501.828571 259.350689
+L 547.542857 256.193591
+L 593.257143 248.381215
+L 638.971429 235.254946
+L 684.685714 208.43827
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #805246; stroke-width: 1.3; stroke-linecap: square"/>
+    <g clip-path="url(#markets-p0bb60c9ced)">
+     <use xlink:href="#markets-m676cedb092" x="410.4" y="262.384638" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="456.114286" y="261.033547" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="501.828571" y="259.350689" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="547.542857" y="256.193591" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="593.257143" y="248.381215" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="638.971429" y="235.254946" style="fill: #805246; stroke: #805246"/>
+     <use xlink:href="#markets-m676cedb092" x="684.685714" y="208.43827" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="markets-line2d_39">
+    <path d="M 410.4 260.246775
+L 456.114286 257.824294
+L 501.828571 255.250175
+L 547.542857 253.562676
+L 593.257143 245.257339
+L 638.971429 231.163989
+L 684.685714 211.823736
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #315eac; stroke-width: 1.3; stroke-linecap: square"/>
+    <g clip-path="url(#markets-p0bb60c9ced)">
+     <use xlink:href="#markets-m70d6e0abcf" x="410.4" y="260.246775" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="456.114286" y="257.824294" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="501.828571" y="255.250175" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="547.542857" y="253.562676" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="593.257143" y="245.257339" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="638.971429" y="231.163989" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m70d6e0abcf" x="684.685714" y="211.823736" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="markets-line2d_40">
+    <path d="M 410.4 183.073079
+L 456.114286 179.426752
+L 501.828571 174.63895
+L 547.542857 170.80849
+L 593.257143 161.427214
+L 638.971429 141.967725
+L 684.685714 110.009455
+" clip-path="url(#markets-p0bb60c9ced)" style="fill: none; stroke: #007765; stroke-width: 1.3; stroke-linecap: square"/>
+    <g clip-path="url(#markets-p0bb60c9ced)">
+     <use xlink:href="#markets-m06693ec233" x="410.4" y="183.073079" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="456.114286" y="179.426752" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="501.828571" y="174.63895" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="547.542857" y="170.80849" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="593.257143" y="161.427214" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="638.971429" y="141.967725" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+     <use xlink:href="#markets-m06693ec233" x="684.685714" y="110.009455" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="markets-patch_6">
+    <path d="M 396.685714 271.656
+L 396.685714 102.312
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="markets-patch_7">
+    <path d="M 396.685714 271.656
+L 698.4 271.656
+" style="fill: none; stroke: #afbabd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="markets-text_24">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #202f36" x="547.542857" y="96.312" transform="rotate(-0 547.542857 96.312)">50,000 positions</text>
+   </g>
+  </g>
+  <g id="markets-text_25">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="28.224" transform="rotate(-0 39.6 28.224)">How Does the Number of Markets Affect Cost?</text>
+  </g>
+  <g id="markets-text_26">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="39.6" y="51.156" transform="rotate(-0 39.6 51.156)">Laptop   /   Optimized Lazy   /   Uncapped native discovery   /   64 configured markets   /   30 samples</text>
+  </g>
+  <g id="markets-legend_1">
+   <g id="markets-line2d_41">
+    <path d="M 223.153125 338.220313
+L 233.153125 338.220313
+L 243.153125 338.220313
+" style="fill: none; stroke: #805246; stroke-width: 1.3; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#markets-m676cedb092" x="233.153125" y="338.220313" style="fill: #805246; stroke: #805246"/>
+    </g>
+   </g>
+   <g id="markets-text_27">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="251.153125" y="341.720313" transform="rotate(-0 251.153125 341.720313)">0 eligible</text>
+   </g>
+   <g id="markets-line2d_42">
+    <path d="M 316.809375 338.220313
+L 326.809375 338.220313
+L 336.809375 338.220313
+" style="fill: none; stroke: #315eac; stroke-width: 1.3; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#markets-m70d6e0abcf" x="326.809375" y="338.220313" style="fill: #315eac; stroke: #315eac; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="markets-text_28">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="344.809375" y="341.720313" transform="rotate(-0 344.809375 341.720313)">1 eligible</text>
+   </g>
+   <g id="markets-line2d_43">
+    <path d="M 410.465625 338.220313
+L 420.465625 338.220313
+L 430.465625 338.220313
+" style="fill: none; stroke: #007765; stroke-width: 1.3; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#markets-m06693ec233" x="420.465625" y="338.220313" style="fill: #007765; stroke: #007765; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="markets-text_29">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202f36" x="438.465625" y="341.720313" transform="rotate(-0 438.465625 341.720313)">128 eligible</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="markets-p07addb1e02">
+   <rect x="64.8" y="102.312" width="301.714286" height="169.344"/>
+  </clipPath>
+  <clipPath id="markets-p0bb60c9ced">
+   <rect x="396.685714" y="102.312" width="301.714286" height="169.344"/>
+  </clipPath>
+ </defs>
+</svg>

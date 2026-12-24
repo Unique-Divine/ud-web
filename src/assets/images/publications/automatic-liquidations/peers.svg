@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" role="img" aria-labelledby="title desc">
+<title id="title">GMX had 21.7× as many open positions and 6.7× the volume</title><desc id="desc">Sai had 134 positions and 112 holder addresses. GMX on two chains had 2,912 positions and 1,530 addresses.</desc>
+<style>
+svg{--bg:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--light:#84b9f3;--mid:#338ced;--blue:#1b64be;--strong:#0e3d7e}
+@media(prefers-color-scheme:dark){
+svg{--bg:#191919;--ink:#efefef;--muted:#aaa;--line:#393939;--light:#1757ac;--mid:#2370cd;--blue:#519ced;--strong:#b6d5f8}}
+text{fill:var(--ink);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kicker{font-size:13px;letter-spacing:1.7px;font-weight:700;fill:var(--blue)}
+.title{font-size:25px;font-weight:700}
+.note{fill:var(--muted);font-size:15px}
+.bold{font-weight:650}
+.focus{font-weight:700;fill:var(--strong)}
+.price{font-weight:700;font-size:21px}
+</style>
+<rect x="0" y="0" width="900.00" height="486" rx="0" fill="var(--bg)"/>
+<text x="32" y="67" class="title" text-anchor="start">GMX had 21.7× as many open positions and 6.7× the volume</text>
+<text x="32" y="30" class="kicker" text-anchor="start">SAI    /    GMX V2     •     22 DEC 2026</text>
+<text x="32" y="102" class="note" text-anchor="start">GMX includes Arbitrum and Avalanche. Each bar shows the GMX value divided by Sai’s.</text>
+<text x="300" y="157" class="bold" text-anchor="end">Sai</text>
+<text x="435" y="157" class="bold" text-anchor="end">GMX</text>
+<text x="868" y="157" class="bold" text-anchor="end">GMX / Sai</text>
+<rect x="467" y="175" width="1.00" height="202" rx="0" fill="var(--line)"/>
+<text x="467" y="157" class="note" text-anchor="middle">0×</text>
+<rect x="542" y="175" width="1.00" height="202" rx="0" fill="var(--line)"/>
+<text x="542" y="157" class="note" text-anchor="middle">5×</text>
+<rect x="617" y="175" width="1.00" height="202" rx="0" fill="var(--line)"/>
+<text x="617" y="157" class="note" text-anchor="middle">10×</text>
+<rect x="692" y="175" width="1.00" height="202" rx="0" fill="var(--line)"/>
+<text x="692" y="157" class="note" text-anchor="middle">15×</text>
+<rect x="767" y="175" width="1.00" height="202" rx="0" fill="var(--line)"/>
+<text x="767" y="157" class="note" text-anchor="middle">20×</text>
+<text x="32" y="212" class="bold" text-anchor="start">Open positions</text>
+<text x="300" y="212" class="" text-anchor="end">134</text>
+<text x="435" y="212" class="" text-anchor="end">2,912</text>
+<rect x="467" y="193" width="325.97" height="26" rx="3" fill="var(--blue)"/>
+<text x="868" y="212" class="focus" text-anchor="end">21.7×</text>
+<text x="32" y="282" class="bold" text-anchor="start">Holder addresses</text>
+<text x="300" y="282" class="" text-anchor="end">112</text>
+<text x="435" y="282" class="" text-anchor="end">1,530</text>
+<rect x="467" y="263" width="204.91" height="26" rx="3" fill="var(--mid)"/>
+<text x="868" y="282" class="focus" text-anchor="end">13.7×</text>
+<text x="32" y="352" class="bold" text-anchor="start">30-day perp volume</text>
+<text x="300" y="352" class="" text-anchor="end">$284.36M</text>
+<text x="435" y="352" class="" text-anchor="end">$1.915B</text>
+<rect x="467" y="333" width="101.03" height="26" rx="3" fill="var(--mid)"/>
+<text x="868" y="352" class="focus" text-anchor="end">6.7×</text>
+<rect x="32" y="397" width="836.00" height="1" rx="0" fill="var(--line)"/>
+<text x="32" y="430" class="note" text-anchor="start">Positions and addresses are snapshots taken within 27 seconds. Volume covers the preceding 30 days.</text>
+<text x="32" y="457" class="note" text-anchor="start">Sources    Sai · GMX V2 DataStore · DefiLlama reported perp volume</text>
+</svg>
