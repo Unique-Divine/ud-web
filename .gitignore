@@ -25,3 +25,4 @@ pnpm-lock.yaml
 firebase-debug.log*
 .firebase/
 __pycache__/
+.chapter-preview/
