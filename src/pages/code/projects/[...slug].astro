@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content"
 
 import PageActions from "~/components/PageActions.astro"
 import Layout from "~/layouts/PageLayout.astro"
+import { fetchPosts } from "~/utils/blog"
 import { getProjects } from "~/utils/projects"
 
 export async function getStaticPaths() {
@@ -18,6 +19,11 @@ interface Props {
 
 const { project } = Astro.props
 const { data } = project
+const writing = data.writing
+  ? (await fetchPosts()).filter(
+      (p) => p.chapterCollection && data.writing?.includes(p.chapterCollection),
+    )
+  : []
 const { Content } = await render(project)
 const metadata = {
   title: data.title,
@@ -59,6 +65,22 @@ const metadata = {
       class="prose prose-lg max-w-none dark:prose-invert prose-headings:font-heading prose-a:text-blue-600 dark:prose-a:text-cyan-300"
     >
       <Content />
+      {
+        writing.length > 0 && (
+          <section>
+            <>
+              <h2>Related Writing</h2>
+              <ul>
+                {writing.map((p) => (
+                  <li>
+                    <a href={"/" + p.permalink}>{p.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          </section>
+        )
+      }
     </div>
   </article>
 </Layout>

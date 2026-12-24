@@ -125,6 +125,7 @@ export const collections = {
     schema: z.object({
       title: z.string(),
       summary: z.string(),
+      writing: z.array(z.string()).optional(),
       /** One short line for compact listings; falls back to `summary`. */
       tagline: z.string().optional(),
       role: z.string().optional(),

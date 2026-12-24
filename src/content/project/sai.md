@@ -1,4 +1,5 @@
 ---
+writing: [automatic-liquidations, conditional-orders]
 title: "Sai: Derivatives Exchange"
 summary: "I founded Sai and built most of its core. I designed and wrote most of the exchange's trading engine and the contracts around it, and I run the company. Sai has handled over $225 million in trading volume."
 tagline: "The perpetual futures exchange I founded. Over $225M traded."
