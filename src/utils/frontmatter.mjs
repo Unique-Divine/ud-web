@@ -42,7 +42,7 @@ export function parseChapter(source, tree = prose.parse(source)) {
   }
   protect(tree)
   masked = masked.replace(
-    /\\\$|\$\$|\$(?!\s)[^$\n\uE000]*?[^\s$\uE000]\$(?![\p{L}\p{N}])|\$/gu,
+    /\\\$|\$\$|\$(?!\s)[^$\n\uE000]*?[^\s$(\uE000]\$(?!\d)|\$/gu,
     (s) => (s === "$" ? mark : s),
   )
   const parsed = equations.parse(masked)

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import sitemap from "@astrojs/sitemap"
@@ -106,12 +106,8 @@ export function validateChapterLinks(html, url, config) {
     const target = new URL(href, url)
     const file = new URL(target.pathname.slice(1), config.outDir)
     const page = htmlPath(target, config)
-    if (
-      target.pathname.endsWith(".md") ||
-      target.pathname.startsWith("/publications/")
-    ) {
-      if (existsSync(file)) continue
-    } else if (existsSync(page)) {
+    if (statSync(file, { throwIfNoEntry: false })?.isFile()) continue
+    if (existsSync(page)) {
       if (
         !target.hash ||
         querySelectorAll(parse(readFileSync(page, "utf8")), "[id]").some(

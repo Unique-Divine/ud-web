@@ -645,7 +645,8 @@ export async function reduceMarkdown(
         modules.set(name, module)
   for (const node of tree.children) await visit(node)
 
-  return applyEdits(source, edits).trim() + "\n"
+  const output = applyEdits(source, edits)
+  return (options.chaptered ? output.trimEnd() : output.trim()) + "\n"
 }
 
 export interface MarkdownCopy {
@@ -728,7 +729,7 @@ export function mdxLeftovers(markdown: string): string[] {
 export function withoutChapterTitle(body: string) {
   const first = parseChapter(body).children[0]
   return first?.type === "heading" && first.depth === 1
-    ? body.slice(first.position!.end.offset!).trimStart()
+    ? body.slice(first.position!.end.offset!).replace(/^(?:[ \t]*\r?\n)+/, "")
     : body
 }
 

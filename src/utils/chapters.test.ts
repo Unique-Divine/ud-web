@@ -59,7 +59,8 @@ test("children keep visibility without inheriting the parent's URL", () => {
 })
 
 test("chapter copies strip setext titles and leave math alone", async () => {
-  const body = "$$\n[f](/x)\n$$"
+  expect(withoutChapterTitle("# Title\n\n    code")).toBe("    code")
+  const body = "    code\n\n$$\n[f](/x)\n$$"
   expect(withoutChapterTitle("Title\n=====\n\n" + body)).toBe(body)
   expect(
     await reduceMarkdown(body, {
