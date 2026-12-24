@@ -1,0 +1,92 @@
+import "../common/expandable-diagram"
+
+const book = document.querySelector<HTMLElement>(".book")!
+const list = book.querySelector<HTMLDetailsElement>(".chapter-list")!
+const wide = matchMedia("(min-width:1024px)")
+function resize() {
+  list.open = wide.matches
+}
+resize()
+wide.addEventListener("change", resize)
+const help = book.querySelector<HTMLDialogElement>("#keys")!
+book
+  .querySelector("[data-help]")!
+  .addEventListener("click", () => help.showModal())
+document.addEventListener("click", (e) => {
+  for (const menu of book.querySelectorAll<HTMLDetailsElement>(
+    "details[open]",
+  )) {
+    if (menu === list && wide.matches) continue
+    if (!menu.contains(e.target as Node)) menu.open = false
+  }
+})
+document.addEventListener("keydown", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.altKey ||
+    e.metaKey ||
+    e.isComposing ||
+    document.querySelector("dialog[open]") ||
+    (e.target as HTMLElement).closest(
+      "input,textarea,select,[contenteditable], [role=textbox]",
+    )
+  )
+    return
+  if (e.shiftKey && e.key !== "?") return
+  if (e.ctrlKey) {
+    if (!["u", "d"].includes(e.key)) return
+    e.preventDefault()
+    window.scrollBy(0, innerHeight * (e.key === "u" ? -0.5 : 0.5))
+    return
+  }
+  if (e.key === "Escape") {
+    for (const menu of book.querySelectorAll<HTMLDetailsElement>(
+      "details[open]",
+    )) {
+      if (menu !== list || !wide.matches) {
+        menu.open = false
+        menu.querySelector("summary")?.focus({ preventScroll: true })
+      }
+    }
+  }
+  if (e.key === "?") help.showModal()
+  const selector =
+    e.key === "["
+      ? "a[rel=prev]"
+      : e.key === "]"
+        ? "a[rel=next]"
+        : e.key === "-"
+          ? "[data-home]"
+          : ""
+  if (selector) book.querySelector<HTMLAnchorElement>(selector)?.click()
+})
+for (const button of book.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+  button.onclick = async () => {
+    const status = button.parentElement!.querySelector("output")!
+    try {
+      const response = await fetch(button.dataset.copy!)
+      if (!response.ok) throw Error()
+      await navigator.clipboard.writeText(await response.text())
+      status.textContent = "Copied"
+    } catch {
+      status.textContent = "Copy failed. Use Download Markdown."
+    }
+  }
+}
+const template = book.querySelector<HTMLTemplateElement>("#figure")!
+for (const img of book.querySelectorAll<HTMLImageElement>(".text-body img")) {
+  if (img.closest("a,expandable-diagram")) continue
+  const figure = template.content.cloneNode(true) as DocumentFragment
+  figure.querySelector("a")!.href = img.src
+  figure.querySelector("figcaption")!.textContent = img.title || img.alt
+  img.dataset.diagramPreview = ""
+  const marker = document.createComment("figure")
+  img.replaceWith(marker)
+  figure.querySelector("button")!.append(img)
+  if (
+    marker.parentElement?.tagName === "P" &&
+    marker.parentElement.childNodes.length === 1
+  )
+    marker.parentElement.replaceWith(figure)
+  else marker.replaceWith(figure)
+}

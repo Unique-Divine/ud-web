@@ -1,6 +1,41 @@
 import { rehypeHeadingIds } from "@astrojs/markdown-remark"
 import { toString } from "mdast-util-to-string"
 import getReadingTime from "reading-time"
+import rehypeKatex from "rehype-katex"
+import remarkGfm from "remark-gfm"
+import remarkMath from "remark-math"
+import remarkParse from "remark-parse"
+import { unified } from "unified"
+
+const equations = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
+export function chapterMath() {
+  return (tree, file) => {
+    if (
+      !file.path?.includes("/content/chapter/") &&
+      file.data.astro.frontmatter.format !== "chaptered"
+    )
+      return
+    // Mask unmatched currency signs without shifting source offsets.
+    const source = String(file)
+    if (!source.includes("$")) return
+    const mark = "\uE000"
+    if (source.includes(mark)) throw Error("Reserved math marker")
+    const masked = source.replace(
+      /\$\$[\s\S]*?\$\$|\$(?!\s)[^$\n]*?[^\s$]\$(?!\d)|\$/g,
+      (s) => (s === "$" ? mark : s),
+    )
+    const parsed = equations.parse(masked)
+    function restore(node) {
+      if (typeof node.value === "string")
+        node.value = node.value.replaceAll(mark, "$")
+      if (typeof node.url === "string")
+        node.url = node.url.replaceAll(mark, "$")
+      node.children?.forEach(restore)
+    }
+    restore(parsed)
+    tree.children = parsed.children
+  }
+}
 
 export function readingTimeRemarkPlugin() {
   return function (tree, file) {
@@ -77,6 +112,10 @@ export function legacyHeadingIdsRehypePlugin() {
 
 /** The site's Markdown plugins, shared by astro.config.mjs and tests. */
 export const markdownPlugins = {
-  remarkPlugins: [readingTimeRemarkPlugin],
-  rehypePlugins: [responsiveTablesRehypePlugin, legacyHeadingIdsRehypePlugin],
+  remarkPlugins: [chapterMath, readingTimeRemarkPlugin],
+  rehypePlugins: [
+    responsiveTablesRehypePlugin,
+    legacyHeadingIdsRehypePlugin,
+    () => rehypeKatex({ output: "mathml" }),
+  ],
 }

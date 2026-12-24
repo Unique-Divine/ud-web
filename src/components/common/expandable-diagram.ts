@@ -47,7 +47,7 @@ class ExpandableDiagram extends HTMLElement {
       if (event.key !== "Tab") return
       const targets = [
         ...dialog.querySelectorAll<HTMLElement>(
-          "button:not([disabled]), [tabindex='0']",
+          "a[href], button:not([disabled]), [tabindex='0']",
         ),
       ]
       const first = targets[0]

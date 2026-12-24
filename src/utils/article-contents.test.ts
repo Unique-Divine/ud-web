@@ -63,3 +63,14 @@ describe("compiler-generated article contents", () => {
     expect(items.at(-1)?.id).toBe("custom-stable-id")
   })
 })
+
+test("chapter math leaves currency and code alone", async () => {
+  const processor = await createMarkdownProcessor(markdownPlugins)
+  const { code } = await processor.render(
+    "Pay $10 or $20 for $x_i$. `$y$`\n\n$$\na^2\n$$\n\n```\n$z$\n```",
+    { fileURL: new URL("file:///src/content/chapter/book/01-a.md") },
+  )
+  expect(code).toContain("Pay $10 or $20")
+  expect(code.match(/<math /g)).toHaveLength(2)
+  expect(code).toContain("$y$")
+})
