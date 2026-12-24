@@ -48,4 +48,4 @@ Change a long limit from 95 to 93. At a quote of 94 it must now wait. During the
 
 This works because the trader controls the threshold. Borrowing can move a liquidation price without any order edit. A separate search needs a way to account for that drift.
 
-[Search by Price, Refresh by Position](/blog/00-01-01-automatic-liquidations/price-index#how-much-padding-does-a-stale-rank-need) derives the extra allowance needed when a saved threshold drifts.
+[Search by Price, Refresh by Position](/blog/26-12-24-automatic-liquidations/price-index#how-much-padding-does-a-stale-rank-need) derives the extra allowance needed when a saved threshold drifts.

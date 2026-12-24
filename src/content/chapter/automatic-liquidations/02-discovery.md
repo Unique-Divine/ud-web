@@ -7,7 +7,7 @@ Hold the number of closes fixed and increase the number of healthy positions. Th
 The 512-position fixture starts with 512 entries in the indexed map
 `live_trades()`. Each entry identifies a filled, open trade by trader
 address and trade index. The map `TRADES` holds the full records.
-The timer starts before the selector reads their keys. The [six-trade walkthrough](/blog/00-01-01-automatic-liquidations/price-index) shows how a second index can narrow that search.
+The timer starts before the selector reads their keys. The [six-trade walkthrough](/blog/26-12-24-automatic-liquidations/price-index) shows how a second index can narrow that search.
 
 A sweep has two jobs. First it picks trades to inspect. Then it calculates
 each trade's exact liquidation price and compares it with the oracle price.
@@ -132,7 +132,7 @@ how trades are distributed among holders.
 
 The two passes use the selector names
 `row` for exhaustive Batch and `hybrid` for the earlier Optimized Lazy
-benchmark. The release has one selector. The [committed tests](/blog/00-01-01-automatic-liquidations#what-did-the-validator-execute)
+benchmark. The release has one selector. The [committed tests](/blog/26-12-24-automatic-liquidations#what-did-the-validator-execute)
 include hashing and persistence and use one account. Keep the clocks
 and address layouts separate.
 
@@ -298,7 +298,7 @@ eligible positions, every floating method missed 84 of those 512 boundary
 cases. This measures sensitivity at equality. The frequency in live markets is unknown.
 
 A one-atom error matters at the exact boundary. The contract uses checked
-fixed-point arithmetic. The [fee derivation](/blog/00-01-01-automatic-liquidations/price-index) explains why
+fixed-point arithmetic. The [fee derivation](/blog/26-12-24-automatic-liquidations/price-index) explains why
 even a mathematically equivalent rearrangement can change a decision.
 
 ## What Changed Under Cranelift?
@@ -450,8 +450,8 @@ difference. The count describes this grid of inputs only.
 Three costs can change that ranking.
 
 - **Many simultaneous crossings.** When almost everyone qualifies, the index skips little work. [Batch wins at high density](#where-did-the-two-algorithms-exchange-places).
-- **Keeping the index current.** [Frequent changes](/blog/00-01-01-automatic-liquidations/price-index#what-does-the-index-cost-to-maintain) can cost more than the search saves. With round-robin refresh on 512 healthy longs across 64 markets, [Wasm EndBlock](/blog/00-01-01-automatic-liquidations/settlement#what-does-a-quiet-block-cost) took 11.37 ms for Optimized Lazy and 10.95 ms for Batch.
-- **Stale liquidation prices.** Borrowing can move a position across the threshold without a new market price. [Measure missed windows](/blog/00-01-01-automatic-liquidations/coverage#which-price-crossings-did-round-robin-refresh-miss) alongside elapsed time. Sharing calculations only helps after the search reaches the trade.
+- **Keeping the index current.** [Frequent changes](/blog/26-12-24-automatic-liquidations/price-index#what-does-the-index-cost-to-maintain) can cost more than the search saves. With round-robin refresh on 512 healthy longs across 64 markets, [Wasm EndBlock](/blog/26-12-24-automatic-liquidations/settlement#what-does-a-quiet-block-cost) took 11.37 ms for Optimized Lazy and 10.95 ms for Batch.
+- **Stale liquidation prices.** Borrowing can move a position across the threshold without a new market price. [Measure missed windows](/blog/26-12-24-automatic-liquidations/coverage#which-price-crossings-did-round-robin-refresh-miss) alongside elapsed time. Sharing calculations only helps after the search reaches the trade.
 
 ## Do Shorts Cost More to Find?
 
@@ -467,7 +467,7 @@ between the two median times by the long median. Individual differences
 reached 12.52%. With 512 trades across 64 markets and ten eligible,
 the medians were 183.63 µs for longs and 183.19 µs for shorts.
 
-The [packed key](/blog/00-01-01-automatic-liquidations/price-index#which-bit-selects-the-side)
+The [packed key](/blog/26-12-24-automatic-liquidations/price-index#which-bit-selects-the-side)
 stores the side in the low bit of the market prefix. It also uses a
 separate price rank. For liquidation price `L` and oracle price `P`,
 both in integer atoms, the ascending search takes these ranges.
@@ -480,7 +480,7 @@ both in integer atoms, the ascending search takes these ranges.
 
 At an oracle price of 100, a long with a threshold of 110 qualifies
 and a short with that threshold does not. At a threshold of 100, both
-qualify. See [the six-trade example](/blog/00-01-01-automatic-liquidations/price-index#which-trades-does-an-oracle-price-of-100-find)
+qualify. See [the six-trade example](/blog/26-12-24-automatic-liquidations/price-index#which-trades-does-an-oracle-price-of-100-find)
 for the stored keys and inclusive boundaries before drift padding.
 
 A market with **both sides active** still has two ranges to search. Optimized Lazy shares the market
@@ -500,7 +500,7 @@ primary CSV covers long and
 short trades. Each figure below shows longs. A timed sweep includes
 mock storage and oracle access. It excludes fixture creation, initial
 indexing, reference checks, settlement and commits. No trades closed.
-[The chain controls](/blog/00-01-01-automatic-liquidations/settlement#what-does-each-control-measure) measure a different workload.
+[The chain controls](/blog/26-12-24-automatic-liquidations/settlement#what-does-each-control-measure) measure a different workload.
 
 After fixing two recovery cases, we repeated all 19,200 samples. The two runs agreed on reads,
 writes, exact checks, candidates and deferrals for all 640 series. The
@@ -556,7 +556,7 @@ can go straight to the match. Which result did the timer measure?
 
 1. Both axes are logarithmic. Each point gives median microseconds across 30 native first sweeps for one eligible long at the last identity. Lower means a faster first pass.
 2. The scans checked 256 positions and returned none. Both books checked one and returned it. Resetting the cursor between samples prevents these trials from measuring delay.
-3. Even 256 distinct checks per block require at least 196 blocks to visit 50,000 trades. That assumes stable membership and no competing traffic. [Brief windows](/blog/00-01-01-automatic-liquidations/coverage#which-price-crossings-did-round-robin-refresh-miss) can expire sooner.
+3. Even 256 distinct checks per block require at least 196 blocks to visit 50,000 trades. That assumes stable membership and no competing traffic. [Brief windows](/blog/26-12-24-automatic-liquidations/coverage#which-price-crossings-did-round-robin-refresh-miss) can expire sooner.
 
 ## Where Does the Advantage Disappear?
 
@@ -568,7 +568,7 @@ sweep. Both panels compare Optimized Lazy with Batch on the same machine.
 ![Maintenance and candidate density](/publications/automatic-liquidations/tradeoffs.svg)
 
 1. Both panels show 512 longs on the laptop at `eada5474`. Each point summarizes 30 paired native samples. Positive means less time for the indexed path. No settlement occurs.
-2. Left, 512 initial healthy longs occupy one market. Each block includes administrative repairs and a bounded sweep. Bars give one median absolute deviation of the paired saving. The [maintenance trace](/blog/00-01-01-automatic-liquidations/price-index#what-does-the-index-cost-to-maintain) includes refresh.
+2. Left, 512 initial healthy longs occupy one market. Each block includes administrative repairs and a bounded sweep. Bars give one median absolute deviation of the paired saving. The [maintenance trace](/blog/26-12-24-automatic-liquidations/price-index#what-does-the-index-cost-to-maintain) includes refresh.
 3. Right, the denominator is 512 positions. Each point uses fresh ranks, no edits and no cap. Batch checks all trades. Optimized Lazy checks the eligible fraction. The vertical measure is the median percentage saved relative to batch.
 4. At 75% eligible, indexing still saved time in both layouts. At 100%, batch won. The two panels vary different inputs. A repair count cannot be translated into an eligible fraction.
 
@@ -615,7 +615,7 @@ performs three passes. First it computes closing and trigger fees with
 separate rounding. Then it adds each position's accrued borrowing
 charge. Finally it converts the remaining margin into a liquidation
 price. It preserves the two fixed-precision divisions and the zero
-floor. The [earlier straight-line approximation](/blog/00-01-01-automatic-liquidations/price-index#what-we-can-precompute)
+floor. The [earlier straight-line approximation](/blog/26-12-24-automatic-liquidations/price-index#what-we-can-precompute)
 changed a decision at equality. A single ordinary matrix multiplication
 cannot represent the floors and clamps exactly.
 

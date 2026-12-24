@@ -15,9 +15,8 @@ title: Automatic Liquidations on Sai
 kind: article
 format: chaptered
 chapterCollection: automatic-liquidations
-draft: true
 stickyToc: true
-publishDate: 2000-01-01T00:00:00.000Z
+publishDate: 2026-12-24T00:00:00.000Z
 ---
 
 On December 23, 2026, [Treasury proposal 268](https://sai.fun/explore/tx/4E071CD7D5AFF3237A05139710F97291E54430B673E53AEA03C05F9204C44955) upgraded Sai on Nibiru Mainnet. We checked the first 17 automatic liquidations across seven markets. In each case, the position was safe at the end of one block and Sai closed it at the end of the next. Sixteen were shorts. One was a long.
@@ -32,7 +31,7 @@ One block later the quote reached 67.3595. Sai Pulse called the trading contract
 
 ## Why Price Order Matters
 
-Sai stores the last calculated liquidation price for each open position in a second index. This lets the contract start with the thresholds most likely to have been crossed. We call the method **Optimized Lazy** because it recalculates thresholds as it visits positions and shares the market inputs across those calculations. The [index walkthrough](/blog/00-01-01-automatic-liquidations/price-index) shows how it handles borrowing fees that move a threshold between updates.
+Sai stores the last calculated liquidation price for each open position in a second index. This lets the contract start with the thresholds most likely to have been crossed. We call the method **Optimized Lazy** because it recalculates thresholds as it visits positions and shares the market inputs across those calculations. The [index walkthrough](/blog/26-12-24-automatic-liquidations/price-index) shows how it handles borrowing fees that move a threshold between updates.
 
 ## How Much Work Does the Index Save?
 
@@ -73,7 +72,7 @@ rolls back the rank and cursor updates and records `auto_liq_discovery=failed`.
 Ordinary candidates can still settle. A failed attempt consumes a slot.
 A downstream contract failure can still revert the whole sweep.
 
-[Execution and cache lifetimes](/blog/00-01-01-automatic-liquidations/settlement) explains
+[Execution and cache lifetimes](/blog/26-12-24-automatic-liquidations/settlement) explains
 which writes survive each failure and why fills recheck open interest.
 
 ## Why Search by Price and by Live Key?
@@ -114,8 +113,8 @@ crossing can reverse between visits, and settlement can take longer.
 | `LIQ_AUTO_STATUS` · `liq/auto_status` | Last live key visited and next market-side prefix to search |
 | `COND_STATUS` · `cond/v2/status` | Sweep limits, receipt settings and ordinary index progress |
 
-The [index walkthrough](/blog/00-01-01-automatic-liquidations/price-index) follows these
-keys through the trade lifecycle. The [borrowing calculation](/blog/00-01-01-automatic-liquidations/price-index)
+The [index walkthrough](/blog/26-12-24-automatic-liquidations/price-index) follows these
+keys through the trade lifecycle. The [borrowing calculation](/blog/26-12-24-automatic-liquidations/price-index)
 explains why the allowance needs all three extrema.
 
 ## How Does the Owner Tune a Running Sweep?
@@ -158,7 +157,7 @@ An odd slot goes to LIQ at even heights and ordinary orders at odd heights.
 Sai rechecks eligibility, pending requests and price freshness at execution.
 The ordinary candidate preview shows ordinary matches before this allocation.
 
-See [the refresh comparison](/blog/00-01-01-automatic-liquidations/coverage) for the cost of
+See [the refresh comparison](/blog/26-12-24-automatic-liquidations/coverage) for the cost of
 using spare inspections and the risk of a crossing that lasts one block.
 
 ## What Did the Validator Execute?
@@ -217,4 +216,4 @@ This checks the transition into each observed close. An earlier crossing that re
 | [53,153,314](https://rpc.nibiru.fi/block_results?height=53153314) | 38 | Short | 2.221 | 2.223595359091148268 | 2.2245 | 2.223595297725669849 |
 | [53,153,381](https://rpc.nibiru.fi/block_results?height=53153381) | 0 | Short | 47862.385000000002 | 47881.409381707974841183 | 47884.334999999999 | 47881.409381707974841183 |
 
-[Executing Conditional Orders on Sai](/blog/00-01-01-conditional-orders) follows the other orders sharing these execution slots.
+[Executing Conditional Orders on Sai](/blog/26-12-24-conditional-orders) follows the other orders sharing these execution slots.
