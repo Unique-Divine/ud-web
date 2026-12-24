@@ -162,3 +162,4 @@ Deploy from a clean checkout of `main`, so only merged work goes live.
 ## License
 
 This personal website is based on the AstroWind template, which is licensed under the MIT license.
+See [Chaptered Posts](docs/chaptered-posts.md) for multi-page articles.

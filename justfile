@@ -161,3 +161,16 @@ covers-check:
 # View the generated cover contact sheet locally.
 covers-preview:
     python3 -m http.server 4334 --bind 127.0.0.1 --directory public/covers/skills
+
+# Validate and import a curated chaptered post once.
+chapters-import folder *args:
+    bun scripts/chapters.ts {{quote(folder)}} {{args}}
+
+# Preview drafts locally. Use a separate output tree from deploy.
+chapters-preview collection:
+    test -d src/content/chapter/{{quote(collection)}}
+    CHAPTER_PREVIEW=1 bun run --bun astro build --outDir .chapter-preview
+    bun run --bun astro preview --outDir .chapter-preview --host 127.0.0.1
+
+chapters-test:
+    bun test scripts/chapters.test.ts src/utils/chapters.test.ts src/utils/article-contents.test.ts

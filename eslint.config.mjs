@@ -1,11 +1,17 @@
 import js from "@eslint/js"
-import { defineConfig, globalIgnores } from "eslint/config"
 import astro from "eslint-plugin-astro"
+import { defineConfig, globalIgnores } from "eslint/config"
 import globals from "globals"
 import tseslint from "typescript-eslint"
 
 export default defineConfig(
-  globalIgnores(["**/dist/", ".github/", ".astro/", "**/types.generated.d.ts"]),
+  globalIgnores([
+    "**/dist/",
+    ".chapter-preview/",
+    ".github/",
+    ".astro/",
+    "**/types.generated.d.ts",
+  ]),
   {
     files: ["**/*.{js,ts,astro}"],
     extends: [js.configs.recommended],

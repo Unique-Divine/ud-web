@@ -9,6 +9,7 @@ import { chapterKey, connectChapters } from "./chapters"
 import { byFilePath } from "./content-order"
 import { BLOG_BASE, CATEGORY_BASE, cleanSlug, TAG_BASE } from "./permalinks"
 import { postPermalink } from "./post-routes"
+import { validateLinks } from "./publication-links"
 import { skillArchivePost } from "./skills"
 
 const getNormalizedPost = async (
@@ -47,6 +48,7 @@ const getNormalizedPost = async (
     format: data.format,
     chapterCollection: data.chapterCollection,
     filePath: post.filePath,
+    content: post.body,
     slug: slug,
     kind,
     permalink: postPermalink({
@@ -123,6 +125,7 @@ const load = async function (): Promise<Array<Post>> {
       return {
         id,
         filePath,
+        content: entry.body,
         Content,
         headings,
         title,
@@ -134,7 +137,24 @@ const load = async function (): Promise<Array<Post>> {
     }),
   )
   connectChapters(results, children)
+  validateLinks(
+    results
+      .flatMap((p) => (p.chapters ? [p, ...p.chapters] : []))
+      .map((p) => ({
+        path: "/" + p.permalink,
+        collection: p.chapterCollection,
+        body: p.content!,
+        file: p.filePath!,
+        anchors: [
+          ...(p.headings?.map((h) => h.slug) ?? []),
+          ...(p.chapters ? ["contents"] : []),
+        ],
+        draft: p.draft,
+        image: typeof p.image === "string" ? p.image : undefined,
+      })),
+  )
   return results
+    .sort((a, b) => Number(!!b.draft) - Number(!!a.draft))
     .filter(
       (p) => !p.draft || (p.format && process.env.CHAPTER_PREVIEW === "1"),
     )
