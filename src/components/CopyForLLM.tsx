@@ -16,7 +16,7 @@ export interface CopyForLLMProps {
   /** Context sentence placed before the page URL. */
   intro: string
   canonical?: string
-  full?: string
+  full?: { href: string; canonical: string; intro: string }
 }
 
 /** Build the clipboard text: context, page URL, then the page Markdown. */
@@ -30,6 +30,17 @@ export function pageMarkdown(
   // protocol-relative `](//host/...)` already names its host and stays.
   const body = markdown.trim().replace(/\]\(\/(?!\/)/g, `](${url.origin}/`)
   return `${intro} Page: ${url.href}\n\n${body}\n`
+}
+
+export async function publicationMarkdown(
+  full: NonNullable<CopyForLLMProps["full"]>,
+) {
+  const response = await fetch(full.href)
+  if (!response.ok) throw Error("Markdown unavailable")
+  return pageMarkdown(
+    { intro: full.intro, markdown: await response.text() },
+    full.canonical,
+  )
 }
 
 export default function CopyForLLM(props: CopyForLLMProps) {
@@ -55,7 +66,10 @@ export default function CopyForLLM(props: CopyForLLMProps) {
   useEffect(() => {
     if (!open) return
     function outside(event: Event) {
-      if (!container.current?.contains(event.target as Node)) setOpen(false)
+      if (container.current?.contains(event.target as Node)) return
+      if (container.current?.contains(document.activeElement))
+        toggle.current?.focus({ preventScroll: true })
+      setOpen(false)
     }
     document.addEventListener("click", outside)
     document.addEventListener("focusin", outside)
@@ -71,7 +85,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
       : state === "copied"
         ? "Copied!"
         : "Copy for LLM"
-  async function copy(full?: string) {
+  async function copy(full?: CopyForLLMProps["full"]) {
     if (open) {
       setOpen(false)
       toggle.current?.focus()
@@ -83,14 +97,9 @@ export default function CopyForLLM(props: CopyForLLMProps) {
     setState("copying")
     try {
       const url = props.canonical ?? window.location.href
+      if (!navigator.clipboard) throw Error("Clipboard unavailable")
       if (full) {
-        const text = fetch(full).then(async (response) => {
-          if (!response.ok) throw Error("Markdown unavailable")
-          return pageMarkdown(
-            { intro: props.intro, markdown: await response.text() },
-            url,
-          )
-        })
+        const text = publicationMarkdown(full)
         // Safari needs the clipboard call during user activation.
         if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
           await navigator.clipboard.write([
@@ -109,6 +118,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
       if (!active.current) return
       setState("idle")
       setFailed(true)
+      if (props.full) reset.current = setTimeout(() => setFailed(false), 5000)
     } finally {
       pending.current = false
     }
@@ -170,7 +180,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
             </>
           )}
         </svg>
-        <span>{label}</span>
+        <span>{failed && props.full ? "Copy failed" : label}</span>
       </button>
       {props.full && (
         <>
@@ -202,8 +212,9 @@ export default function CopyForLLM(props: CopyForLLMProps) {
               Copy complete publication
             </button>
             <a
-              href={props.full}
+              href={props.full.href}
               download
+              aria-label="Download Markdown for the complete publication"
               onClick={() => {
                 setOpen(false)
                 toggle.current?.focus()

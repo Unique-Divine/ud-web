@@ -6,9 +6,10 @@ matchMedia("(min-width:1024px)").addEventListener("change", () => {
   list.open = false
 })
 const help = book.querySelector<HTMLDialogElement>("[data-shortcuts]")!
-book
-  .querySelector("[data-help]")!
-  .addEventListener("click", () => help.showModal())
+for (const trigger of book.querySelectorAll<HTMLButtonElement>("[data-help]")) {
+  trigger.hidden = false
+  trigger.addEventListener("click", () => help.showModal())
+}
 document.addEventListener("click", (e) => {
   if (!list.contains(e.target as Node)) list.open = false
 })

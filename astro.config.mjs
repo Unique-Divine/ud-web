@@ -86,8 +86,13 @@ export default defineConfig({
       HTML: {
         "html-minifier-terser": {
           removeAttributeQuotes: false,
-          // React's SSR text separators must survive HTML minification.
-          ignoreCustomFragments: [/<astro-island\b[\s\S]*?<\/astro-island>/g],
+          trimCustomFragments: false,
+          ignoreCustomFragments: [
+            // Preserve React's SSR text separators.
+            /<astro-island\b[\s\S]*?<\/astro-island>/g,
+            // The minifier drops the space after inline MathML.
+            /<span class="katex"><math\b[\s\S]*?<\/math><\/span>/g,
+          ],
         },
       },
       Image: false,

@@ -28,7 +28,7 @@ const { items } = Astro.props
   <details class="article-contents-mobile">
     <summary>
       <span class="article-contents-label">On this page</span>
-      <span data-contents-current>Overview</span>
+      <span data-contents-current>{items[0]?.label}</span>
       <svg
         class="article-contents-chevron"
         width="16"

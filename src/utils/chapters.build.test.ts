@@ -54,7 +54,10 @@ buildTest("publication output follows the parent and reading order", () => {
     expect(rss.split(base + "</link>")).toHaveLength(2)
     let last = -1
     for (const [i, page] of pages.entries()) {
-      const html = parse(read("dist" + page + "/index.html"))
+      const source = read("dist" + page + "/index.html")
+      // Minification must not join MathML and the following word.
+      expect(source.match(/<\/math><\/span>[a-zA-Z]+/g)).toBeNull()
+      const html = parse(source)
       const target = "https://uniquedivine.com" + page
       expect(querySelectorAll(html, "h1")).toHaveLength(1)
       expect(
