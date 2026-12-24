@@ -12,17 +12,17 @@ export interface Props {
 
 const { post } = Astro.props
 const image = await findImage(post.image)
-const Card = APP_BLOG.post.isEnabled ? "a" : "div"
+const Card = !post.chapters && APP_BLOG.post.isEnabled ? "a" : "div"
 const href = APP_BLOG.post.isEnabled
   ? getPermalink(post.permalink, "post")
   : undefined
 ---
 
 <article
-  class="post-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/70 dark:bg-slate-900/40"
+  class="post-card relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/70 dark:bg-slate-900/40"
 >
   <Card
-    href={href}
+    href={post.chapters ? undefined : href}
     class="post-card-link flex h-full flex-col"
     aria-label={href ? post.title : undefined}
   >
@@ -70,13 +70,32 @@ const href = APP_BLOG.post.isEnabled
           )
         }
         <time datetime={post.publishDate.toISOString()}
-          >{getFormattedDate(post.publishDate)}</time
+          >{
+            post.slug.startsWith("00-01-01-")
+              ? "Draft"
+              : getFormattedDate(post.publishDate)
+          }</time
         >
+        {
+          post.chapters && (
+            <a class="relative z-10 underline" href={href + "#contents"}>
+              {post.chapters.length + 1} chapters
+            </a>
+          )
+        }
       </div>
       <h3
         class="post-title font-heading font-semibold tracking-tight text-slate-900 dark:text-slate-100"
       >
-        {post.title}
+        {
+          post.chapters ? (
+            <a class="after:absolute after:inset-0" href={href}>
+              {post.title}
+            </a>
+          ) : (
+            post.title
+          )
+        }
       </h3>
       {
         post.excerpt && (

@@ -61,6 +61,8 @@ const postCollection = defineCollection({
   loader: markdownIn("post"),
   schema: z.object({
     publishDate: z.date(),
+    format: z.literal("chaptered").optional(),
+    chapterCollection: z.string().optional(),
     kind: z.enum(["article", "page"]).default("article"),
     permalink: z
       .string()
@@ -87,6 +89,15 @@ const postCollection = defineCollection({
 
 export const collections = {
   post: postCollection,
+  chapter: defineCollection({
+    loader: markdownIn("chapter"),
+    schema: z.object({
+      title: z.string().min(1).optional(),
+      description: z.string().min(1).optional(),
+      slug: z.string().optional(),
+      image: z.string().optional(),
+    }),
+  }),
   skill: defineCollection({
     loader: markdownIn("skill"),
     schema: z.object({

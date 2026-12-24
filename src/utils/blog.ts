@@ -5,9 +5,10 @@ import type { CollectionEntry } from "astro:content"
 import type { Post } from "~/types"
 import { APP_BLOG } from "~/utils/config"
 
+import { chapterKey, connectChapters } from "./chapters"
 import { byFilePath } from "./content-order"
 import { BLOG_BASE, CATEGORY_BASE, cleanSlug, TAG_BASE } from "./permalinks"
-import { assertUniquePermalinks, postPermalink } from "./post-routes"
+import { postPermalink } from "./post-routes"
 import { skillArchivePost } from "./skills"
 
 const getNormalizedPost = async (
@@ -43,6 +44,8 @@ const getNormalizedPost = async (
 
   return {
     id: id,
+    format: data.format,
+    chapterCollection: data.chapterCollection,
     filePath: post.filePath,
     slug: slug,
     kind,
@@ -101,15 +104,53 @@ const load = async function (): Promise<Array<Post>> {
     .sort(byFilePath)
     .filter((entry) => entry.data.kind === "skill")
     .map(skillArchivePost)
-  const results = [...(await Promise.all(normalizedPosts)), ...skills]
-    .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
-    .filter((post) => !post.draft)
+  const results = [...(await Promise.all(normalizedPosts)), ...skills].sort(
+    (a, b) => b.publishDate.valueOf() - a.publishDate.valueOf(),
+  )
 
-  assertUniquePermalinks(results)
+  const children = await Promise.all(
+    (await getCollection("chapter")).map(async (entry) => {
+      const {
+        Content,
+        headings,
+        remarkPluginFrontmatter: fm,
+      } = await render(entry)
+      const { id, filePath, data } = entry
+      const title = data.title ?? fm?.chapterTitle
+      const excerpt = data.description ?? fm?.intro
+      if (!title || !excerpt)
+        throw Error("Chapter needs title and introduction " + id)
+      return {
+        id,
+        filePath,
+        Content,
+        headings,
+        title,
+        excerpt,
+        image: data.image,
+        readingTime: fm?.readingTime,
+        slug: chapterKey(id, data.slug).slug,
+      }
+    }),
+  )
+  connectChapters(results, children)
   return results
+    .filter(
+      (p) => !p.draft || (p.format && process.env.CHAPTER_PREVIEW === "1"),
+    )
+    .map((p) =>
+      p.draft
+        ? {
+            ...p,
+            draft: false,
+            chapters: p.chapters?.map((c) => ({ ...c, draft: false })),
+          }
+        : p,
+    )
 }
 
-let _posts: Array<Post>
+let inventory: Promise<Post[]> | undefined
+const allPosts = () => (inventory ??= load())
 
 /** */
 export const isBlogEnabled = APP_BLOG.isEnabled
@@ -128,16 +169,11 @@ export const blogPostsPerPage = APP_BLOG?.postsPerPage
 
 /** */
 export const fetchPosts = async (): Promise<Array<Post>> => {
-  if (!_posts) {
-    _posts = await load()
-  }
-
-  return _posts.filter((post) => post.kind !== "page")
+  return (await allPosts()).filter((post) => post.kind !== "page")
 }
 
 export const fetchStandingPages = async (): Promise<Post[]> => {
-  if (!_posts) _posts = await load()
-  return _posts.filter((post) => post.kind === "page")
+  return (await allPosts()).filter((post) => post.kind === "page")
 }
 
 /** */
@@ -204,12 +240,14 @@ export const getStaticPathsBlogPost = async () => {
   if (!isBlogEnabled || !isBlogPostRouteEnabled) return []
   return [...(await fetchPosts()), ...(await fetchStandingPages())]
     .filter((post) => post.kind !== "skill")
-    .flatMap((post) => ({
-      params: {
-        blog: post.permalink,
-      },
-      props: { post },
-    }))
+    .flatMap((parent) =>
+      [parent, ...(parent.chapters ?? [])].map((post) => ({
+        params: {
+          blog: post.permalink,
+        },
+        props: { post, parent },
+      })),
+    )
 }
 
 /** */

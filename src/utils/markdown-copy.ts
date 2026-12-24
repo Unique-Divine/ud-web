@@ -9,9 +9,9 @@
  * MDX imports, exports, expressions, and JSX are removed or reduced to text,
  * HTML comments are dropped, and site-relative URLs become absolute.
  */
+import yaml from "js-yaml"
 import type { Definition, Html, Image, Link, Nodes, Parent, Root } from "mdast"
 import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx"
-import yaml from "js-yaml"
 import remarkGfm from "remark-gfm"
 import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
@@ -282,7 +282,10 @@ export const linkDestination = (raw: string) => {
  * GFM table cell.
  */
 export const linkLabel = (text: string) =>
-  text.replace(/\s+/g, " ").trim().replace(/([\\[\]|])/g, "\\$1")
+  text
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/([\\[\]|])/g, "\\$1")
 
 /** Embedded media that a copy links to by its `src`, or `data` for objects. */
 const embedElements = new Set([
@@ -307,7 +310,7 @@ const mediaElements = new Set(["audio", "object", "picture", "svg", "video"])
 type JsxElement = MdxJsxFlowElement | MdxJsxTextElement
 const isJsx = (node: Nodes): node is JsxElement =>
   node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement"
-const jsxName = (node: Nodes) => (isJsx(node) ? (node.name ?? "") : "")
+const jsxName = (node: Nodes) => (isJsx(node) ? node.name ?? "" : "")
 
 interface Edit {
   start: number
@@ -433,8 +436,7 @@ export async function reduceMarkdown(
         children.every(
           (child, i) =>
             (child.type === "paragraph" ||
-              (child.type === "mdxJsxFlowElement" &&
-                !child.children.length)) &&
+              (child.type === "mdxJsxFlowElement" && !child.children.length)) &&
             (i === 0 || !blankBetween(children[i - 1], child)),
         )
       const mark = edits.length
@@ -715,4 +717,14 @@ export function mdxLeftovers(markdown: string): string[] {
       /^(import|export)\s/.test(line) ||
       /<\/?[A-Z][A-Za-z.]*[\s/>]/.test(line.replace(/`[^`]*`/g, "")),
   )
+}
+
+export function deepenHeadings(body: string) {
+  const nodes = unified().use(remarkParse).parse(body).children
+  for (const node of nodes.reverse()) {
+    if (node.type !== "heading" || node.depth === 6) continue
+    const start = node.position!.start.offset!
+    body = body.slice(0, start) + "#" + body.slice(start)
+  }
+  return body
 }

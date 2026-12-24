@@ -54,6 +54,7 @@ export function isPublicPage(href: string): boolean {
 }
 
 export interface SitemapLink {
+  children?: SitemapLink[]
   href: string
   label: string
 }
@@ -127,6 +128,10 @@ export async function getSitemapSections(): Promise<SitemapSection[]> {
           .map((post) => ({
             href: getPermalink(post.permalink, "post"),
             label: post.title,
+            children: post.chapters?.map((c) => ({
+              href: getPermalink(c.permalink, "post"),
+              label: c.title,
+            })),
           }))
       : []
   const categories = [
