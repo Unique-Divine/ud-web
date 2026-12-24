@@ -33,16 +33,19 @@ const headings = i
 
 <div class="book">
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="/blog">Blog</a> / {
+    <a href="/blog">Blog</a>
+    {
       i > 0 && (
         <>
-          <a href={home} data-home>
-            {parent.title}
-          </a>{" "}
-          /{" "}
+          <>
+            <span>/</span>
+            <a href={home} data-home>
+              {parent.title}
+            </a>
+          </>
         </>
       )
-    }{post.title}
+    }
   </nav>
   <div class="reading">
     {
@@ -69,29 +72,20 @@ const headings = i
     }
     <article>
       <ArticleBody stickyToc headings={headings}>
-        <div class="byline">
-          Chapter {i + 1} of {units.length} · {post.readingTime} min read
-        </div>
         <h1>{post.title}</h1>
-        <p>
-          {post.author && <>{post.author} · </>}{
-            parent.slug.startsWith("00-01-01-")
-              ? "Draft"
-              : getFormattedDate(post.publishDate)
-          }{
-            post.category && (
-              <>
-                {" "}
-                ·{" "}
-                <a class="capitalize" href={"/category/" + post.category}>
-                  {post.category}
-                </a>
-              </>
-            )
-          }
-        </p>
-        <Tags tags={post.tags} />
         <div class="actions">
+          <span>
+            {
+              parent.slug.startsWith("00-01-01-") ? (
+                "Draft"
+              ) : (
+                <time datetime={post.publishDate.toISOString()}>
+                  {getFormattedDate(post.publishDate)}
+                </time>
+              )
+            }
+            · {post.readingTime} min read
+          </span>
           {
             copy && (
               <details>
@@ -138,7 +132,17 @@ const headings = i
             </section>
           )
         }
-        <SocialShare url={url} text={post.title} />
+        <footer class="publication-footer">
+          {
+            post.category && (
+              <a class="capitalize" href={"/category/" + post.category}>
+                {post.category}
+              </a>
+            )
+          }
+          <Tags tags={post.tags} />
+          <SocialShare class="share" url={url} text={post.title} />
+        </footer>
         <nav class="turn" aria-label="Chapter navigation">
           {
             prev && (
