@@ -5,7 +5,9 @@
   --muted: #55534a;
   --rule: #cbc5b6;
   --link: #006473;
-  background: linear-gradient(var(--aw-color-bg-page), var(--paper) 3rem) no-repeat, var(--paper);
+  background:
+    linear-gradient(var(--aw-color-bg-page), var(--paper) 3rem) no-repeat,
+    var(--paper);
   color: var(--ink);
   padding: 2rem 4vw 5rem;
   font:
@@ -110,39 +112,51 @@
   color: var(--muted);
 }
 .book .crumbs {
-  display:flex;
-  gap:.65rem;
-  margin-bottom:1.5rem;
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
 }
-.book :is(.crumbs,.publication-footer) a:hover {
-  color:var(--link);
-  text-decoration:underline;
+.book :is(.crumbs, .publication-footer) a:hover {
+  color: var(--link);
+  text-decoration: underline;
 }
-.book .actions, .book .publication-footer, .book .share {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:.5rem 1rem;
+.book .actions,
+.book .publication-footer,
+.book .share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
 }
-.book .actions > span:first-child {margin-right:auto}
+.book .actions > span:first-child {
+  margin-right: auto;
+}
 .book .publication-footer {
   margin-top: 2.5rem;
-  font-size:.875rem;
-  color:var(--muted);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 .book .publication-footer li {
-  margin-block:.2rem;
-  background:var(--surface);
-  border-radius:.25rem;
+  margin-block: 0.2rem;
+  background: var(--surface);
+  border-radius: 0.25rem;
 }
-.book .publication-footer :is(a,svg,span) {color:inherit}
+.book .publication-footer :is(a, svg, span) {
+  color: inherit;
+}
 .book .share {
-  margin-left:auto;
-  gap:0;
+  margin-left: auto;
+  gap: 0;
 }
-.book .share a:hover {text-decoration:none}
-.book .share button {display:flex;color:var(--muted)}
-.book .share button:hover {color:var(--link)}
+.book .share a:hover {
+  text-decoration: none;
+}
+.book .share button {
+  display: flex;
+  color: var(--muted);
+}
+.book .share button:hover {
+  color: var(--link);
 }
 .book .chapter-list {
   align-self: start;
