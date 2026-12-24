@@ -11,7 +11,7 @@ book
   .addEventListener("click", () => help.showModal())
 document.addEventListener("click", (e) => {
   for (const menu of book.querySelectorAll<HTMLDetailsElement>(
-    ".chapter-list[open], .actions > details[open]",
+    ".chapter-list[open]",
   )) {
     if (!menu.contains(e.target as Node)) menu.open = false
   }
@@ -37,7 +37,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key === "Escape") {
     for (const menu of book.querySelectorAll<HTMLDetailsElement>(
-      ".chapter-list[open], .actions > details[open]",
+      ".chapter-list[open]",
     )) {
       menu.open = false
       menu.querySelector("summary")?.focus({ preventScroll: true })
@@ -54,30 +54,6 @@ document.addEventListener("keydown", (e) => {
           : ""
   if (selector) book.querySelector<HTMLAnchorElement>(selector)?.click()
 })
-for (const button of book.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
-  button.onclick = async () => {
-    const status = button.parentElement!.querySelector("output")!
-    try {
-      const text = fetch(button.dataset.copy!).then((response) => {
-        if (!response.ok) throw Error()
-        return response.text()
-      })
-      // Safari needs the clipboard call during user activation.
-      if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            "text/plain": text.then(
-              (value) => new Blob([value], { type: "text/plain" }),
-            ),
-          }),
-        ])
-      } else await navigator.clipboard.writeText(await text)
-      status.textContent = "Copied"
-    } catch {
-      status.textContent = "Copy failed. Use Download Markdown."
-    }
-  }
-}
 const template = book.querySelector<HTMLTemplateElement>(
   "template[data-figure]",
 )!

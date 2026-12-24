@@ -28,7 +28,7 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.book :is(summary, button) {
+.book :where(summary, button) {
   cursor: pointer;
   color: var(--link);
 }
@@ -187,20 +187,9 @@
   padding: 1em 0;
   margin: 1.5em 0;
 }
-.book .actions details > * + * {
-  display: grid;
-  text-align: left;
-  justify-items: start;
-}
 .book .turn a:last-child {
   margin-left: auto;
   text-align: right;
-}
-.book [data-shortcuts] {
-  margin: auto;
-  padding: 2rem;
-  background: var(--surface);
-  color: var(--ink);
 }
 .book [data-shortcuts]::backdrop {
   background: #0009;
@@ -278,4 +267,103 @@
 .book .chapter-list small {
   flex: none;
   white-space: nowrap;
+}
+.book .ex-copy-action {
+  --copy-llm-muted: var(--muted);
+  --copy-llm-accent: var(--link);
+  --copy-llm-panel: var(--paper);
+  --copy-llm-text: var(--ink);
+  align-items: center;
+}
+.book .ex-copy-toggle,
+.book [data-shortcuts] button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.35rem;
+  color: var(--muted);
+}
+.book .ex-copy-options {
+  position: absolute;
+  z-index: 32;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  padding: 0.35rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 22px #0002;
+}
+.book .ex-copy-options > * {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  padding: 0.5rem 0.75rem;
+}
+.book .ex-copy-options a {
+  border-top: 1px solid var(--rule);
+}
+.book
+  :is(.ex-copy-options > *, .ex-copy-toggle, [data-shortcuts] button):hover {
+  background: var(--surface);
+}
+.book [data-help] {
+  display: none;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@media (any-hover: hover) {
+  .book [data-help] {
+    display: flex;
+  }
+}
+.book [data-shortcuts] {
+  margin: auto;
+  width: min(25rem, 92vw);
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  box-shadow: 0 12px 48px #0003;
+  font-size: 0.925rem;
+}
+.book [data-shortcuts] :is(form, dl div) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+}
+.book [data-shortcuts] h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.book [data-shortcuts] h3 {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 1.25rem 0 0.4rem;
+  letter-spacing: normal;
+}
+.book [data-shortcuts] dd {
+  display: flex;
+  gap: 0.35rem;
+}
+.book [data-shortcuts] kbd {
+  text-align: center;
+  min-width: 1.7rem;
+  line-height: 1.6rem;
+  padding-inline: 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
 }

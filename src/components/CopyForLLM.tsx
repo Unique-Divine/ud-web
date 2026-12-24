@@ -7,6 +7,7 @@
  * `PageActions.astro` passes in.
  */
 import { useEffect, useId, useRef, useState } from "react"
+
 import "./CopyForLLM.css"
 
 export interface CopyForLLMProps {
@@ -14,6 +15,8 @@ export interface CopyForLLMProps {
   markdown: string
   /** Context sentence placed before the page URL. */
   intro: string
+  canonical?: string
+  full?: string
 }
 
 /** Build the clipboard text: context, page URL, then the page Markdown. */
@@ -46,23 +49,59 @@ export default function CopyForLLM(props: CopyForLLMProps) {
       clearTimeout(reset.current)
     }
   }, [])
-  const showTooltip = (hovered || focused) && !dismissed
+  const [open, setOpen] = useState(false)
+  const container = useRef<HTMLSpanElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open) return
+    function outside(event: Event) {
+      if (!container.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener("click", outside)
+    document.addEventListener("focusin", outside)
+    return () => {
+      document.removeEventListener("click", outside)
+      document.removeEventListener("focusin", outside)
+    }
+  }, [open])
+  const showTooltip = (hovered || focused) && !dismissed && !open
   const label =
     state === "copying"
       ? "Copying…"
       : state === "copied"
-      ? "Copied!"
-      : "Copy for LLM"
-  async function copy() {
+        ? "Copied!"
+        : "Copy for LLM"
+  async function copy(full?: string) {
+    if (open) {
+      setOpen(false)
+      toggle.current?.focus()
+    }
     if (pending.current) return
     pending.current = true
     clearTimeout(reset.current)
     setFailed(false)
     setState("copying")
     try {
-      await navigator.clipboard.writeText(
-        pageMarkdown(props, window.location.href),
-      )
+      const url = props.canonical ?? window.location.href
+      if (full) {
+        const text = fetch(full).then(async (response) => {
+          if (!response.ok) throw Error("Markdown unavailable")
+          return pageMarkdown(
+            { intro: props.intro, markdown: await response.text() },
+            url,
+          )
+        })
+        // Safari needs the clipboard call during user activation.
+        if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/plain": text.then(
+                (value) => new Blob([value], { type: "text/plain" }),
+              ),
+            }),
+          ])
+        } else await navigator.clipboard.writeText(await text)
+      } else await navigator.clipboard.writeText(pageMarkdown(props, url))
       if (!active.current) return
       setState("copied")
       reset.current = setTimeout(() => setState("idle"), 2000)
@@ -77,24 +116,31 @@ export default function CopyForLLM(props: CopyForLLMProps) {
   return (
     <span
       className="ex-copy-action"
-      onMouseEnter={() => {
-        setHovered(true)
-        setDismissed(false)
+      ref={container}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setDismissed(true)
+          if (open) {
+            setOpen(false)
+            toggle.current?.focus()
+          }
+        }
       }}
-      onMouseLeave={() => setHovered(false)}
     >
       <button
         type="button"
         className="ex-copy-llm"
+        onMouseEnter={() => {
+          setHovered(true)
+          setDismissed(false)
+        }}
+        onMouseLeave={() => setHovered(false)}
         onClick={() => void copy()}
         onFocus={() => {
           setFocused(true)
           setDismissed(false)
         }}
         onBlur={() => setFocused(false)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setDismissed(true)
-        }}
         aria-disabled={state === "copying"}
         aria-busy={state === "copying"}
         aria-describedby={showTooltip ? tooltipId : undefined}
@@ -126,12 +172,58 @@ export default function CopyForLLM(props: CopyForLLMProps) {
         </svg>
         <span>{label}</span>
       </button>
+      {props.full && (
+        <>
+          <button
+            type="button"
+            ref={toggle}
+            className="ex-copy-toggle"
+            aria-expanded={open}
+            aria-label="More Markdown options"
+            onClick={() => setOpen(!open)}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <span className="ex-copy-options" hidden={!open}>
+            <button type="button" onClick={() => void copy()}>
+              Copy this page
+            </button>
+            <button type="button" onClick={() => void copy(props.full)}>
+              Copy complete publication
+            </button>
+            <a
+              href={props.full}
+              download
+              onClick={() => {
+                setOpen(false)
+                toggle.current?.focus()
+              }}
+            >
+              Download Markdown
+            </a>
+          </span>
+        </>
+      )}
       <span
         className="ex-copy-announcement"
         aria-live="polite"
         aria-atomic="true"
       >
-        {failed ? "Could not copy to clipboard." : state === "idle" ? "" : label}
+        {failed
+          ? "Could not copy to clipboard."
+          : state === "idle"
+            ? ""
+            : label}
       </span>
       {showTooltip && (
         <span id={tooltipId} role="tooltip" className="ex-copy-tooltip">

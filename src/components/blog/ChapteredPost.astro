@@ -2,11 +2,15 @@
 import "@fontsource/stix-two-math/latin-400.css"
 import "@fontsource-variable/inter/index.css"
 
+import { Icon } from "astro-icon/components"
+
 import type { Post } from "~/types"
+import { getPageCopy } from "~/utils/markdown-copies"
 import { getFormattedDate } from "~/utils/utils"
 
 import diagramStyles from "../common/expandable-diagram.css?raw"
 import SocialShare from "../common/SocialShare.astro"
+import CopyForLLM from "../CopyForLLM"
 import ArticleBody from "./ArticleBody.astro"
 import Tags from "./Tags.astro"
 
@@ -25,6 +29,7 @@ const prev = units[i - 1],
   next = units[i + 1]
 const Content = post.Content!
 const home = "/" + parent.permalink
+const page = copy ? await getPageCopy(Astro.url.pathname) : undefined
 const full = home + "/full.md"
 const headings = i
   ? post.headings
@@ -67,6 +72,12 @@ const headings = i
               </a>
             ))}
           </nav>
+          {Panel === "div" && (
+            <button data-help aria-haspopup="dialog">
+              <Icon name="tabler:keyboard" width={18} height={18} /> Keyboard
+              shortcuts
+            </button>
+          )}
         </Panel>
       ))
     }
@@ -87,29 +98,15 @@ const headings = i
             · {post.readingTime} min read
           </span>
           {
-            copy && (
-              <details>
-                <>
-                  <summary>Copy for LLM</summary>
-                  <div>
-                    <>
-                      <button data-copy={"/" + post.permalink + ".md"}>
-                        {i ? "Copy this chapter" : "Copy overview"}
-                      </button>
-                      <button data-copy={full}>
-                        Copy complete publication
-                      </button>
-                      <a href={full} download>
-                        Download Markdown
-                      </a>
-                      <output aria-live="polite" />
-                    </>
-                  </div>
-                </>
-              </details>
+            page && (
+              <CopyForLLM
+                client:load
+                {...page}
+                canonical={String(url)}
+                full={full}
+              />
             )
           }
-          <button data-help>Shortcuts <kbd>?</kbd></button>
         </div>
         <div class="text-body"><Content /></div>
         {
@@ -167,14 +164,46 @@ const headings = i
       </ArticleBody>
     </article>
   </div>
-  <dialog data-shortcuts aria-label="Keyboard shortcuts">
-    <form method="dialog"><button class="float-right">Close ×</button></form>
-    <h2>Shortcuts</h2>
-    <p>
-      [ Previous chapter<br />] Next chapter<br />- Overview<br />Ctrl U / Ctrl
-      D Scroll half a page up / down<br />? Show shortcuts<br />Escape Close
-      menu or dialog
-    </p>
+  <dialog data-shortcuts aria-labelledby="shortcut-title">
+    <form method="dialog">
+      <h2 id="shortcut-title">Keyboard shortcuts</h2>
+      <button autofocus aria-label="Close shortcuts"
+        ><Icon name="tabler:x" width={20} height={20} /></button
+      >
+    </form>
+    {
+      Object.entries({
+        Navigation: [
+          ["Previous page", "["],
+          ["Next page", "]"],
+          ["Publication overview", "-"],
+        ],
+        Reading: [
+          ["Scroll up half a page", "Ctrl", "U"],
+          ["Scroll down half a page", "Ctrl", "D"],
+        ],
+        Help: [
+          ["Show shortcuts", "?"],
+          ["Close", "Esc"],
+        ],
+      }).map(([title, rows]) => (
+        <section>
+          <h3>{title}</h3>
+          <dl>
+            {rows.map(([label, ...keys]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>
+                  {keys.map((key) => (
+                    <kbd>{key}</kbd>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
   </dialog>
   <template data-figure>
     <expandable-diagram class="ed-diagram"
