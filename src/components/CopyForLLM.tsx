@@ -32,6 +32,17 @@ export function pageMarkdown(
   return `${intro} Page: ${url.href}\n\n${body}\n`
 }
 
+export async function publicationMarkdown(
+  full: NonNullable<CopyForLLMProps["full"]>,
+) {
+  const response = await fetch(full.href)
+  if (!response.ok) throw Error("Markdown unavailable")
+  return pageMarkdown(
+    { intro: full.intro, markdown: await response.text() },
+    full.canonical,
+  )
+}
+
 export default function CopyForLLM(props: CopyForLLMProps) {
   const [state, setState] = useState<"idle" | "copying" | "copied">("idle")
   const [hovered, setHovered] = useState(false)
@@ -55,7 +66,10 @@ export default function CopyForLLM(props: CopyForLLMProps) {
   useEffect(() => {
     if (!open) return
     function outside(event: Event) {
-      if (!container.current?.contains(event.target as Node)) setOpen(false)
+      if (container.current?.contains(event.target as Node)) return
+      if (container.current?.contains(document.activeElement))
+        toggle.current?.focus({ preventScroll: true })
+      setOpen(false)
     }
     document.addEventListener("click", outside)
     document.addEventListener("focusin", outside)
@@ -85,13 +99,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
       const url = props.canonical ?? window.location.href
       if (!navigator.clipboard) throw Error("Clipboard unavailable")
       if (full) {
-        const text = fetch(full.href).then(async (response) => {
-          if (!response.ok) throw Error("Markdown unavailable")
-          return pageMarkdown(
-            { intro: full.intro, markdown: await response.text() },
-            full.canonical,
-          )
-        })
+        const text = publicationMarkdown(full)
         // Safari needs the clipboard call during user activation.
         if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
           await navigator.clipboard.write([
@@ -205,6 +213,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
             <a
               href={props.full.href}
               download
+              aria-label="Download Markdown for the complete publication"
               onClick={() => {
                 setOpen(false)
                 toggle.current?.focus()

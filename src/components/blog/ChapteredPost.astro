@@ -78,13 +78,11 @@ const headings = i
                 {j ? unit.title : "Overview"}
               </a>
             ))}
-          </nav>
-          {Panel === "div" && (
-            <button data-help aria-haspopup="dialog">
+            <button data-help hidden aria-haspopup="dialog">
               <Icon name="tabler:keyboard" width={18} height={18} /> Keyboard
               shortcuts
             </button>
-          )}
+          </nav>
         </Panel>
       ))
     }

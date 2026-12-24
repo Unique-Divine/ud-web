@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 
-import { pageMarkdown } from "./CopyForLLM"
+import { pageMarkdown, publicationMarkdown } from "./CopyForLLM"
 
 describe("pageMarkdown", () => {
   const intro = 'This is "Block Latency", a page on uniquedivine.com.'
@@ -32,4 +32,15 @@ describe("pageMarkdown", () => {
     expect(text).toContain("[Projects](https://uniquedivine.com/code/projects)")
     expect(text).toContain("[Nibiru](https://nibiru.fi)")
   })
+})
+
+test("complete Markdown cites the overview and includes the fetched chapters", async () => {
+  const text = await publicationMarkdown({
+    href: "data:text/plain,%23%20Overview%0A%23%20Settlement",
+    intro: "Orders.",
+    canonical: "https://uniquedivine.com/blog/orders",
+  })
+  expect(text).toBe(
+    "Orders. Page: https://uniquedivine.com/blog/orders\n\n# Overview\n# Settlement\n",
+  )
 })
