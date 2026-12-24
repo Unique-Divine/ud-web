@@ -84,14 +84,15 @@ buildTest("every page with a Markdown copy shows the button", () => {
     const document = parse(read(`${page.slice(1)}/index.html`))
     if (querySelectorAll(document, ".book").length) {
       const parent = page.split("/").slice(0, 3).join("/")
-      const targets = querySelectorAll(document, "button[data-copy]").map(
-        (button) => button.attributes["data-copy"],
+      const [download] = querySelectorAll(
+        document,
+        ".ex-copy-options a[download]",
       )
-      expect(targets).toEqual([`${page}.md`, `${parent}/full.md`])
-      for (const target of targets)
-        expect(read(target.slice(1)).trim().length).toBeGreaterThan(0)
-      expect(buttonProps(page)).toBeUndefined()
-      continue
+      expect(download.attributes.href).toBe(parent + "/full.md")
+      expect(read(parent.slice(1) + "/full.md").trim().length).toBeGreaterThan(
+        0,
+      )
+      expect(buttonProps(page)?.intro).toContain("a page on uniquedivine.com")
     }
     expect([page, buttonProps(page)?.markdown]).toEqual([
       page,
@@ -103,13 +104,7 @@ buildTest("every page with a Markdown copy shows the button", () => {
 buildTest("pages without copyForLlm show no button", () => {
   const copies = new Set(pagesWithCopies())
   const extra = allPages().filter(
-    (page) =>
-      !copies.has(page) &&
-      (buttonProps(page) ||
-        querySelectorAll(
-          parse(read(page ? `${page.slice(1)}/index.html` : "index.html")),
-          "button[data-copy]",
-        ).length),
+    (page) => !copies.has(page) && buttonProps(page),
   )
   expect(extra).toEqual([])
   for (const page of ["", "/about", "/contact", "/blog", "/code/projects"])
