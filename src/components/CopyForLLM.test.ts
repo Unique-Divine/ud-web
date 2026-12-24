@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test"
+import { describe, expect, spyOn, test } from "bun:test"
 
 import { pageMarkdown, publicationMarkdown } from "./CopyForLLM"
 
@@ -43,4 +43,21 @@ test("complete Markdown cites the overview and includes the fetched chapters", a
   expect(text).toBe(
     "Orders. Page: https://uniquedivine.com/blog/orders\n\n# Overview\n# Settlement\n",
   )
+})
+
+test("a failed publication request never supplies an error page to the clipboard", async () => {
+  const request = spyOn(globalThis, "fetch").mockResolvedValueOnce(
+    new Response("Not found", { status: 404 }),
+  )
+  try {
+    expect(
+      await publicationMarkdown({
+        href: "/full.md",
+        canonical: "https://uniquedivine.com/blog/orders",
+        intro: "Orders.",
+      }).catch((error) => error.message),
+    ).toBe("Markdown unavailable")
+  } finally {
+    request.mockRestore()
+  }
 })

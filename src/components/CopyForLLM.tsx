@@ -118,6 +118,7 @@ export default function CopyForLLM(props: CopyForLLMProps) {
       if (!active.current) return
       setState("idle")
       setFailed(true)
+      if (props.full) reset.current = setTimeout(() => setFailed(false), 5000)
     } finally {
       pending.current = false
     }

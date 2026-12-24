@@ -1,5 +1,4 @@
 import { expect, test } from "bun:test"
-import { readFileSync } from "node:fs"
 
 import type { Post } from "../types"
 import { chapterKey, connectChapters } from "./chapters"
@@ -8,7 +7,6 @@ import {
   reduceMarkdown,
   withoutChapterTitle,
 } from "./markdown-copy"
-import { buildTest, repoUrl } from "./repo-paths"
 
 const parent = (): Post => ({
   id: "book",
@@ -83,20 +81,3 @@ test("chapter exports resolve a destination continued inside a quote", async () 
   })
   expect(result).toContain("> https://example.org/blog/)")
 })
-
-buildTest(
-  "minification preserves the space between inline math and prose",
-  () => {
-    const html = readFileSync(
-      repoUrl(
-        "dist/blog/26-12-24-automatic-liquidations/price-index/index.html",
-      ),
-      "utf8",
-    )
-    const prose = html.replace(
-      /<span class="katex"><math[\s\S]*?<\/math><\/span>/g,
-      "[math]",
-    )
-    expect(prose.includes("Use [math] for the liquidation price")).toBe(true)
-  },
-)

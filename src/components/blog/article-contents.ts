@@ -15,6 +15,7 @@ function initializeContents(root: HTMLElement) {
   const rail = root.closest(".book")
     ? root.querySelector<HTMLElement>(".article-contents-desktop")
     : null
+  let wasMobile = false
   let pending = false
 
   function update() {
@@ -47,7 +48,7 @@ function initializeContents(root: HTMLElement) {
           rail &&
           !mobile &&
           rail.contains(link) &&
-          !link.hasAttribute("aria-current")
+          (wasMobile || !link.hasAttribute("aria-current"))
         ) {
           const bounds = rail.getBoundingClientRect()
           const item = link.getBoundingClientRect()
@@ -59,6 +60,7 @@ function initializeContents(root: HTMLElement) {
         currentLabel.title = link.textContent ?? ""
       } else link.removeAttribute("aria-current")
     }
+    wasMobile = mobile
     for (const { element } of sections) {
       if (element) element.style.scrollMarginTop = `${threshold}px`
     }
