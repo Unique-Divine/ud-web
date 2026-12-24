@@ -10,11 +10,7 @@ book
   .querySelector("[data-help]")!
   .addEventListener("click", () => help.showModal())
 document.addEventListener("click", (e) => {
-  for (const menu of book.querySelectorAll<HTMLDetailsElement>(
-    ".chapter-list[open]",
-  )) {
-    if (!menu.contains(e.target as Node)) menu.open = false
-  }
+  if (!list.contains(e.target as Node)) list.open = false
 })
 document.addEventListener("keydown", (e) => {
   if (
@@ -35,13 +31,9 @@ document.addEventListener("keydown", (e) => {
     window.scrollBy(0, innerHeight * (e.key === "u" ? -0.5 : 0.5))
     return
   }
-  if (e.key === "Escape") {
-    for (const menu of book.querySelectorAll<HTMLDetailsElement>(
-      ".chapter-list[open]",
-    )) {
-      menu.open = false
-      menu.querySelector("summary")?.focus({ preventScroll: true })
-    }
+  if (e.key === "Escape" && list.open) {
+    list.open = false
+    list.querySelector("summary")?.focus({ preventScroll: true })
   }
   if (e.key === "?") help.showModal()
   const selector =

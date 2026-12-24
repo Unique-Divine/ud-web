@@ -57,11 +57,14 @@ const headings = i
       (["details", "div"] as const).map((Panel) => (
         <Panel class="chapter-list">
           {Panel === "details" ? (
-            <summary>Chapters</summary>
+            <summary>
+              Contents{" "}
+              <Icon name="tabler:chevron-down" width={16} height={16} />
+            </summary>
           ) : (
-            <strong>Chapters</strong>
+            <strong>Contents</strong>
           )}
-          <nav aria-label="Chapters">
+          <nav aria-label="Contents">
             {units.map((unit, j) => (
               <a
                 href={"/" + unit.permalink}
@@ -115,7 +118,7 @@ const headings = i
               <>
                 <h2>Contents</h2>
                 <p>
-                  {units.length} chapters · {parent.totalMinutes} minutes
+                  {units.length} pages · {parent.totalMinutes} minutes
                 </p>
                 <ol>
                   {units.map((u, j) => (
@@ -140,26 +143,32 @@ const headings = i
           <Tags tags={post.tags} />
           <SocialShare class="share" url={url} text={post.title} />
         </footer>
-        <nav class="turn" aria-label="Chapter navigation">
+        <nav class="turn" aria-label="Publication navigation">
           {
             prev && (
               <a rel="prev" href={"/" + prev.permalink}>
-                ← Previous
-                <br />
+                <span>
+                  <Icon name="tabler:arrow-left" width={17} height={17} />{" "}
+                  Previous
+                </span>
                 {prev.title}
               </a>
             )
           }
-          {
-            next ? (
-              <a rel="next" href={"/" + next.permalink}>
-                Next →<br />
-                {next.title}
-              </a>
-            ) : (
-              <a href={home}>Return to overview</a>
-            )
-          }
+          <a
+            rel={next ? "next" : undefined}
+            href={next ? "/" + next.permalink : home}
+          >
+            <span
+              >{next ? "Next" : "Return to overview"}
+              <Icon
+                name={next ? "tabler:arrow-right" : "tabler:arrow-back-up"}
+                width={17}
+                height={17}
+              /></span
+            >
+            {next?.title ?? parent.title}
+          </a>
         </nav>
       </ArticleBody>
     </article>
