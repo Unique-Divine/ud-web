@@ -39,7 +39,8 @@
   margin: 1.6em 0 0.65em;
 }
 .book h1 {
-  font-size: clamp(2.125rem, 5vw, 3rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900;
   text-wrap: balance;
   margin: 0 0 0.25em;
 }
