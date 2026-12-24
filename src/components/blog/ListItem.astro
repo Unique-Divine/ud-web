@@ -30,12 +30,12 @@ const link = APP_BLOG?.post?.isEnabled
       <a class="relative block group" href={link ?? "javascript:void(0)"}>
         <div
           class={
-            post.kind === "skill"
+            post.kind === "skill" || post.chapters
               ? "relative aspect-[40/21] overflow-hidden rounded shadow-lg bg-[#10192f]"
               : "relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden bg-gray-400 dark:bg-slate-700 rounded shadow-lg"
           }
         >
-          {post.kind === "skill" ? (
+          {post.kind === "skill" || post.chapters ? (
             <img
               src={String(image)}
               width="1200"

@@ -30,7 +30,16 @@ const href = APP_BLOG.post.isEnabled
       class="post-cover relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800"
     >
       {
-        image ? (
+        image && post.chapters ? (
+          <img
+            class="absolute inset-0 w-full h-full object-contain"
+            src={String(image)}
+            alt=""
+            width="1200"
+            height="630"
+            loading="lazy"
+          />
+        ) : image ? (
           <Image
             src={image}
             class="absolute inset-0 h-full w-full object-cover"
