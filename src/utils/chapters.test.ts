@@ -71,3 +71,13 @@ test("chapter copies strip setext titles and leave math alone", async () => {
     }),
   ).toBe(body + "\n")
 })
+
+test("chapter exports resolve a destination continued inside a quote", async () => {
+  const result = await reduceMarkdown("> [See](\n> /blog/)", {
+    chaptered: true,
+    mdx: false,
+    page: "https://example.org/book",
+    site: "https://example.org",
+  })
+  expect(result).toContain("> https://example.org/blog/)")
+})

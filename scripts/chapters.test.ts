@@ -69,6 +69,7 @@ test("rewrite nested destinations without changing titles, site links or equatio
     writeFileSync(
       folder + "/01-start.md",
       '# Start\n\n[![View](./images/test.svg#figure "./images/test.svg#figure")](README.md "README.md")\n\n[Price](README.md#price-x-_i--y_j)\n\n' +
+        "> [Chapter](\n> README.md)\n\n> [ref]:\n> <README.md>\n\n![Read [this](README.md)](images/test.svg)\n\n" +
         equation,
     )
     expect((await importBook(folder, false, tmp)).assets).toBe(1)
@@ -78,6 +79,11 @@ test("rewrite nested destinations without changing titles, site links or equatio
     )
     expect(result).toContain(
       '[![View](/publications/example/test.svg#figure "./images/test.svg#figure")](/blog/00-01-01-example "README.md")',
+    )
+    expect(result).toContain("> [Chapter](\n> /blog/00-01-01-example)")
+    expect(result).toContain("> [ref]:\n> </blog/00-01-01-example>")
+    expect(result).toContain(
+      "![Read [this](README.md)](/publications/example/test.svg)",
     )
     expect(result).toContain(equation)
   } finally {

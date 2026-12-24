@@ -13,6 +13,7 @@ import yaml from "js-yaml"
 
 import { chapterKey, slugPattern } from "../src/utils/chapters"
 import { markdownPlugins } from "../src/utils/frontmatter.mjs"
+import { markdownDestinations } from "../src/utils/markdown-destinations"
 import { postPermalink } from "../src/utils/post-routes"
 import {
   references,
@@ -158,6 +159,7 @@ export async function importBook(
   for (const doc of docs) {
     let { body } = doc
     if (doc.meta.image) doc.meta.image = asset(String(doc.meta.image))
+    const destinations = markdownDestinations(body)
     const edits = []
     for (const node of references(body)) {
       const { url, position } = node
@@ -165,22 +167,14 @@ export async function importBook(
       const [local, hash] = url.split("#")
       const target = docs.find((d) => d.name === local.replace(/^\.\//, ""))
       const dest = (target?.path ?? asset(local)) + (hash ? "#" + hash : "")
-      // Start after a link's children so a linked image and its title stay intact.
-      const start =
-        (node.type === "link" && node.children.at(-1)?.position?.end.offset) ||
-        position!.start.offset!
-      const raw = body.slice(start, position!.end.offset!)
-      const prefix = raw.match(
-        node.type === "definition" ? /^\[.*?\]:\s*<?/s : /^.*?\]\(\s*<?/s,
-      )?.[0]
-      if (!prefix || !raw.startsWith(url, prefix.length))
-        throw Error("Unsupported link " + url)
-      edits.push({ offset: start + prefix.length, url, dest })
+      const span = destinations.get(position!.start.offset!)
+      if (!span) throw Error("Unsupported link " + url)
+      edits.push({ ...span, dest })
     }
-    for (const { offset, url, dest } of edits.sort(
-      (a, b) => b.offset - a.offset,
+    for (const { start, end, dest } of edits.sort(
+      (a, b) => b.start - a.start,
     )) {
-      body = body.slice(0, offset) + dest + body.slice(offset + url.length)
+      body = body.slice(0, start) + dest + body.slice(end)
     }
     const { metadata } = await processor.render(body, {
       frontmatter: { ...doc.meta },

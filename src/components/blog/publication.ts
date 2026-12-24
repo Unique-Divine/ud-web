@@ -1,13 +1,10 @@
 import "../common/expandable-diagram"
 
 const book = document.querySelector<HTMLElement>(".book")!
-const list = book.querySelector<HTMLDetailsElement>(".chapter-list")!
-const wide = matchMedia("(min-width:1024px)")
-function resize() {
-  list.open = wide.matches
-}
-resize()
-wide.addEventListener("change", resize)
+const list = book.querySelector<HTMLDetailsElement>("details.chapter-list")!
+matchMedia("(min-width:1024px)").addEventListener("change", () => {
+  list.open = false
+})
 const help = book.querySelector<HTMLDialogElement>("[data-shortcuts]")!
 book
   .querySelector("[data-help]")!
@@ -16,7 +13,6 @@ document.addEventListener("click", (e) => {
   for (const menu of book.querySelectorAll<HTMLDetailsElement>(
     ".chapter-list[open], .actions > details[open]",
   )) {
-    if (menu === list && wide.matches) continue
     if (!menu.contains(e.target as Node)) menu.open = false
   }
 })
@@ -43,10 +39,8 @@ document.addEventListener("keydown", (e) => {
     for (const menu of book.querySelectorAll<HTMLDetailsElement>(
       ".chapter-list[open], .actions > details[open]",
     )) {
-      if (menu !== list || !wide.matches) {
-        menu.open = false
-        menu.querySelector("summary")?.focus({ preventScroll: true })
-      }
+      menu.open = false
+      menu.querySelector("summary")?.focus({ preventScroll: true })
     }
   }
   if (e.key === "?") help.showModal()

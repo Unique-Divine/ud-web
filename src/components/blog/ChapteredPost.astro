@@ -45,22 +45,28 @@ const headings = i
     }{post.title}
   </nav>
   <div class="reading">
-    <details class="chapter-list">
-      <summary>Chapters</summary>
-      <nav aria-label="Chapters">
-        {
-          units.map((unit, j) => (
-            <a
-              href={"/" + unit.permalink}
-              aria-current={i === j ? "page" : undefined}
-            >
-              <small>{String(j + 1).padStart(2, "0")}</small>
-              {j ? unit.title : "Overview"}
-            </a>
-          ))
-        }
-      </nav>
-    </details>
+    {
+      (["details", "div"] as const).map((Panel) => (
+        <Panel class="chapter-list">
+          {Panel === "details" ? (
+            <summary>Chapters</summary>
+          ) : (
+            <strong>Chapters</strong>
+          )}
+          <nav aria-label="Chapters">
+            {units.map((unit, j) => (
+              <a
+                href={"/" + unit.permalink}
+                aria-current={i === j ? "page" : undefined}
+              >
+                <small>{String(j + 1).padStart(2, "0")}</small>
+                {j ? unit.title : "Overview"}
+              </a>
+            ))}
+          </nav>
+        </Panel>
+      ))
+    }
     <article>
       <ArticleBody stickyToc headings={headings}>
         <div class="byline">

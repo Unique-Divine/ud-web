@@ -18,6 +18,7 @@ import remarkParse from "remark-parse"
 import { unified } from "unified"
 
 import { parseChapter } from "./frontmatter.mjs"
+import { markdownDestinations } from "./markdown-destinations"
 
 /** Markdown copy path for a page: `/blog/x` becomes `/blog/x.md`. */
 export function markdownCopyHref(page: string): string {
@@ -337,6 +338,7 @@ export async function reduceMarkdown(
     options.chaptered && !options.mdx
       ? parseChapter(source)
       : parseMarkdown(source, options.mdx)
+  let destinations: ReturnType<typeof markdownDestinations> | undefined
   const modules = new Map<string, string>()
   const edits: Edit[] = []
 
@@ -617,6 +619,14 @@ export async function reduceMarkdown(
       case "link": {
         const link = node as Link
         const absolute = absoluteLink(link.url, page, site, options.base)
+        if (options.chaptered && !options.mdx && absolute !== link.url) {
+          destinations ??= markdownDestinations(source)
+          const span = destinations.get(start(node))
+          if (span) {
+            edits.push({ ...span, text: absolute })
+            break
+          }
+        }
         const text = source.slice(start(node), end(node))
         const at = text.lastIndexOf("](")
         if (absolute !== link.url && at >= 0) {
