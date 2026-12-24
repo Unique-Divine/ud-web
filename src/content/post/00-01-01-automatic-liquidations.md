@@ -216,3 +216,5 @@ This checks the transition into each observed close. An earlier crossing that re
 | [53,151,630](https://rpc.nibiru.fi/block_results?height=53151630) | 0 | Short | 47575.449999999997 | 47585.610474523413476434 | 47587.849999999999 | 47585.610474523413476434 |
 | [53,153,314](https://rpc.nibiru.fi/block_results?height=53153314) | 38 | Short | 2.221 | 2.223595359091148268 | 2.2245 | 2.223595297725669849 |
 | [53,153,381](https://rpc.nibiru.fi/block_results?height=53153381) | 0 | Short | 47862.385000000002 | 47881.409381707974841183 | 47884.334999999999 | 47881.409381707974841183 |
+
+[Executing Conditional Orders on Sai](/blog/00-01-01-conditional-orders) follows the other orders sharing these execution slots.
