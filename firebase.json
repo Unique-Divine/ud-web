@@ -80,6 +80,11 @@
         "type": 301
       },
       {
+        "source": "/code/projects/herdr-tmux.md",
+        "destination": "/code/projects/herdr-jiyuu.md",
+        "type": 301
+      },
+      {
         "source": "/code/projects/rats-gans-disease",
         "destination": "/blog/20-11-15-rats-gans-disease",
         "type": 301
