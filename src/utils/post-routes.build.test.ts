@@ -1,5 +1,5 @@
 import { expect } from "bun:test"
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { parse } from "ultrahtml"
 import { querySelector } from "ultrahtml/selector"
 import { buildTest, repoUrl } from "~/utils/repo-paths"
@@ -19,6 +19,10 @@ buildTest("legacy Firebase redirects land directly on built canonical pages", ()
   for (const redirect of hosting.hosting.redirects) {
     expect(redirect.type).toBe(301)
     expect(sources.has(redirect.destination)).toBe(false)
+    if (redirect.destination.endsWith(".md")) {
+      expect(existsSync(new URL(redirect.destination.slice(1), dist))).toBe(true)
+      continue
+    }
     const document = parse(html(redirect.destination))
     expect(
       querySelector(document, 'link[rel="canonical"]')?.attributes.href,

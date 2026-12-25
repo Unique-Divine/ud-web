@@ -174,11 +174,10 @@ metadata. Installation checks the downloaded binary and replaces the installed
 one atomically. A failed check leaves the previous binary in place. Running
 sessions keep their loaded executable rather than being restarted by an update.
 
-I've also been developing `herdr-tmux`, an early personal tool for tmux-style
-pane layouts and numbered pane and agent pickers. Its layout commands rearrange
-existing panes while keeping their processes and scrollback alive. The CLI is
-still evolving; the release instructions distinguish local development from
-installation paths that depend on publication.
+The parts that don't need changes to Herdr itself live in a plugin,
+[Herdr Jiyuu](/code/projects/herdr-jiyuu). It edits tabs and panes as text in
+Neovim, jumps to panes and agents, and evens out split layouts. Panes keep their
+processes and scrollback when they move.
 
 This is where a configuration repository starts carrying more maintenance
 responsibility. Changes to the terminal need installation and verification

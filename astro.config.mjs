@@ -45,7 +45,7 @@ export default defineConfig({
       JSON.parse(
         readFileSync(new URL("./firebase.json", import.meta.url), "utf8"),
       )
-        .hosting.redirects.filter((entry) => !entry.source.endsWith("/"))
+        .hosting.redirects.filter((entry) => !/(\/|\.md)$/.test(entry.source))
         .map(({ source, destination }) => [source, destination]),
     ),
     "/discord-mcp/intent-review": "/discord-mcp",
