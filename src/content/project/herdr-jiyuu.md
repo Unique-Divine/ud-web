@@ -24,7 +24,7 @@ plain terminals.
 - **Move:** `J` and `K` move a pane or a whole tab. Cutting with `dd` and pasting
   with `p` works too.
 - **Close:** delete a row and leave it out.
-- **Save:** `:w` applies everything at once, and `:q!` throws the edits away.
+- **Save:** `:w` applies the edits, and `:q!` throws them away.
 
 Panes keep running when they move, so an agent in the middle of a task doesn't
 notice. Closing a pane does end what's running in it, so saving lists the panes
@@ -46,8 +46,8 @@ spread split panes evenly across a tab, which I missed from tmux.
 Jiyuu (自由) means "freedom" in Japanese, and it's the name I gave [my tools
 repository](/code/projects/jiyuu). The plugin started as `herdr-tmux`, but it had
 stopped being about tmux. It's now where I put anything I want from Herdr that
-its API can do. It works with standard Herdr 0.9.5 or later, so you don't need
-[my fork](/code/projects/dotfiles).
+its API can do. It works with standard Herdr 0.9.5 or later. Only moving a whole
+tab to another workspace needs [my fork](/code/projects/dotfiles).
 
 The [README](https://github.com/Unique-Divine/dotfiles/blob/main/herdr-jiyuu/README.md)
 covers verified downloads, key bindings, and upgrading from `herdr-tmux`.
