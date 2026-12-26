@@ -4,9 +4,9 @@ summary: "Vim-style control for Herdr: edit tabs and panes as text, jump to any 
 icon: neovim
 links:
   - label: Documentation
-    href: https://github.com/Unique-Divine/dotfiles/blob/main/herdr-jiyuu/README.md
+    href: https://github.com/Unique-Divine/jiyuu/blob/main/herdr-jiyuu/README.md
   - label: Releases
-    href: https://github.com/Unique-Divine/dotfiles/releases?q=herdr-jiyuu
+    href: https://github.com/Unique-Divine/jiyuu/releases?q=herdr-jiyuu
 ---
 
 I keep my shells and coding agents in [Herdr](https://herdr.dev), a terminal
@@ -28,7 +28,8 @@ plain terminals.
 
 Panes keep running when they move, so an agent in the middle of a task doesn't
 notice. Closing a pane does end what's running in it, so saving lists the panes
-that will close and asks first.
+that will close and asks first. Codex and Claude chats get a chance to exit
+cleanly, so they can be resumed later.
 
 Herdr closes a tab when its last pane leaves. That makes trading panes between
 two single-pane tabs awkward, because one tab would disappear halfway through.
@@ -44,10 +45,11 @@ spread split panes evenly across a tab, which I missed from tmux.
 ## Why Jiyuu
 
 Jiyuu (自由) means "freedom" in Japanese, and it's the name I gave [my tools
-repository](/code/projects/jiyuu). The plugin started as `herdr-tmux`, but it had
-stopped being about tmux. It's now where I put anything I want from Herdr that
-its API can do. It works with standard Herdr 0.9.5 or later. Only moving a whole
-tab to another workspace needs [my fork](/code/projects/dotfiles).
+repository](/code/projects/jiyuu), where the plugin lives. It started as
+`herdr-tmux`, but it had stopped being about tmux. It's now where I put anything
+I want from Herdr that its API can do. It works with standard Herdr 0.9.5 or
+later. Only moving a whole tab to another workspace needs [my
+fork](/code/projects/dotfiles).
 
-The [README](https://github.com/Unique-Divine/dotfiles/blob/main/herdr-jiyuu/README.md)
+The [README](https://github.com/Unique-Divine/jiyuu/blob/main/herdr-jiyuu/README.md)
 covers verified downloads, key bindings, and upgrading from `herdr-tmux`.
