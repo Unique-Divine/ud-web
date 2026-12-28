@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { readdir, readFile } from "node:fs/promises"
-import yaml from "js-yaml"
-import { repoPath } from "~/utils/repo-paths"
+import { load } from "js-yaml"
 
 import {
   buildTimeline,
@@ -15,6 +14,7 @@ import {
   visibleCount,
 } from "~/components/home/skillSessions"
 import { HOME_SKILL_PICKS } from "~/utils/featured-skills"
+import { repoPath } from "~/utils/repo-paths"
 
 const script = fallbackScript("demo", "Does the thing.")
 
@@ -90,7 +90,7 @@ describe("skill session scripts", () => {
     const names = await Promise.all(
       files.map(async (file) => {
         const raw = await readFile(`${dir}${file}`, "utf8")
-        return (yaml.load(raw.split("---")[1]) as { name: string }).name
+        return (load(raw.split("---")[1]) as { name: string }).name
       }),
     )
     for (const { name } of SKILL_SESSION_SCRIPTS) expect(names).toContain(name)

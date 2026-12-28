@@ -31,7 +31,12 @@ const config = {
     "", // creates a blank line in the import block
     "^[.]",
   ],
-  overrides: [{ files: "*.astro", options: { parser: "astro" } }],
+  overrides: [
+    {
+      files: "*.astro",
+      options: { parser: "astro", astroCompressHTML: false },
+    },
+  ],
 }
 
 export default config
