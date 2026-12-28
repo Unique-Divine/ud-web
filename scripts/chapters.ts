@@ -9,7 +9,7 @@ import {
 import { basename, dirname, resolve } from "node:path"
 import { createMarkdownProcessor } from "@astrojs/markdown-remark"
 import { z } from "astro/zod"
-import yaml from "js-yaml"
+import { dump, load, YAML11_SCHEMA } from "js-yaml"
 
 import { chapterKey, slugPattern } from "../src/utils/chapters"
 import { markdownPlugins } from "../src/utils/frontmatter.mjs"
@@ -78,7 +78,7 @@ export async function importBook(
     const fm = text.match(/^---\n([\s\S]*?)\n---\n/)
     const body = text.slice(fm?.[0].length ?? 0).trim()
     return {
-      data: fm ? yaml.load(fm[1]) : {},
+      data: fm && fm[1].trim() ? load(fm[1], { schema: YAML11_SCHEMA }) : {},
       body,
       h1: body.match(/^# (.+)(?:\n|$)/)?.[1],
     }
@@ -201,7 +201,7 @@ export async function importBook(
     files.set(
       doc.file,
       (Object.keys(doc.meta).length
-        ? "---\n" + yaml.dump(doc.meta) + "---\n\n"
+        ? "---\n" + dump(doc.meta) + "---\n\n"
         : "") +
         body +
         "\n",

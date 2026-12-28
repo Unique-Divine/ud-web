@@ -11,7 +11,7 @@ import {
 } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import yaml from "js-yaml"
+import { dump, load } from "js-yaml"
 import type { Nodes, Root } from "mdast"
 import { toString } from "mdast-util-to-string"
 import remarkGfm from "remark-gfm"
@@ -67,7 +67,8 @@ function splitMarkdown(raw: string): { data: Frontmatter; body: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
   return match
     ? {
-        data: (yaml.load(match[1]) as Frontmatter) ?? {},
+        data:
+          ((match[1].trim() ? load(match[1]) : undefined) as Frontmatter) ?? {},
         body: raw.slice(match[0].length),
       }
     : { data: {}, body: raw }
@@ -288,7 +289,7 @@ export async function importSkills(
   const manifest = {
     repository,
     revision: (folder && previous.revision) || revision,
-    dirty: folder ? previous.dirty ?? dirty : dirty,
+    dirty: folder ? (previous.dirty ?? dirty) : dirty,
     pages: {} as Record<
       string,
       {
@@ -324,7 +325,7 @@ export async function importSkills(
     await mkdir(path.dirname(rawDest), { recursive: true })
     await writeFile(
       dest,
-      `---\n${yaml.dump(metadata, { lineWidth: -1 })}---\n\n${page.content}`,
+      `---\n${dump(metadata, { lineWidth: -1 })}---\n\n${page.content}`,
     )
     await writeFile(rawDest, page.raw)
     manifest.pages[page.route] = {

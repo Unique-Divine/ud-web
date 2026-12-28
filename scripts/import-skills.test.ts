@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { createMarkdownProcessor } from "@astrojs/markdown-remark"
-import yaml from "js-yaml"
+import { load } from "js-yaml"
 
 import manifest from "~/data/skills-provenance.json"
 import { markdownPlugins } from "~/utils/frontmatter.mjs"
@@ -209,9 +209,10 @@ describe("public skills import", () => {
         `${root}src/content/skill/${route}.md`,
         "utf8",
       )
-      const data = yaml.load(
-        generated.match(/^---\n([\s\S]*?)\n---/)![1],
-      ) as Record<string, unknown>
+      const data = load(generated.match(/^---\n([\s\S]*?)\n---/)![1]) as Record<
+        string,
+        unknown
+      >
       expect(data.route).toBe(route)
       expect(data.source).toBe(page.source)
       expect(data.stickyToc).toBe(true)

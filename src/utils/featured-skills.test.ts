@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test"
 import { readdir, readFile } from "node:fs/promises"
-import yaml from "js-yaml"
-import { repoPath } from "~/utils/repo-paths"
+import { load } from "js-yaml"
 
 import {
   HOME_SKILL_PICKS,
   pickFeaturedSkills,
   type SkillSummarySource,
 } from "~/utils/featured-skills"
+import { repoPath } from "~/utils/repo-paths"
 
 const skill = (
   name: string,
@@ -47,7 +47,7 @@ describe("home page featured skills", () => {
     const skills = await Promise.all(
       files.map(async (file) => {
         const raw = await readFile(`${dir}${file}`, "utf8")
-        return yaml.load(raw.split("---")[1]) as SkillSummarySource
+        return load(raw.split("---")[1]) as SkillSummarySource
       }),
     )
     const featured = pickFeaturedSkills(skills)

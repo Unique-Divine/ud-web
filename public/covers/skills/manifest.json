@@ -1,147 +1,147 @@
 {
   "catalogue": {
     "title": "Agent skills.\nLess repeating myself.",
-    "input": "97ac8458e73944615ba436d9f50e56cd8a9e1adcbb7880c605fce54473db2092",
-    "sha256": "eb9be652eab62b2df32ed04123cecbf5f3b38a3c3a5bfea0b4d2d3154e41803d"
+    "input": "84e7ea0193d4278827dc7c8fd533835079823e5afb8fee5fc30f9b7492f3bb92",
+    "sha256": "880715018c5ddcc0792af44c90432df063146a70a3e116bbe52e42049f54505e"
   },
   "drill-spec": {
     "title": "drill-spec",
-    "input": "db613da44a89c058d955736692b3fc368ede4a1d320134ed7432d0173a2caca2",
-    "sha256": "949dd7887c913e33380bd9d759ae7e5c9abb6b2106eb58060757fe0720810851"
+    "input": "1a5abd4cf14254c50a788c603a8aa3ad2ffacab0edcf76eddd09c55ca2712d55",
+    "sha256": "0b5f44ba506586624d9b2beb5a9c38ebd1b99ca51dd4ca90bde75d1ea6502891"
   },
   "evm-rpc": {
     "title": "EVM RPC: Receipt and Trace Playbook",
-    "input": "8da6780a9525fdc939f82f63d0d1e5ec3dc6db5891da83b3f6d6a098c79405da",
-    "sha256": "8b7ee5ecfc1e87d910d82fad56856c474d538d99bad6e9140630a06a46e9c088"
+    "input": "5a5d2440be0b3e93de4ce935da787c3563d89d69ea66c562ae94ba57bf392925",
+    "sha256": "93ad47d6a2bbfcc193871059ba8b2472e8c964748bec32f918d1cc327ccdd8d9"
   },
   "frontend-design": {
     "title": "Frontend Design",
-    "input": "9459f5e84eca7666dbcd69bbf0b85af78adfd4d58306c00b19b83e11f6bf6ea3",
-    "sha256": "8490166c1a941d506507a458043df75edd1252a4a7705c44090f1f4e4777f3ad"
+    "input": "9c18d3a0ac5c6462c032ea148d24634b1439a3e7f92a02c2c9fd0ac7f21471bb",
+    "sha256": "376f330cca7a7b5a1217fc75713fafda43d42d17be8ac45f48285df819ca4b4f"
   },
   "gh-actionlint": {
     "title": "GH Actionlint",
-    "input": "1abf61a52757fabd2f017194023028d17f06e3cafb36a34a523cb99f64bea2ab",
-    "sha256": "8ac9cb55b0bdd0e4bd10f167d1bcde0f5c1d5251fbff142aeead12e312346a30"
+    "input": "0c706c38df38a3926b4713a51895767b8b44be9943cb5d067e1ec0fabea973aa",
+    "sha256": "c0150e8a4d9081854c8dd7ce2952212db7de777d0f90c53002194606d147f41a"
   },
   "gh-ci-watch": {
     "title": "GitHub CI Watch",
-    "input": "6f5ab77994b7f1edf8df40641d16098011fbab6c8372687b824cf991a436c486",
-    "sha256": "6f0d15d513b1bf2f9e8a4b9b39f64d416e18ad9fa56f109b4857888226baab91"
+    "input": "0017efba9bc0b4831863e8970c54d4a9b73edc57b1812493028ecf24c1b68ea2",
+    "sha256": "814759de73f81353e14cb6867a9dda8eeb1ab48805c02a15b61cd6aa0a04f206"
   },
   "gh-labels": {
     "title": "GitHub labels",
-    "input": "16dcac793dfd56651cb1fd528dd76d53ba4f83168efa5b19d11fff424633d0dd",
-    "sha256": "07e7e2bcdb6de98796562f7a62cb48722304842c9bf7e9aee32421d7e579a8d2"
+    "input": "fe2fe3d892c26a80b4709737ae927cffbef85a96d627a49e6e4c8501da9b2ef7",
+    "sha256": "3c56d42983a0abe43b5371cd34ba151c353a9f07eb1153c9c99a53c42f67fea8"
   },
   "gh-pr-review": {
     "title": "GitHub PR Review Skill",
-    "input": "18f51e6825e3d9859778376c7475a4da63a071cb9d2bea3ccedf11b350a11d61",
-    "sha256": "435cbfced1b82b773c8f2e6a70883fb8fc19b6ed72f5d6309c3b7f8e64814d52"
+    "input": "8ec326a1c8602b2d398a2c24f8ef845ebef31c95013c0a3b00488839951774cc",
+    "sha256": "fe50746e55571b4cfa8eb557f8b0d7f41554011a01adf1c4e35f1bffd685fe5d"
   },
   "gh-pr": {
     "title": "GH PR",
-    "input": "d56ccb8e6b9a51c577e8ea98c8cd02354373c6497f59be1bce043e7a88e8f70b",
-    "sha256": "2aa640867fd94fe0d57c0d43d189a86188d380467655256ed0c9769b82acf1b9"
+    "input": "850d724c8637bac08b60cfe889c27c92d3f2b66e720e736983d84297fa2ae575",
+    "sha256": "42f6cd648655a3d8b59e5be9603a6573f234ea46c5ea39f272e8c066669b5690"
   },
   "gh-rev": {
     "title": "gh-rev",
-    "input": "4b1a6ae53178b39c0da6d38a144e039cec6c8e2b55239ef4c9cb30b2dcef64c4",
-    "sha256": "7fa94b493b67a8d1d3e295dd34da56d26ee6b20f19c071630d7ed6633c964ffd"
+    "input": "75961e5c128f6c27a9788e34b51ced4d1a085b1cb039a70c800cadfc4cf4d103",
+    "sha256": "77a0c95142991c5df01aca5d78049f8f0fb3dc0cbf0d423bd06746bb859dfeba"
   },
   "herdr": {
     "title": "Herdr",
-    "input": "c1a5463f70d6a6c1e90d3a28132508d46db915d4c39cbec3023be66a1424c4dc",
-    "sha256": "f63a6656ca7c4ea931c971e44430b00868114a38e63869113072037c1167c751"
+    "input": "5f1211ced4142624d37ead3696011cd8d4e13e1d2dfc8b413e66414fdafe58d3",
+    "sha256": "c047ae066777817c5871c152d6a78e50d54ac10305bd62fb27375340c71a409c"
   },
   "justfile": {
     "title": "Just",
-    "input": "5f003f0a054919e704d3b378ea30dc069de7cc07b46e2676733de89d2a8654c7",
-    "sha256": "848c3a2a8382551483d7423bd61810fc5c14135d7acc39e91a404ceee5e00c7a"
+    "input": "51fe61a327e9e9b4c171a9548738feb36c4394047ccf7d9bdaeef53b5da83458",
+    "sha256": "f4d5983a857352f0c5d8b115a2c2576aaa6a321fbac48022d22aa04ebffa44d5"
   },
   "lexicon-domain-lang": {
     "title": "Lexicon: Domain Language",
-    "input": "083543929f61ebe721017144ef666ac0dd37b5cef0979b71f6e408cb7ac18c6d",
-    "sha256": "68d0547b4059625528df2acc8d8caf2896ceff53aefc30da94b070eddf35901d"
+    "input": "720d37c65ff6f4f3236deeb3b5561664b339496053a444b6f5f24f7047f1bc3e",
+    "sha256": "9486df9246555123cd4077997839b76fa7e2afd68cf1f098d62f6fbec84c9d39"
   },
   "md-tasks": {
     "title": "Markdown tasks and checkbox conventions",
-    "input": "7900c0a34a071d3a0ac7efc70fc66b088a498d959584b722dbb8d3d430c9efbd",
-    "sha256": "75aebdb47c7e34f535739c3c89578e76306b0039e035f690bdf25e5cc729335f"
+    "input": "5063f6bd362ebaed10054b7447d141a9b8109ebef170dab93f7f786d7074b40e",
+    "sha256": "537beaa8911347d11c92eed02cc10e2fde8050e94a2150bdf7e33ebac1db84da"
   },
   "mori-graph": {
     "title": "Mori Graph",
-    "input": "c65e3cd2e2abd3bf6117e2b2a7246ec1bd67b3d2fb8e75b44c1ee05e0ac759fd",
-    "sha256": "d55fce49b93762199870eca500111b6232d656c99b147f6fe5c09625b627cfb5"
+    "input": "3c53cdcabf7edc64d7a846b337faaa0a6219971a7f22cbf7974c0dc19e5c0948",
+    "sha256": "9bbce85758c8ca1892e33018f1772014f70e51f067bb85004499126dbb776bd4"
   },
   "new-chat-prompt": {
     "title": "New Chat Prompt",
-    "input": "779d6cd3be90b58e5fbfc88b93a1d9cb523e6c5dacfd6fe42f5ecff0bbd589cb",
-    "sha256": "acb7fd3a6d34ed985ee8d3064b7d59a405c9321faaafd81cbcbc8a4d2c3392fe"
+    "input": "ad776aa41c02607b6f5bf3b6a931b1029532aada849a6aa1dcdf9e529fb3f2fd",
+    "sha256": "1c0cd1f1d6869cd6f66116a9f691e87f736543aa221fc1acc251eb3b811c3597"
   },
   "nibiru-cli": {
     "title": "Nibiru CLI",
-    "input": "63b5c47168c8f4cf72418df91f05cff97fde833ea96194c63f47e9af908aec19",
-    "sha256": "6c91d3ca5476ebc7b16ff41fe38b06abc586494af28b461948d9db90f5c30afc"
+    "input": "e9f664dc08bf63e197fdf8fb4317e5cc832f93080375dcd6e22a29dbb0c351cc",
+    "sha256": "542f324a199c0df871fa923072ce2b856515cc849932cbd8f1f4237a9730b957"
   },
   "nibiru-gql": {
     "title": "Nibiru GraphQL and Heart Monitor",
-    "input": "d7a22ac51184e6a309e082e1fc39546e811cb4eaacdd936e411fdc9587e358a7",
-    "sha256": "c0e249d4ca9549329caf167501da43726a6cccb843a8542c1b093739736fc174"
+    "input": "e1d7a1c04a98fa858ce5cff5d5c7a8acf2ef0a6a96a0f6336afa54cd99374bb7",
+    "sha256": "c04443961eb19d8c5835d23cd067b5d113f686f9f5bb80da92e5a4828867b9f6"
   },
   "photocraft": {
     "title": "PhotoCraft",
-    "input": "cf282a385a24a500cf11f45b8967a28910a37b8c5eb14fdfe886590503cbc81b",
-    "sha256": "1be1af3c8ef5cd86b2f48aff4e86826f6c58c46e5e4502b2eac548fc72e5cbab"
+    "input": "fa3efa82e78730658bb90a0e257d006b41bdd4f16477701535aa6845a0e84cad",
+    "sha256": "5db9c6b15db6a5b5af639c21e92792bfdd716380e28a4336cd66fe6578eb93ac"
   },
   "postgresql-psql": {
     "title": "PostgreSQL psql Skill",
-    "input": "a8399c72a86560dc58717f1705a84c5742adb848abbaf648a9d2ebcc9befbcba",
-    "sha256": "d32d5362a832d7d89e02e9e5d9f568c74566480b99d3d235952ea91a3460360a"
+    "input": "c51d99f262d858db32b231f36b3b8ac28625939d2a916f0f28ab0329a9766db2",
+    "sha256": "59df89b9ad389477f9717dfc8c3ba1ce4d8ed4b78fb7ad24d3a77f775947872f"
   },
   "python": {
     "title": "Python",
-    "input": "99697ceb451ca70a4a1d21cdfbadbe1e60b736e487df13975c31e5266b346b0a",
-    "sha256": "3179d73e4b22d952b8f8b0e00c491de60b8b72a83e638dbe784869d4751123db"
+    "input": "1ad62b44c8cb8803d29513374fcc4f59e6d8db64a02dfe3845e14f30ef1e1039",
+    "sha256": "718cf054cb38c09e4493daacbbe53a542bc9ed6a5d5a8cf823bff5ff242315c4"
   },
   "repo-map": {
     "title": "Repo Map — Nibiru and Personal Repos",
-    "input": "7ff694f3dd4fac1d6d52828c2fdb0e893a9ea6090e4a73f847ba179fdb57caed",
-    "sha256": "ed1e7622d15aaf2dbf707a71b8f911735ced7dcf5e068959beba28136959f28a"
+    "input": "29c2c5c251537137b22b3135bc67bf9be8b3f8276823029c4df5f9e49dd335d9",
+    "sha256": "c5c473b87d158cc66a0b5d62603f0602e405540f41b0fa7433c2730f7251fe8a"
   },
   "sai-deals": {
     "title": "Sai Deals",
-    "input": "365b658efa8f9d70bccfb97726358a0b0e5c94a5c7368c692885f794d89f0916",
-    "sha256": "d67166d3e91e7df0b595fe157b377a8be18f543467f17b8f63f23858ecd11410"
+    "input": "aeb9ae7fb6c6f33a9e3e64e39d497898caae89996d3631d856a0ed41aa6ff09f",
+    "sha256": "fbb78de6618ae964e3102352df0110da38c94e92bfba48e563ec76d167b519fa"
   },
   "sai-perps": {
     "title": "Sai Perps",
-    "input": "a6bbc26b6e903098f28f165ea3dba3a94664422b023abf3a31b18f6227d406ff",
-    "sha256": "dabfc031333bd2e428c09beaddb8a5f15dff7234854163ad157094c89afb7a45"
+    "input": "4ff5458134375166dd2f6f7b4a6a98638d7fd3a2a2050b5626f4eaf41f80e707",
+    "sha256": "361366c7b892aaa3c33392a5fd0545bea2778d7ead6987fff40bbb2c02ba67e8"
   },
   "sai": {
     "title": "Sai",
-    "input": "4b77140e19171559d45d715e51c45585abbfbbd85a1d2382c5168fde3079d57c",
-    "sha256": "d823e3914246cb572eb0ebf20a48e7bc2244c308b2878a3af2dfc86cd558f834"
+    "input": "5136020623d013d2a119ba84b3be91d4a266faab0f28bbbf2489e27ec7d98d69",
+    "sha256": "66af919bc2d451564bad755d9ad559907bddeea4aafb75e51a4c47d6485aca96"
   },
   "tailscale-serve": {
     "title": "Tailscale Serve",
-    "input": "c8b38b7733380c7c195a058cf8e1f8ca9dafbe53e879ab47d4af661151d4bc74",
-    "sha256": "88890e1dead29290dc0e0b7ab06dfeceff8f7a5b9fd0e6ecc19c0f1491cb265f"
+    "input": "bded5f3d527074498ff4b96e70ef8c4c2d46a4ce2bd2ece5670afe4fa2237437",
+    "sha256": "47d5ee0f0d15c802bacf8307544f1bf15b16460a42babf2b9642b610e5b587d9"
   },
   "ud-scripts": {
     "title": "UD Scripts",
-    "input": "3cfcbd588f9a015ac80e63ea8d67ed70a9f15e19b449ffc1e8dc0e3f4e1ccb58",
-    "sha256": "c93e87d51947f7031b2cfa530c1b064f6300a0c83ea145b560173794016cb865"
+    "input": "e0ef8f02fd045df7a10a8543df3993d9691ce470fe64322184febbc2fccf8800",
+    "sha256": "bfe48764f41ab489ffda378e99085d50dd9344de5037cbcf46a1c737532b67aa"
   },
   "ud-writing-tech": {
     "title": "UD writing tech",
-    "input": "fb0c22b99babab2bd8d9b13acb1d38fbd132879520aebfafaeed4361b8cd8bcd",
-    "sha256": "c553c291ba24ab86d395a1df94c533d16d1427e05c8d89a4cfff2e4ec0ab2e45"
+    "input": "4bac82e8ae40331ebf62619272deb5fa06d9cf73e6e599b93438f6ca98ed67cf",
+    "sha256": "af9314f93046979c6b71a2d87514dac379f002ec7969b834f231321a4e8113ec"
   },
   "unslop": {
     "title": "Unslop",
-    "input": "fa512066896f4a0303ccc566c8eb7fbbf0104565a4be523eb5b10043e8138ca8",
-    "sha256": "869adc2a1d4e639b46c31d5b1659ef3c4731eef0582203e79804a699979d0bff"
+    "input": "9b956dbd606dbda0490bd4a8a152cee51d1e80fb35b05686e4c574f5bd324286",
+    "sha256": "323c89d0020cf2da34051e688af2a79ce9757b7ab71403c9438b791a0f75ec06"
   }
 }

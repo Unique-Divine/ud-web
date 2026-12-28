@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import yaml from "js-yaml"
+import { load } from "js-yaml"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const assetDir = path.join(root, "assets/skill-covers")
@@ -25,7 +25,7 @@ export async function coverEntries() {
     .filter((f) => f.endsWith(".md"))
     .sort()) {
     const raw = await readFile(path.join(dir, file), "utf8")
-    const data = yaml.load(raw.match(/^---\n([\s\S]*?)\n---/)[1])
+    const data = load(raw.match(/^---\n([\s\S]*?)\n---/)[1])
     if (data.kind === "skill")
       skills.push({ folder: data.folder, title: data.title })
   }

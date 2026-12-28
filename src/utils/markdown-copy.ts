@@ -9,7 +9,7 @@
  * MDX imports, exports, expressions, and JSX are removed or reduced to text,
  * HTML comments are dropped, and site-relative URLs become absolute.
  */
-import yaml from "js-yaml"
+import { load } from "js-yaml"
 import type { Definition, Html, Image, Link, Nodes, Parent, Root } from "mdast"
 import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx"
 import remarkGfm from "remark-gfm"
@@ -59,7 +59,10 @@ export interface MarkdownPage {
 export function parseMarkdownPage(source: string): MarkdownPage {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
   if (!match) return { body: source }
-  const data = (yaml.load(match[1]) ?? {}) as Record<string, unknown>
+  const data = (match[1].trim() ? (load(match[1]) ?? {}) : {}) as Record<
+    string,
+    unknown
+  >
   return {
     title: typeof data.title === "string" ? data.title : undefined,
     copyForLlm:
@@ -314,7 +317,7 @@ const mediaElements = new Set(["audio", "object", "picture", "svg", "video"])
 type JsxElement = MdxJsxFlowElement | MdxJsxTextElement
 const isJsx = (node: Nodes): node is JsxElement =>
   node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement"
-const jsxName = (node: Nodes) => (isJsx(node) ? node.name ?? "" : "")
+const jsxName = (node: Nodes) => (isJsx(node) ? (node.name ?? "") : "")
 
 interface Edit {
   start: number

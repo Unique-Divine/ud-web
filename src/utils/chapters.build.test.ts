@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
-import yaml from "js-yaml"
+import { load } from "js-yaml"
 import { parse } from "ultrahtml"
 import { querySelector, querySelectorAll } from "ultrahtml/selector"
 
@@ -13,7 +13,7 @@ function read(file: string) {
 function frontmatter(file: string) {
   const match = read(file).match(/^---\r?\n([\s\S]+?)\r?\n---/)
   return match
-    ? (yaml.load(match[1]) as {
+    ? (load(match[1]) as {
         chapterCollection?: string
         draft?: boolean
         slug?: string
